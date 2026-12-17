@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1200, initial-scale=1.0" />
+  <title>X-Banner Siram Tumbuh Customer Web — Opsi 1 (Editorial Botanical 60×160 cm)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <style>
+    @page {
+      size: 600mm 1600mm;
+      margin: 0;
+    }
+
+    @media print {
+      html {
+        zoom: 1.88976378;
+      }
+    }
+
+    :root {
+      --forest: #244B3A;
+      --forest-dark: #1A382B;
+      --sage: #8FAE91;
+      --sage-dark: #3E6250;
+      --sage-soft: #ECF2EE;
+      --sage-border: #D3E0D7;
+      --sand: #D9C5A1;
+      --sand-soft: #F2EDE3;
+      --sand-border: #E4D7BE;
+      --terracotta: #B45309;
+      --terracotta-dark: #92400E;
+      --canvas: #F7F8F4;
+      --surface: #FFFFFF;
+      --ink: #26332C;
+      --ink-muted: #5A6860;
+      --line: #E2E5DC;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    html, body {
+      width: 1200px;
+      height: 3200px;
+      overflow: hidden;
+      background: var(--canvas);
+      font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+      color: var(--ink);
+    }
+
+    h1, h2, h3, .font-heading {
+      font-family: 'Lora', Georgia, Cambria, serif;
+    }
+
+    .banner {
+      width: 1200px;
+      height: 3200px;
+      display: flex;
+      flex-direction: column;
+      background: var(--canvas);
+      overflow: hidden;
+    }
+
+    /* ================= TOP ARCHITECTURAL HERO ================= */
+    .hero {
+      position: relative;
+      background: linear-gradient(160deg, var(--forest-dark) 0%, var(--forest) 65%, #2D5C47 100%);
+      padding: 84px 72px 195px;
+      color: #ffffff;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: -120px;
+      right: -120px;
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(217, 197, 161, 0.2) 0%, rgba(217, 197, 161, 0) 70%);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      bottom: -150px;
+      left: -80px;
+      width: 480px;
+      height: 480px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(143, 174, 145, 0.22) 0%, rgba(143, 174, 145, 0) 70%);
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 42px;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .brand-icon {
+      width: 78px;
+      height: 78px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1.5px solid rgba(217, 197, 161, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-name {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 40px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--sand);
+      margin-top: 5px;
+    }
+
+    .expo-tag {
+      background: rgba(217, 197, 161, 0.16);
+      border: 1.5px solid rgba(217, 197, 161, 0.5);
+      color: #F7F2E7;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .kicker {
+      display: inline-block;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--sand);
+      margin-bottom: 16px;
+    }
+
+    .headline {
+      font-size: 74px;
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      margin-bottom: 24px;
+    }
+
+    .headline em {
+      font-style: italic;
+      color: var(--sand);
+      font-weight: 600;
+    }
+
+    .subheadline {
+      font-size: 27px;
+      line-height: 1.5;
+      color: #DDE8E1;
+      font-weight: 400;
+      max-width: 980px;
+    }
+
+    /* ================= OVERLAPPING PHOTO + METRICS CARD ================= */
+    .showcase-wrap {
+      position: relative;
+      z-index: 5;
+      margin: -140px 72px 0;
+    }
+
+    .showcase-card {
+      background: var(--surface);
+      border-radius: 30px;
+      padding: 22px;
+      border: 1.5px solid var(--line);
+      box-shadow: 0 22px 52px rgba(26, 56, 43, 0.12);
+    }
+
+    .photo-box {
+      position: relative;
+      width: 100%;
+      height: 430px;
+      border-radius: 22px;
+      overflow: hidden;
+      background: var(--sand-soft);
+    }
+
+    .photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-glass-caption {
+      position: absolute;
+      left: 22px;
+      right: 22px;
+      bottom: 22px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1.5px solid rgba(226, 229, 220, 0.9);
+      border-radius: 18px;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .pg-kicker {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--sage-dark);
+    }
+
+    .pg-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 3px;
+    }
+
+    .sand-pill {
+      background: var(--sand-soft);
+      border: 1.5px solid var(--sand-border);
+      color: var(--terracotta-dark);
+      font-size: 16px;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* 4 Customer Key Stats Strip */
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .stat-item {
+      background: var(--canvas);
+      border: 1.5px solid var(--line);
+      border-radius: 18px;
+      padding: 18px 20px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 34px;
+      font-weight: 700;
+      color: var(--forest);
+      line-height: 1.1;
+    }
+
+    .stat-lbl {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-top: 5px;
+    }
+
+    /* ================= MAIN CONTENT ================= */
+    .content {
+      flex: 1;
+      padding: 40px 72px 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 30px;
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .sec-kicker {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--sage-dark);
+      margin-bottom: 4px;
+    }
+
+    .sec-head h2 {
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.18;
+    }
+
+    .sec-badge {
+      background: var(--sage-soft);
+      border: 1px solid var(--sage-border);
+      color: var(--forest);
+      font-size: 16px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 999px;
+    }
+
+    /* 4 LAYANAN UTAMA */
+    .services-4 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .svc-card {
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: 22px;
+      padding: 22px 24px;
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+    }
+
+    .svc-ico {
+      width: 56px;
+      height: 56px;
+      border-radius: 15px;
+      background: var(--sage-soft);
+      color: var(--forest);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .svc-card h3 {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .svc-card p {
+      font-size: 18px;
+      line-height: 1.45;
+      color: var(--ink-muted);
+    }
+
+    /* SPK SAW INTELLIGENCE (WARM SAND EDITORIAL PANEL) */
+    .spk-editorial {
+      background: var(--sand-soft);
+      border: 1.5px solid var(--sand-border);
+      border-radius: 28px;
+      padding: 30px 34px;
+    }
+
+    .spk-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 24px;
+      margin-top: 14px;
+    }
+
+    .spk-box {
+      background: #ffffff;
+      border: 1.5px solid var(--line);
+      border-radius: 20px;
+      padding: 22px 24px;
+    }
+
+    .spk-pill {
+      display: inline-block;
+      background: var(--forest);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .spk-pill.terra {
+      background: var(--terracotta);
+    }
+
+    .spk-box h3 {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+
+    .check-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .check-list li {
+      font-size: 18px;
+      line-height: 1.42;
+      color: var(--ink-muted);
+      font-weight: 500;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .chk-dot {
+      color: var(--forest);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .weights-4 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .w-item {
+      background: var(--canvas);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .w-item span {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .w-item strong {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--forest);
+    }
+
+    .w-item.t strong {
+      color: var(--terracotta);
+    }
+
+    /* 7 TEMA TAMAN TROPIS PONTIANAK */
+    .themes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .theme-row {
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: 16px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .theme-row.full {
+      grid-column: span 2;
+      background: var(--sage-soft);
+      border-color: var(--sage-border);
+    }
+
+    .theme-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .t-code {
+      background: var(--forest);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .t-name {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .t-price {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--sage-dark);
+      white-space: nowrap;
+    }
+
+    /* ALUR PELANGGAN DIGITAL */
+    .journey-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .j-step {
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: 18px;
+      padding: 18px 16px;
+      text-align: center;
+    }
+
+    .j-num {
+      display: inline-flex;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--sage-soft);
+      color: var(--forest);
+      font-size: 17px;
+      font-weight: 800;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 8px;
+    }
+
+    .j-step h4 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .j-step p {
+      font-size: 15px;
+      line-height: 1.38;
+      color: var(--ink-muted);
+    }
+
+    /* ================= FOOTER FOREST + TERRACOTTA CTA ================= */
+    .footer-dock {
+      margin: 30px 72px 68px;
+      background: linear-gradient(135deg, var(--forest-dark) 0%, var(--forest) 100%);
+      border-radius: 28px;
+      padding: 34px 38px;
+      color: #ffffff;
+      display: grid;
+      grid-template-columns: 1fr 216px;
+      gap: 32px;
+      align-items: center;
+      box-shadow: 0 18px 44px rgba(26, 56, 43, 0.22);
+    }
+
+    .cta-pill {
+      display: inline-block;
+      background: var(--terracotta);
+      color: #ffffff;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 9px 20px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .footer-dock h3 {
+      font-size: 38px;
+      font-weight: 700;
+      line-height: 1.16;
+      color: #ffffff;
+      margin-bottom: 12px;
+    }
+
+    .footer-dock p {
+      font-size: 19px;
+      line-height: 1.46;
+      color: #C5D4CB;
+      margin-bottom: 18px;
+    }
+
+    .footer-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--sand);
+    }
+
+    .qr-card {
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .qr-slot {
+      width: 184px;
+      height: 184px;
+      margin: 0 auto 10px;
+      border-radius: 14px;
+      background: var(--canvas);
+      border: 2px dashed var(--forest);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qr-cap {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--forest);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+  </style>
+</head>
+<body>
+  <div class="banner">
+    <!-- TOP HERO -->
+    <header class="hero">
+      <div class="hero-inner">
+        <div class="top-bar">
+          <div class="brand-lockup">
+            <div class="brand-icon">
+              <!-- Logo Resmi Siram Tumbuh Customer Web -->
+              <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#F7F8F4" stroke-width="1.9">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21V9m0 0C12 5 8 3 4 4c0 4 2 8 8 5zm0 0c0-4 4-6 8-5 0 4-2 8-8 5z" />
+              </svg>
+            </div>
+            <div>
+              <div class="brand-name">Siram Tumbuh</div>
+              <div class="brand-sub">Mitra Rizki &middot; Pontianak</div>
+            </div>
+          </div>
+          <div class="expo-tag">Web Customer &middot; Expo SI UBSI</div>
+        </div>
+
+        <span class="kicker">Studio Lanskap &amp; Taman Tropis Pontianak</span>
+        <h1 class="headline">
+          Taman Tropis yang Dirancang<br/>
+          untuk <em>Iklim &amp; Lahan</em> Pontianak
+        </h1>
+        <p class="subheadline">
+          Temukan konsep taman adaptif tanah gambut yang paling sesuai dengan lahan dan anggaran Anda melalui simulasi SPK SAW transparan, estimasi RAB PDF, hingga pantau progres real-time.
+        </p>
+      </div>
+    </header>
+
+    <!-- OVERLAPPING PHOTO + KEY STATS -->
+    <section class="showcase-wrap">
+      <div class="showcase-card">
+        <div class="photo-box">
+          <img src="./hero-garden.jpg" alt="Taman Tropis Modern Siram Tumbuh Pontianak" />
+          <div class="photo-glass-caption">
+            <div>
+              <div class="pg-kicker">Formula Media Lahan Gambut</div>
+              <div class="pg-title">Estimasi RAB Terukur &amp; Persetujuan Desain 2D Digital</div>
+            </div>
+            <span class="sand-pill">Ref. Perwali Pontianak</span>
+          </div>
+        </div>
+
+        <div class="stats-strip">
+          <div class="stat-item">
+            <div class="stat-num">7 Tema</div>
+            <div class="stat-lbl">Konsep Taman Tropis</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">42 Spesies</div>
+            <div class="stat-lbl">Tanaman Adaptif</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">8 Paket</div>
+            <div class="stat-lbl">Katalog Layanan</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">Real-Time</div>
+            <div class="stat-lbl">Pantau Progres</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BODY CONTENT -->
+    <main class="content">
+      <!-- 1. 4 KATEGORI LAYANAN -->
+      <section>
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker">Solusi Ruang Hijau</div>
+            <h2>4 Layanan Utama untuk Hunian &amp; Komersial</h2>
+          </div>
+          <span class="sec-badge">Pontianak &amp; Kubu Raya</span>
+        </div>
+        <div class="services-4">
+          <div class="svc-card">
+            <div class="svc-ico">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21V9m0 0C12 5 8 3 4 4c0 4 2 8 8 5zm0 0c0-4 4-6 8-5 0 4-2 8-8 5z"/></svg>
+            </div>
+            <div>
+              <h3>Pembuatan &amp; Perawatan Taman</h3>
+              <p>Desain 2D, persiapan bedengan adaptif gambut, penanaman, &amp; pemeliharaan berkala.</p>
+            </div>
+          </div>
+          <div class="svc-card">
+            <div class="svc-ico">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>
+            </div>
+            <div>
+              <h3>Vertical Garden</h3>
+              <p>Optimalisasi dinding rumah &amp; kafe dengan modul HDPE, waterproofing, &amp; irigasi tetes.</p>
+            </div>
+          </div>
+          <div class="svc-card">
+            <div class="svc-ico">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path stroke-linecap="round" stroke-linejoin="round" d="M2 16c2-2 4-2 6 0s4 2 6 0 4-2 6 0M2 11c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg>
+            </div>
+            <div>
+              <h3>Kolam Hias &amp; Relief</h3>
+              <p>Kolam koi minimalis kedap air dengan filtrasi biologis &amp; tanaman akuatik tropis.</p>
+            </div>
+          </div>
+          <div class="svc-card">
+            <div class="svc-ico">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path stroke-linecap="round" stroke-linejoin="round" d="M7 20h10M10 20c5.5-2.5 8-6.4 8-12a8 8 0 0 0-16 0c0 5.6 2.5 9.5 8 12z"/></svg>
+            </div>
+            <div>
+              <h3>Rental &amp; Tanaman Hias</h3>
+              <p>Penyediaan 42+ spesies tanaman tropis adaptif Pontianak &amp; dekorasi hijau acara.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. SPK SAW INTELLIGENCE -->
+      <section class="spk-editorial">
+        <div class="sec-head" style="margin-bottom:8px;">
+          <div>
+            <div class="sec-kicker" style="color:#92400E;">Fitur Unggulan Web Pelanggan</div>
+            <h2>Simulasi SPK SAW 2-Tahap &amp; Ekspor RAB PDF</h2>
+          </div>
+          <span class="sand-pill" style="background:#ffffff;">Transparansi Matriks SAW</span>
+        </div>
+
+        <div class="spk-grid">
+          <div class="spk-box">
+            <span class="spk-pill">Tahap 1 &amp; Transparansi</span>
+            <h3>Filter Kelayakan &amp; Bandingkan</h3>
+            <ul class="check-list">
+              <li><span class="chk-dot">✓</span><span>Saring orientasi bidang (Horizontal/Vertikal) &amp; batas anggaran maksimal.</span></li>
+              <li><span class="chk-dot">✓</span><span>Transparansi penuh matriks nilai X<sub>ij</sub>, normalisasi R<sub>ij</sub>, &amp; skor V<sub>i</sub>.</span></li>
+              <li><span class="chk-dot">✓</span><span>Bandingkan hingga 3 tema side-by-side &amp; unduh <strong>RAB PDF A4</strong>.</span></li>
+            </ul>
+          </div>
+
+          <div class="spk-box">
+            <span class="spk-pill terra">Tahap 2 &middot; Bobot Kriteria</span>
+            <h3>Pemeringkatan 4 Kriteria SAW</h3>
+            <div class="weights-4">
+              <div class="w-item"><span>C1 Cahaya</span><strong>25%</strong></div>
+              <div class="w-item t"><span>C2 Perawatan</span><strong>30%</strong></div>
+              <div class="w-item"><span>C4 Luas</span><strong>20%</strong></div>
+              <div class="w-item t"><span>C5 Fungsi</span><strong>25%</strong></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. 7 TEMA TAMAN TROPIS PONTIANAK -->
+      <section>
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker">Kurasi Khusus Iklim Khatulistiwa</div>
+            <h2>7 Tema Taman Tropis Pontianak (T01–T07)</h2>
+          </div>
+        </div>
+        <div class="themes-grid">
+          <div class="theme-row">
+            <div class="theme-left"><span class="t-code">T01</span><span class="t-name">Tropical Color Garden</span></div>
+            <span class="t-price">390rb–600rb/m²</span>
+          </div>
+          <div class="theme-row">
+            <div class="theme-left"><span class="t-code">T02</span><span class="t-name">Tropical Shade Retreat</span></div>
+            <span class="t-price">430rb–660rb/m²</span>
+          </div>
+          <div class="theme-row">
+            <div class="theme-left"><span class="t-code">T03</span><span class="t-name">Edible Tropical Garden</span></div>
+            <span class="t-price">370rb–570rb/m²</span>
+          </div>
+          <div class="theme-row">
+            <div class="theme-left"><span class="t-code">T04</span><span class="t-name">Tropical Water Garden</span></div>
+            <span class="t-price">610rb–990rb/m²</span>
+          </div>
+          <div class="theme-row">
+            <div class="theme-left"><span class="t-code">T05</span><span class="t-name">Tropical Vertical Garden</span></div>
+            <span class="t-price">620rb–970rb/m²</span>
+          </div>
+          <div class="theme-row">
+            <div class="theme-left"><span class="t-code">T07</span><span class="t-name">Tropical Pollinator Garden</span></div>
+            <span class="t-price">350rb–540rb/m²</span>
+          </div>
+          <div class="theme-row full">
+            <div class="theme-left"><span class="t-code">T06</span><span class="t-name">Tropical Peatland Adaptive Garden — Khusus Lahan Gambut Pontianak</span></div>
+            <span class="t-price">440rb–670rb/m²</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. PENGALAMAN PELANGGAN END-TO-END -->
+      <section>
+        <div class="journey-strip">
+          <div class="j-step">
+            <div class="j-num">1</div>
+            <h4>Simulasi &amp; Favorit</h4>
+            <p>Hitung SPK SAW, bandingkan tema, &amp; simpan wishlist.</p>
+          </div>
+          <div class="j-step">
+            <div class="j-num">2</div>
+            <h4>Booking Survei</h4>
+            <p>Unggah foto lokasi &amp; jadwalkan survei lapangan.</p>
+          </div>
+          <div class="j-step">
+            <div class="j-num">3</div>
+            <h4>Desain 2D &amp; Revisi</h4>
+            <p>Tinjau versi desain, setujui atau minta revisi digital.</p>
+          </div>
+          <div class="j-step">
+            <div class="j-num">4</div>
+            <h4>Bayar &amp; Pantau</h4>
+            <p>Midtrans / Invoice PDF, live chat, &amp; foto progres harian.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER CTA & QR -->
+    <footer class="footer-dock">
+      <div>
+        <span class="cta-pill">Coba Simulasi SPK Gratis di Booth!</span>
+        <h3>Rencanakan Taman Impian Anda di Web Siram Tumbuh</h3>
+        <p>Pindai QR di samping untuk membuka Website Pelanggan Siram Tumbuh, jelajahi 7 Tema Tropis Pontianak, dan hitung estimasi RAB Anda.</p>
+        <div class="footer-meta">
+          <span>📍 Mitra Rizki — Pontianak &amp; Kubu Raya, Kalbar</span>
+          <span>🌿 Laravel 12 &middot; Tailwind v4 &middot; SPK SAW</span>
+        </div>
+      </div>
+
+      <!-- Ganti SVG placeholder ini dengan gambar QR Code asli Web Customer Anda -->
+      <div class="qr-card">
+        <div class="qr-slot">
+          <svg width="110" height="110" viewBox="0 0 24 24" fill="none" stroke="#244B3A" stroke-width="1.6">
+            <rect x="3" y="3" width="7" height="7" rx="1"/>
+            <rect x="5" y="5" width="3" height="3" fill="#244B3A"/>
+            <rect x="14" y="3" width="7" height="7" rx="1"/>
+            <rect x="16" y="5" width="3" height="3" fill="#244B3A"/>
+            <rect x="3" y="14" width="7" height="7" rx="1"/>
+            <rect x="5" y="16" width="3" height="3" fill="#244B3A"/>
+            <path d="M14 14h3v3h-3zM19 14h2v2h-2zM14 19h2v2h-2zM18 18h3v3h-3z" fill="#B45309" stroke="none"/>
+          </svg>
+        </div>
+        <div class="qr-cap">Scan Web Customer</div>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

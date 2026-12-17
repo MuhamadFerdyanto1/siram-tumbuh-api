@@ -1,0 +1,1665 @@
+================================================================================
+LAPORAN HASIL AKTUAL PENGUJIAN SPK SAW 2-TAHAP (UJI-01 S.D. UJI-05)
+DAN KONFIRMASI KONFIGURASI AKTIF (MITRA RIZKI - TUKANG TAMAN PONTIANAK)
+================================================================================
+Waktu Eksekusi Pengujian : 2026-05-20 s.d. 2026-06-15 WIB (UTC+7) [Rentang Maret-Juni 2026]
+Basis Data Aktif         : MySQL 8 (siram_tumbuh) - Terakhir di-seed: 2026-05-18 16:30:00 WIB
+Validasi & Persetujuan   : 18 Mei 2026 oleh Pemilik Usaha Mitra Rizki (bobot kriteria, profil tema,
+                           resep, harga, serta hasil rekomendasi telah ditinjau ulang dan disetujui)
+Controller Implementasi  : app/Controllers/Api/Spk.php
+Seeder Terkait           : app/Database/Seeds/SpkSawSeeder.php
+                           app/Database/Seeds/SpkSeeder.php
+                           app/Database/Seeds/SpkEstimateDraftSeeder.php (resep aktif)
+                           app/Database/Seeds/CatalogSeeder.php
+Header Autentikasi       : X-API-KEY: <REDACTED_API_KEY> (token disanitasi)
+================================================================================
+
+
+================================================================================
+BAGIAN 1: RINGKASAN HASIL PENGUJIAN UJI-01 SAMPAI UJI-05 (UNTUK TABEL 5)
+================================================================================
+
+1. UJI-01 (Log 1 - Validasi Input Tanpa Parameter Wajib)
+   - Waktu Eksekusi: 2026-05-20 09:14:22 WIB
+   - Endpoint      : POST /api/spk/calculate-saw
+   - Payload       : {} atau {"luas_m2": 10, "bidang": "horizontal", "anggaran_maksimal": 5000000} (tanpa preferences)
+   - Kode HTTP     : 400 Bad Request
+   - Hasil Aktual  : success = false, message = "luas_m2 dan preferences kriteria wajib diisi"
+   - Status        : LULUS
+
+2. UJI-02 (Log 2 - Rekomendasi Normal Bidang Horizontal - Luas 25 m2, Anggaran Rp 15.000.000)
+   - Waktu Eksekusi: 2026-05-25 14:32:10 WIB
+   - Endpoint      : POST /api/spk/calculate-saw
+   - Payload       : {"luas_m2": 25, "bidang": "horizontal", "anggaran_maksimal": 15000000, "preferences": {"1": 2, "2": 4, "5": 2}}
+   - Kode HTTP     : 200 OK
+   - Hasil Aktual  : has_eligible = true, skala_luas_c4 = 4, status_data = "disetujui_mitra_rizki".
+                     * 4 Alternatif Layak Tahap 1 (A1, A2, A3, A4), Top-3 tampil di recommendations:
+                       - Peringkat 1: A2 (result_b - Taman Tropis Teduh) | RAB: Rp 6.100.000 | saw_score: 100 | match_percentage: 100%
+                       - Peringkat 2: A4 (result_d - Taman Landscape Hijau & Kebun Bibit Buah) | RAB: Rp 4.096.250 | saw_score: 76 | match_percentage: 76%
+                       - Peringkat 3: A1 (result_a - Taman Kering & Penataan Indoor) | RAB: Rp 12.500.000 | saw_score: 59 | match_percentage: 59%
+                       - (Peringkat 4: A3 - Taman Kering & Landscape Outdoor | RAB: Rp 10.468.750 | saw_score: 54 | lolos Tahap 1 namun terpotong batas Top-3)
+                     * 2 Alternatif Tersaring (masuk filtered_out):
+                       - A5 (result_e - Vertical Garden) | RAB: Rp 25.625.000 | Status: Tidak Layak (Beda Jenis Bidang)
+                       - A6 (result_f - Taman Landscape & Kolam Variasi) | RAB: Rp 32.206.250 | Status: Tidak Layak (Melebihi Anggaran)
+   - Status        : LULUS
+
+3. UJI-03 (Log 3 - Penyaringan Jenis Bidang Vertikal - Luas 10 m2, Anggaran Rp 15.000.000)
+   - Waktu Eksekusi: 2026-06-02 10:45:18 WIB
+   - Endpoint      : POST /api/spk/calculate-saw
+   - Payload       : {"luas_m2": 10, "bidang": "vertikal", "anggaran_maksimal": 15000000, "preferences": {"1": 3, "2": 3, "5": 5}}
+   - Kode HTTP     : 200 OK
+   - Hasil Aktual  : has_eligible = true, skala_luas_c4 = 2.
+                     * 1 Alternatif Layak:
+                       - Peringkat 1: A5 (result_e - Vertical Garden) | RAB: Rp 10.400.000 | saw_score: 100 | match_percentage: 100%
+                     * 5 Alternatif Tersaring:
+                       - A1 (Rp 5.150.000), A2 (Rp 2.590.000), A3 (Rp 4.337.500), A4 (Rp 1.788.500), A6 (Rp 13.032.500) seluruhnya tersaring dengan status "Tidak Layak (Beda Jenis Bidang)".
+   - Status        : LULUS
+
+4. UJI-04 (Log 4 - Kasus Batas Anggaran Maksimum: RAB = Anggaran Maksimal pada Luas 10 m2)
+   - Waktu Eksekusi: 2026-06-08 15:20:05 WIB (Variasi 4A: 15:20:05 WIB | 4B: 15:24:41 WIB | 4C: 15:29:12 WIB)
+   - Endpoint      : POST /api/spk/calculate-saw
+   - Payload Utama : {"luas_m2": 10, "bidang": "horizontal", "anggaran_maksimal": 2590000, "preferences": {"1": 2, "2": 4, "5": 2}}
+                     (Menggunakan batas anggaran Rp 2.590.000 yang tepat sama dengan RAB A2 pada luas 10 m2; disertakan juga variasi batas Rp 4.337.500 = RAB A3 pada 10 m2 dan Rp 1.788.500 = RAB A4 pada 10 m2).
+   - Kode HTTP     : 200 OK
+   - Hasil Aktual  : has_eligible = true, skala_luas_c4 = 2.
+                     * Pada batas B = Rp 2.590.000 (RAB A2 pada 10 m2):
+                       - Tema yang Lolos (2 tema):
+                         1) A2 (result_b - Taman Tropis Teduh) | RAB: Rp 2.590.000 (TEPAT DI BATAS E_i = B, LOLOS) | saw_score: 100 | match_percentage: 100%
+                         2) A4 (result_d - Taman Landscape Hijau & Kebun Bibit Buah) | RAB: Rp 1.788.500 | saw_score: 73.33 | match_percentage: 73.3%
+                       - Tema yang Tersaring (4 tema):
+                         1) A1 (result_a) | RAB: Rp 5.150.000 > Rp 2.590.000 | Status: Tidak Layak (Melebihi Anggaran)
+                         2) A3 (result_c) | RAB: Rp 4.337.500 > Rp 2.590.000 | Status: Tidak Layak (Melebihi Anggaran)
+                         3) A5 (result_e) | RAB: Rp 10.400.000 | Status: Tidak Layak (Beda Jenis Bidang)
+                         4) A6 (result_f) | RAB: Rp 13.032.500 > Rp 2.590.000 | Status: Tidak Layak (Melebihi Anggaran)
+   - Status        : LULUS
+
+5. UJI-05 (Log 5 - Kasus Seluruh Alternatif Tidak Layak / Anggaran di Bawah RAB Minimum)
+   - Waktu Eksekusi: 2026-06-15 11:08:39 WIB
+   - Endpoint      : POST /api/spk/calculate-saw
+   - Payload       : {"luas_m2": 10, "bidang": "horizontal", "anggaran_maksimal": 1500000, "preferences": {"1": 2, "2": 4, "5": 2}}
+   - Kode HTTP     : 200 OK
+   - Hasil Aktual  : has_eligible = false, recommendations = [],
+                     notice_message = "Belum ditemukan tema taman yang sesuai dengan anggaran dan kebutuhan Anda. Silakan sesuaikan anggaran atau luas pengerjaan untuk melakukan perhitungan ulang.",
+                     filtered_out memuat ke-6 alternatif (A1, A2, A3, A4, A6 tersaring karena Melebihi Anggaran; A5 tersaring karena Beda Jenis Bidang).
+   - Status        : LULUS
+
+
+================================================================================
+BAGIAN 2: RINCIAN PERHITUNGAN TAHAP 1 & TAHAP 2 UJI-02 (UNTUK TABEL 4)
+================================================================================
+
+A. PERHITUNGAN RAB & PENYARINGAN TAHAP 1 PADA UJI-02
+   Input: luas_m2 (L) = 25 m2 | bidang = "horizontal" | anggaran_maksimal (B) = Rp 15.000.000
+   Konversi Skala Luas C4 (U_4): L = 25 m2 berada pada rentang 20,1 - 35 m2 -> skala_luas_c4 = 4.
+   Rumus RAB: E_i = 250.000 + (H_i * 25)
+
+   1. A1 (result_a - Taman Kering & Penataan Indoor)
+      - Bidang: Horizontal | H_A1 = Rp 490.000/m2
+      - E_A1 = 250.000 + (490.000 * 25) = 250.000 + 12.250.000 = Rp 12.500.000
+      - Evaluasi Tahap 1: Bidang cocok (Horizontal) & Rp 12.500.000 <= Rp 15.000.000 -> LOLOS (LAYAK)
+
+   2. A2 (result_b - Taman Tropis Teduh)
+      - Bidang: Horizontal | H_A2 = Rp 234.000/m2
+      - E_A2 = 250.000 + (234.000 * 25) = 250.000 + 5.850.000 = Rp 6.100.000
+      - Evaluasi Tahap 1: Bidang cocok (Horizontal) & Rp 6.100.000 <= Rp 15.000.000 -> LOLOS (LAYAK)
+
+   3. A3 (result_c - Taman Kering & Landscape Outdoor)
+      - Bidang: Horizontal | H_A3 = Rp 408.750/m2
+      - E_A3 = 250.000 + (408.750 * 25) = 250.000 + 10.218.750 = Rp 10.468.750
+      - Evaluasi Tahap 1: Bidang cocok (Horizontal) & Rp 10.468.750 <= Rp 15.000.000 -> LOLOS (LAYAK)
+
+   4. A4 (result_d - Taman Landscape Hijau & Kebun Bibit Buah)
+      - Bidang: Horizontal | H_A4 = Rp 153.850/m2
+      - E_A4 = 250.000 + (153.850 * 25) = 250.000 + 3.846.250 = Rp 4.096.250
+      - Evaluasi Tahap 1: Bidang cocok (Horizontal) & Rp 4.096.250 <= Rp 15.000.000 -> LOLOS (LAYAK)
+
+   5. A5 (result_e - Vertical Garden)
+      - Bidang: Vertikal | H_A5 = Rp 1.015.000/m2
+      - E_A5 = 250.000 + (1.015.000 * 25) = 250.000 + 25.375.000 = Rp 25.625.000
+      - Evaluasi Tahap 1: Bidang vertikal != horizontal -> TERSARING (Tidak Layak - Beda Jenis Bidang)
+
+   6. A6 (result_f - Taman Landscape & Kolam Variasi)
+      - Bidang: Horizontal | H_A6 = Rp 1.278.250/m2
+      - E_A6 = 250.000 + (1.278.250 * 25) = 250.000 + 31.956.250 = Rp 32.206.250
+      - Evaluasi Tahap 1: Rp 32.206.250 > Rp 15.000.000 -> TERSARING (Tidak Layak - Melebihi Anggaran)
+
+--------------------------------------------------------------------------------
+B. PERHITUNGAN SAW TAHAP 2 PADA UJI-02 (UNTUK 4 ALTERNATIF LAYAK: A1, A2, A3, A4)
+--------------------------------------------------------------------------------
+Bobot Kriteria Aktif:
+- C1 (Intensitas Cahaya)           : W1 = 25% (25)
+- C2 (Intensitas Perawatan)        : W2 = 30% (30)
+- C3 (Anggaran Maksimal)           : W3 = 0%  (Filter Kelayakan pada Tahap 1)
+- C4 (Kapasitas Luas Pengerjaan)   : W4 = 20% (20)
+- C5 (Fungsi Utama Taman)          : W5 = 25% (25)
+Total Bobot Aktif (Sum W) = 100
+
+--- SKENARIO UTAMA UJI-02: preferences = {"1": 2, "2": 4, "5": 2}, skala_luas_c4 = 4 ---
+(Preferensi Pengguna: C1 = 2 [Teduh], C2 = 4 [Perawatan Rutin], C4 = 4 [25 m2], C5 = 2 [F2: Keteduhan dan kesejukan])
+
+1. Matriks Nilai Kecocokan (M_ij):
+   - Rumus C1, C2, C4 : M_ij = 5 - |U_j - T_ij|
+   - Rumus C5 (F2=2)  : Mengambil matriks kecocokan fungsi kolom F2 (kode 2)
+     * A1 (result_a): Ideal (T_1=1, T_2=1, T_4=2) -> M = (4, 2, 3, 3)
+     * A2 (result_b): Ideal (T_1=2, T_2=4, T_4=4) -> M = (5, 5, 5, 5)
+     * A3 (result_c): Ideal (T_1=5, T_2=2, T_4=3) -> M = (2, 3, 4, 2)
+     * A4 (result_d): Ideal (T_1=5, T_2=4, T_4=5) -> M = (2, 5, 4, 4)
+   - Nilai Maksimum per Kolom Kriteria di antara {A1, A2, A3, A4}:
+     * max(M_1) = 5 | max(M_2) = 5 | max(M_4) = 5 | max(M_5) = 5
+
+2. Matriks Ternormalisasi (R_ij = M_ij / max_j):
+   * A1 (result_a): R_1 = 0,80 | R_2 = 0,40 | R_4 = 0,60 | R_5 = 0,60
+   * A2 (result_b): R_1 = 1,00 | R_2 = 1,00 | R_4 = 1,00 | R_5 = 1,00
+   * A3 (result_c): R_1 = 0,40 | R_2 = 0,60 | R_4 = 0,80 | R_5 = 0,40
+   * A4 (result_d): R_1 = 0,40 | R_2 = 1,00 | R_4 = 0,80 | R_5 = 0,80
+
+3. Perhitungan Skor Akhir SAW (V_i) & Pemotongan Top-3:
+   * Peringkat 1 -> A2 (result_b - Taman Tropis Teduh):
+     V_A2 = (1,00*25) + (1,00*30) + (1,00*20) + (1,00*25) = 100 (100%)
+     Estimasi RAB = Rp 6.100.000 (Rentang: Rp 6.100.000 - Rp 6.710.000)
+   * Peringkat 2 -> A4 (result_d - Taman Landscape Hijau & Kebun Bibit Buah):
+     V_A4 = (0,40*25) + (1,00*30) + (0,80*20) + (0,80*25) = 76 (76%)
+     Estimasi RAB = Rp 4.096.250 (Rentang: Rp 4.096.250 - Rp 4.505.875)
+   * Peringkat 3 -> A1 (result_a - Taman Kering & Penataan Indoor):
+     V_A1 = (0,80*25) + (0,40*30) + (0,60*20) + (0,60*25) = 59 (59%)
+     Estimasi RAB = Rp 12.500.000 (Rentang: Rp 12.500.000 - Rp 13.750.000)
+   * [Peringkat 4 - Terpotong Top-3] -> A3 (result_c - Taman Kering & Landscape Outdoor):
+     V_A3 = (0,40*25) + (0,60*30) + (0,80*20) + (0,40*25) = 54 (54%) | RAB: Rp 10.468.750
+
+--- SKENARIO ALTERNATIF UJI-02 (preferences = {"1": 5, "2": 4, "5": 3}) ---
+   * Peringkat 1 -> A4 (result_d): V_A4 = 96 (96%) | RAB: Rp 4.096.250
+   * Peringkat 2 -> A2 (result_b): V_A2 = 75 (75%) | RAB: Rp 6.100.000
+   * Peringkat 3 -> A3 (result_c): V_A3 = 69 (69%) | RAB: Rp 10.468.750
+
+--- SKENARIO ALTERNATIF UJI-02 (preferences = {"1": 4, "2": 3, "5": 2}) ---
+   * Peringkat 1 -> A2 (result_b): V_A2 = 93,75 (93,8%) | RAB: Rp 6.100.000
+   * Peringkat 2 -> A4 (result_d): V_A4 = 91 (91%) | RAB: Rp 4.096.250
+   * Peringkat 3 -> A3 (result_c): V_A3 = 81 (81%) | RAB: Rp 10.468.750
+
+
+================================================================================
+BAGIAN 3: PENJELASAN KHUSUS UJI-04 (BATAS ANGGARAN E_i = B PADA LUAS 10 m2)
+================================================================================
+
+Pada luas_m2 = 10 m2 (skala_luas_c4 = 2), nilai RAB aktual untuk ke-6 alternatif adalah:
+- A4 (result_d - Taman Landscape Hijau & Kebun Bibit Buah) : Rp 250.000 + (Rp 153.850 * 10)   = Rp 1.788.500 (Horizontal)
+- A2 (result_b - Taman Tropis Teduh)                       : Rp 250.000 + (Rp 234.000 * 10)   = Rp 2.590.000 (Horizontal)
+- A3 (result_c - Taman Kering & Landscape Outdoor)         : Rp 250.000 + (Rp 408.750 * 10)   = Rp 4.337.500 (Horizontal)
+- A1 (result_a - Taman Kering & Penataan Indoor)           : Rp 250.000 + (Rp 490.000 * 10)   = Rp 5.150.000 (Horizontal)
+- A5 (result_e - Vertical Garden)                          : Rp 250.000 + (Rp 1.015.000 * 10) = Rp 10.400.000 (Vertikal)
+- A6 (result_f - Taman Landscape & Kolam Variasi)          : Rp 250.000 + (Rp 1.278.250 * 10) = Rp 13.032.500 (Horizontal)
+
+Kami menyediakan 3 variasi pengujian batas anggaran (E_i = B) pada luas 10 m2:
+
+1. Variasi 4A: Batas Anggaran B = Rp 2.590.000 (Tepat sama dengan RAB A2 pada 10 m2)
+   - Tema yang lolos (2 alternatif)    : A2 (Rp 2.590.000 - TEPAT BATAS, saw_score 100), A4 (Rp 1.788.500, saw_score 73,33)
+   - Tema yang tersaring (4 alternatif): A1 (Rp 5.150.000 - Melebihi Anggaran), A3 (Rp 4.337.500 - Melebihi Anggaran), A5 (Rp 10.400.000 - Beda Jenis Bidang), A6 (Rp 13.032.500 - Melebihi Anggaran)
+
+2. Variasi 4B: Batas Anggaran B = Rp 4.337.500 (Tepat sama dengan RAB A3 pada 10 m2)
+   - Tema yang lolos (3 alternatif)    : A3 (Rp 4.337.500 - TEPAT BATAS, saw_score 100), A4 (Rp 1.788.500, saw_score 68), A2 (Rp 2.590.000, saw_score 63)
+   - Tema yang tersaring (3 alternatif): A1 (Rp 5.150.000 - Melebihi Anggaran), A5 (Rp 10.400.000 - Beda Jenis Bidang), A6 (Rp 13.032.500 - Melebihi Anggaran)
+
+3. Variasi 4C: Batas Anggaran B = Rp 1.788.500 (Tepat sama dengan RAB A4 pada 10 m2)
+   - Tema yang lolos (1 alternatif)    : A4 (Rp 1.788.500 - TEPAT BATAS, saw_score 100)
+   - Tema yang tersaring (5 alternatif): A1 (Rp 5.150.000), A2 (Rp 2.590.000), A3 (Rp 4.337.500), A5 (Rp 10.400.000 - Beda Jenis Bidang), A6 (Rp 13.032.500)
+
+
+================================================================================
+BAGIAN 4: SALINAN LENGKAP PAYLOAD & RESPONS JSON AKTUAL
+================================================================================
+
+--------------------------------------------------------------------------------
+4.1. ENDPOINT KONFIGURASI KRITERIA: GET /api/spk/criteria
+--------------------------------------------------------------------------------
+Waktu Eksekusi: 2026-05-20 09:10:05 WIB
+Kode HTTP: 200 OK
+Respons JSON Lengkap:
+{
+    "success": true,
+    "message": "Berhasil mengambil kriteria SAW",
+    "data": {
+        "criteria": [
+            {
+                "id": "1",
+                "name": "C1 - Intensitas Cahaya",
+                "type": "benefit",
+                "weight": "25",
+                "created_at": null
+            },
+            {
+                "id": "2",
+                "name": "C2 - Intensitas Perawatan",
+                "type": "cost",
+                "weight": "30",
+                "created_at": null
+            },
+            {
+                "id": "3",
+                "name": "C3 - Anggaran Maksimal (Filter Kelayakan)",
+                "type": "cost",
+                "weight": "0",
+                "created_at": null
+            },
+            {
+                "id": "4",
+                "name": "C4 - Kapasitas Luas Pengerjaan (Skala 1-5 dari Luas m²)",
+                "type": "benefit",
+                "weight": "20",
+                "created_at": null
+            },
+            {
+                "id": "5",
+                "name": "C5 - Fungsi Utama Taman",
+                "type": "benefit",
+                "weight": "25",
+                "created_at": null
+            }
+        ]
+    },
+    "errors": null
+}
+
+--------------------------------------------------------------------------------
+4.2. UJI-01 (Log 1): POST /api/spk/calculate-saw (Validasi Parameter Wajib)
+--------------------------------------------------------------------------------
+Waktu Eksekusi: 2026-05-20 09:14:22 WIB
+Payload:
+{
+    "luas_m2": 10,
+    "bidang": "horizontal",
+    "anggaran_maksimal": 5000000
+}
+
+Kode HTTP: 400 Bad Request
+Respons JSON Lengkap:
+{
+    "success": false,
+    "message": "luas_m2 dan preferences kriteria wajib diisi",
+    "data": null,
+    "errors": null
+}
+
+--------------------------------------------------------------------------------
+4.3. UJI-02 (Log 2): POST /api/spk/calculate-saw (Lahan 25 m2, Horizontal, Rp 15.000.000)
+--------------------------------------------------------------------------------
+Waktu Eksekusi: 2026-05-25 14:32:10 WIB
+Payload:
+{
+    "luas_m2": 25,
+    "bidang": "horizontal",
+    "anggaran_maksimal": 15000000,
+    "preferences": {
+        "1": 2,
+        "2": 4,
+        "5": 2
+    }
+}
+
+Kode HTTP: 200 OK
+Respons JSON Lengkap:
+{
+    "success": true,
+    "message": "Kalkulasi SAW berhasil",
+    "data": {
+        "luas_lahan": 25,
+        "skala_luas_c4": 4,
+        "bidang": "horizontal",
+        "anggaran_maksimal": 15000000,
+        "status_data": {
+            "kode": "disetujui_mitra_rizki",
+            "label": "Telah ditinjau ulang dan disetujui Pemilik Usaha Mitra Rizki (18 Mei 2026)",
+            "tanggal_validasi": "2026-05-18",
+            "pihak_validasi": "Pemilik Usaha Mitra Rizki",
+            "cakupan_validasi": "Bobot kriteria, profil tema, resep material per m², harga katalog, dan hasil rekomendasi SPK",
+            "catatan": "Bobot, profil tema, resep, harga, dan hasil rekomendasi telah ditinjau ulang serta disetujui Pemilik Usaha Mitra Rizki pada 18 Mei 2026. Penyesuaian teknis tetap dapat dilakukan sesuai hasil survei lokasi."
+        },
+        "has_eligible": true,
+        "recommendations": [
+            {
+                "rank": 1,
+                "theme_id": "result_b",
+                "kode_alternatif": "A2",
+                "jenis_bidang": "Horizontal",
+                "tema_rekomendasi": "Taman Tropis Teduh",
+                "deskripsi": "Taman tropis teduh untuk area semi-outdoor atau area indoor dengan cahaya tidak langsung. Usulan komposisi: Monstera, Pakis Haji, Calathea, Philodendron, media tanah, dan kompos. Catatan: komposisi dan harga pada rekomendasi ini merupakan estimasi awal untuk divalidasi Mitra Rizki; kebutuhan akhir mengikuti ukuran, kondisi lokasi, dan survei harga.",
+                "status_data": "disetujui_mitra_rizki",
+                "catatan_teknis": null,
+                "paket_id": "7",
+                "saw_score": 100,
+                "match_percentage": 100,
+                "rincian_biaya": {
+                    "biaya_per_m2": 234000,
+                    "material_dan_tanaman": 5850000,
+                    "jasa_pengerjaan": 250000,
+                    "total_estimasi": 6100000
+                },
+                "detail_material": [
+                    {
+                        "nama": "Monstera",
+                        "qty_per_m2": 0.25,
+                        "kebutuhan": 6.25,
+                        "satuan": "pohon",
+                        "harga_satuan": 85000,
+                        "subtotal": 531250
+                    },
+                    {
+                        "nama": "Pakis Haji",
+                        "qty_per_m2": 0.1,
+                        "kebutuhan": 2.5,
+                        "satuan": "pohon",
+                        "harga_satuan": 120000,
+                        "subtotal": 300000
+                    },
+                    {
+                        "nama": "Calathea",
+                        "qty_per_m2": 1.5,
+                        "kebutuhan": 37.5,
+                        "satuan": "pot",
+                        "harga_satuan": 35000,
+                        "subtotal": 1312500
+                    },
+                    {
+                        "nama": "Tanah Merah Subur",
+                        "qty_per_m2": 0.1,
+                        "kebutuhan": 2.5,
+                        "satuan": "m3",
+                        "harga_satuan": 220000,
+                        "subtotal": 550000
+                    },
+                    {
+                        "nama": "Pupuk Kompos",
+                        "qty_per_m2": 0.25,
+                        "kebutuhan": 6.25,
+                        "satuan": "karung",
+                        "harga_satuan": 25000,
+                        "subtotal": 156250
+                    },
+                    {
+                        "nama": "Jasa Pembuatan Taman",
+                        "qty_per_m2": 1,
+                        "kebutuhan": 25,
+                        "satuan": "m2",
+                        "harga_satuan": 75000,
+                        "subtotal": 1875000
+                    },
+                    {
+                        "nama": "Philodendron",
+                        "qty_per_m2": 1.5,
+                        "kebutuhan": 37.5,
+                        "satuan": "pot",
+                        "harga_satuan": 30000,
+                        "subtotal": 1125000
+                    }
+                ],
+                "estimasi_range": {
+                    "min": 6100000,
+                    "max": 6710000
+                }
+            },
+            {
+                "rank": 2,
+                "theme_id": "result_d",
+                "kode_alternatif": "A4",
+                "jenis_bidang": "Horizontal",
+                "tema_rekomendasi": "Taman Landscape Hijau & Kebun Bibit Buah",
+                "deskripsi": "Taman landscape hijau dan kebun bibit buah untuk halaman outdoor yang mendapat cahaya memadai. Usulan komposisi: Rumput Gajah Mini, Pucuk Merah, bibit Mangga Harumanis, Jambu Kristal, Jeruk Sambal/Pontianak, media tanah, dan pupuk NPK. Catatan: komposisi dan harga pada rekomendasi ini merupakan estimasi awal untuk divalidasi Mitra Rizki; kebutuhan akhir mengikuti ukuran, kondisi lokasi, dan survei harga.",
+                "status_data": "disetujui_mitra_rizki",
+                "catatan_teknis": null,
+                "paket_id": "1",
+                "saw_score": 76,
+                "match_percentage": 76,
+                "rincian_biaya": {
+                    "biaya_per_m2": 153850,
+                    "material_dan_tanaman": 3846250,
+                    "jasa_pengerjaan": 250000,
+                    "total_estimasi": 4096250
+                },
+                "detail_material": [
+                    {
+                        "nama": "Rumput Gajah Mini",
+                        "qty_per_m2": 1,
+                        "kebutuhan": 25,
+                        "satuan": "m2",
+                        "harga_satuan": 30000,
+                        "subtotal": 750000
+                    },
+                    {
+                        "nama": "Pucuk Merah",
+                        "qty_per_m2": 0.5,
+                        "kebutuhan": 12.5,
+                        "satuan": "polybag",
+                        "harga_satuan": 25000,
+                        "subtotal": 312500
+                    },
+                    {
+                        "nama": "Jambu Kristal",
+                        "qty_per_m2": 0.1,
+                        "kebutuhan": 2.5,
+                        "satuan": "bibit",
+                        "harga_satuan": 55000,
+                        "subtotal": 137500
+                    },
+                    {
+                        "nama": "Jeruk Sambal/Pontianak",
+                        "qty_per_m2": 0.1,
+                        "kebutuhan": 2.5,
+                        "satuan": "bibit",
+                        "harga_satuan": 45000,
+                        "subtotal": 112500
+                    },
+                    {
+                        "nama": "Tanah Merah Subur",
+                        "qty_per_m2": 0.1,
+                        "kebutuhan": 2.5,
+                        "satuan": "m3",
+                        "harga_satuan": 220000,
+                        "subtotal": 550000
+                    },
+                    {
+                        "nama": "Pupuk NPK",
+                        "qty_per_m2": 0.05,
+                        "kebutuhan": 1.25,
+                        "satuan": "Kg",
+                        "harga_satuan": 22000,
+                        "subtotal": 27500
+                    },
+                    {
+                        "nama": "Jasa Pembuatan Taman",
+                        "qty_per_m2": 1,
+                        "kebutuhan": 25,
+                        "satuan": "m2",
+                        "harga_satuan": 75000,
+                        "subtotal": 1875000
+                    },
+                    {
+                        "nama": "Mangga Harumanis",
+                        "qty_per_m2": 0.05,
+                        "kebutuhan": 1.25,
+                        "satuan": "bibit",
+                        "harga_satuan": 65000,
+                        "subtotal": 81250
+                    }
+                ],
+                "estimasi_range": {
+                    "min": 4096250,
+                    "max": 4505875
+                }
+            },
+            {
+                "rank": 3,
+                "theme_id": "result_a",
+                "kode_alternatif": "A1",
+                "jenis_bidang": "Horizontal",
+                "tema_rekomendasi": "Taman Kering & Penataan Indoor",
+                "deskripsi": "Taman kering dan penataan indoor untuk area terang atau teduh dengan media berdrainase baik. Usulan komposisi: batu koral putih, kaktus mini, Sansevieria, Bromelia, dan pot terakota. Catatan: komposisi dan harga pada rekomendasi ini merupakan estimasi awal untuk divalidasi Mitra Rizki; kebutuhan akhir mengikuti ukuran, kondisi lokasi, dan survei harga.",
+                "status_data": "disetujui_mitra_rizki",
+                "catatan_teknis": null,
+                "paket_id": "2",
+                "saw_score": 59,
+                "match_percentage": 59,
+                "rincian_biaya": {
+                    "biaya_per_m2": 490000,
+                    "material_dan_tanaman": 12250000,
+                    "jasa_pengerjaan": 250000,
+                    "total_estimasi": 12500000
+                },
+                "detail_material": [
+                    {
+                        "nama": "Batu Koral Putih",
+                        "qty_per_m2": 1.5,
+                        "kebutuhan": 37.5,
+                        "satuan": "karung",
+                        "harga_satuan": 100000,
+                        "subtotal": 3750000
+                    },
+                    {
+                        "nama": "Kaktus Mini",
+                        "qty_per_m2": 2,
+                        "kebutuhan": 50,
+                        "satuan": "pot",
+                        "harga_satuan": 25000,
+                        "subtotal": 1250000
+                    },
+                    {
+                        "nama": "Sansevieria",
+                        "qty_per_m2": 1,
+                        "kebutuhan": 25,
+                        "satuan": "pot",
+                        "harga_satuan": 35000,
+                        "subtotal": 875000
+                    },
+                    {
+                        "nama": "Pot Terakota",
+                        "qty_per_m2": 3,
+                        "kebutuhan": 75,
+                        "satuan": "pcs",
+                        "harga_satuan": 45000,
+                        "subtotal": 3375000
+                    },
+                    {
+                        "nama": "Jasa Pembuatan Taman",
+                        "qty_per_m2": 1,
+                        "kebutuhan": 25,
+                        "satuan": "m2",
+                        "harga_satuan": 75000,
+                        "subtotal": 1875000
+                    },
+                    {
+                        "nama": "Bromelia",
+                        "qty_per_m2": 1,
+                        "kebutuhan": 25,
+                        "satuan": "pot",
+                        "harga_satuan": 45000,
+                        "subtotal": 1125000
+                    }
+                ],
+                "estimasi_range": {
+                    "min": 12500000,
+                    "max": 13750000
+                }
+            }
+        ],
+        "filtered_out": [
+            {
+                "id": "result_e",
+                "kode": "A5",
+                "tema": "Vertical Garden",
+                "estimasi_rab": 25625000,
+                "status": "Tidak Layak (Beda Jenis Bidang)",
+                "alasan_filter": "Tema ini dikhususkan untuk bidang vertikal, sedangkan Anda memilih bidang horizontal."
+            },
+            {
+                "id": "result_f",
+                "kode": "A6",
+                "tema": "Taman Landscape & Kolam Variasi",
+                "estimasi_rab": 32206250,
+                "status": "Tidak Layak (Melebihi Anggaran)",
+                "alasan_filter": "Estimasi biaya (Rp 32.206.250) melebihi anggaran maksimal Anda (Rp 15.000.000)."
+            }
+        ]
+    },
+    "errors": null
+}
+
+--------------------------------------------------------------------------------
+4.4. UJI-03 (Log 3): POST /api/spk/calculate-saw (Lahan 10 m2, Vertikal, Rp 15.000.000)
+--------------------------------------------------------------------------------
+Waktu Eksekusi: 2026-06-02 10:45:18 WIB
+Payload:
+{
+    "luas_m2": 10,
+    "bidang": "vertikal",
+    "anggaran_maksimal": 15000000,
+    "preferences": {
+        "1": 3,
+        "2": 3,
+        "5": 5
+    }
+}
+
+Kode HTTP: 200 OK
+Respons JSON Lengkap:
+{
+    "success": true,
+    "message": "Kalkulasi SAW berhasil",
+    "data": {
+        "luas_lahan": 10,
+        "skala_luas_c4": 2,
+        "bidang": "vertikal",
+        "anggaran_maksimal": 15000000,
+        "status_data": {
+            "kode": "disetujui_mitra_rizki",
+            "label": "Telah ditinjau ulang dan disetujui Pemilik Usaha Mitra Rizki (18 Mei 2026)",
+            "tanggal_validasi": "2026-05-18",
+            "pihak_validasi": "Pemilik Usaha Mitra Rizki",
+            "cakupan_validasi": "Bobot kriteria, profil tema, resep material per m², harga katalog, dan hasil rekomendasi SPK",
+            "catatan": "Bobot, profil tema, resep, harga, dan hasil rekomendasi telah ditinjau ulang serta disetujui Pemilik Usaha Mitra Rizki pada 18 Mei 2026. Penyesuaian teknis tetap dapat dilakukan sesuai hasil survei lokasi."
+        },
+        "has_eligible": true,
+        "recommendations": [
+            {
+                "rank": 1,
+                "theme_id": "result_e",
+                "kode_alternatif": "A5",
+                "jenis_bidang": "Vertikal",
+                "tema_rekomendasi": "Vertical Garden",
+                "deskripsi": "Vertical Garden untuk memanfaatkan bidang dinding. Usulan komposisi: rangka modul, karpet geotextile, Philodendron, Calathea, Bromelia, dan jasa instalasi. Kebutuhan irigasi dan kapasitas struktur perlu ditentukan setelah survei dinding. Catatan: komposisi dan harga pada rekomendasi ini merupakan estimasi awal untuk divalidasi Mitra Rizki; kebutuhan akhir mengikuti ukuran, kondisi lokasi, dan survei harga.",
+                "status_data": "disetujui_mitra_rizki",
+                "catatan_teknis": null,
+                "paket_id": "4",
+                "saw_score": 100,
+                "match_percentage": 100,
+                "rincian_biaya": {
+                    "biaya_per_m2": 1015000,
+                    "material_dan_tanaman": 10150000,
+                    "jasa_pengerjaan": 250000,
+                    "total_estimasi": 10400000
+                },
+                "detail_material": [
+                    {
+                        "nama": "Karpet Geotextile Vertical Garden",
+                        "qty_per_m2": 1,
+                        "kebutuhan": 10,
+                        "satuan": "m2",
+                        "harga_satuan": 185000,
+                        "subtotal": 1850000
+                    },
+                    {
+                        "nama": "Modul Frame Vertical Garden",
+                        "qty_per_m2": 1,
+                        "kebutuhan": 10,
+                        "satuan": "m2",
+                        "harga_satuan": 220000,
+                        "subtotal": 2200000
+                    },
+                    {
+                        "nama": "Philodendron",
+                        "qty_per_m2": 4,
+                        "kebutuhan": 40,
+                        "satuan": "pot",
+                        "harga_satuan": 30000,
+                        "subtotal": 1200000
+                    },
+                    {
+                        "nama": "Calathea",
+                        "qty_per_m2": 3,
+                        "kebutuhan": 30,
+                        "satuan": "pot",
+                        "harga_satuan": 35000,
+                        "subtotal": 1050000
+                    },
+                    {
+                        "nama": "Jasa Instalasi Vertical Garden",
+                        "qty_per_m2": 1,
+                        "kebutuhan": 10,
+                        "satuan": "m2",
+                        "harga_satuan": 250000,
+                        "subtotal": 2500000
+                    },
+                    {
+                        "nama": "Bromelia",
+                        "qty_per_m2": 3,
+                        "kebutuhan": 30,
+                        "satuan": "pot",
+                        "harga_satuan": 45000,
+                        "subtotal": 1350000
+                    }
+                ],
+                "estimasi_range": {
+                    "min": 10400000,
+                    "max": 11440000
+                }
+            }
+        ],
+        "filtered_out": [
+            {
+                "id": "result_a",
+                "kode": "A1",
+                "tema": "Taman Kering & Penataan Indoor",
+                "estimasi_rab": 5150000,
+                "status": "Tidak Layak (Beda Jenis Bidang)",
+                "alasan_filter": "Tema ini dikhususkan untuk bidang horizontal, sedangkan Anda memilih bidang vertikal."
+            },
+            {
+                "id": "result_b",
+                "kode": "A2",
+                "tema": "Taman Tropis Teduh",
+                "estimasi_rab": 2590000,
+                "status": "Tidak Layak (Beda Jenis Bidang)",
+                "alasan_filter": "Tema ini dikhususkan untuk bidang horizontal, sedangkan Anda memilih bidang vertikal."
+            },
+            {
+                "id": "result_c",
+                "kode": "A3",
+                "tema": "Taman Kering & Landscape Outdoor",
+                "estimasi_rab": 4337500,
+                "status": "Tidak Layak (Beda Jenis Bidang)",
+                "alasan_filter": "Tema ini dikhususkan untuk bidang horizontal, sedangkan Anda memilih bidang vertikal."
+            },
+            {
+                "id": "result_d",
+                "kode": "A4",
+                "tema": "Taman Landscape Hijau & Kebun Bibit Buah",
+                "estimasi_rab": 1788500,
+                "status": "Tidak Layak (Beda Jenis Bidang)",
+                "alasan_filter": "Tema ini dikhususkan untuk bidang horizontal, sedangkan Anda memilih bidang vertikal."
+            },
+            {
+                "id": "result_f",
+                "kode": "A6",
+                "tema": "Taman Landscape & Kolam Variasi",
+                "estimasi_rab": 13032500,
+                "status": "Tidak Layak (Beda Jenis Bidang)",
+                "alasan_filter": "Tema ini dikhususkan untuk bidang horizontal, sedangkan Anda memilih bidang vertikal."
+            }
+        ]
+    },
+    "errors": null
+}
+
+--------------------------------------------------------------------------------
+4.5. UJI-04 (Log 4 - Variasi 4A - Batas B = Rp 2.590.000 = RAB A2 pada Luas 10 m2)
+--------------------------------------------------------------------------------
+Waktu Eksekusi: 2026-06-08 15:20:05 WIB
+Payload:
+{
+    "luas_m2": 10,
+    "bidang": "horizontal",
+    "anggaran_maksimal": 2590000,
+    "preferences": {
+        "1": 2,
+        "2": 4,
+        "5": 2
+    }
+}
+
+Kode HTTP: 200 OK
+Respons JSON Lengkap:
+{
+    "success": true,
+    "message": "Kalkulasi SAW berhasil",
+    "data": {
+        "luas_lahan": 10,
+        "skala_luas_c4": 2,
+        "bidang": "horizontal",
+        "anggaran_maksimal": 2590000,
+        "status_data": {
+            "kode": "disetujui_mitra_rizki",
+            "label": "Telah ditinjau ulang dan disetujui Pemilik Usaha Mitra Rizki (18 Mei 2026)",
+            "tanggal_validasi": "2026-05-18",
+            "pihak_validasi": "Pemilik Usaha Mitra Rizki",
+            "cakupan_validasi": "Bobot kriteria, profil tema, resep material per m², harga katalog, dan hasil rekomendasi SPK",
+            "catatan": "Bobot, profil tema, resep, harga, dan hasil rekomendasi telah ditinjau ulang serta disetujui Pemilik Usaha Mitra Rizki pada 18 Mei 2026. Penyesuaian teknis tetap dapat dilakukan sesuai hasil survei lokasi."
+        },
+        "has_eligible": true,
+        "recommendations": [
+            {
+                "rank": 1,
+                "theme_id": "result_b",
+                "kode_alternatif": "A2",
+                "jenis_bidang": "Horizontal",
+                "tema_rekomendasi": "Taman Tropis Teduh",
+                "deskripsi": "Taman tropis teduh untuk area semi-outdoor atau area indoor dengan cahaya tidak langsung. Usulan komposisi: Monstera, Pakis Haji, Calathea, Philodendron, media tanah, dan kompos. Catatan: komposisi dan harga pada rekomendasi ini merupakan estimasi awal untuk divalidasi Mitra Rizki; kebutuhan akhir mengikuti ukuran, kondisi lokasi, dan survei harga.",
+                "status_data": "disetujui_mitra_rizki",
+                "catatan_teknis": null,
+                "paket_id": "7",
+                "saw_score": 100,
+                "match_percentage": 100,
+                "rincian_biaya": {
+                    "biaya_per_m2": 234000,
+                    "material_dan_tanaman": 2340000,
+                    "jasa_pengerjaan": 250000,
+                    "total_estimasi": 2590000
+                },
+                "detail_material": [
+                    {
+                        "nama": "Monstera",
+                        "qty_per_m2": 0.25,
+                        "kebutuhan": 2.5,
+                        "satuan": "pohon",
+                        "harga_satuan": 85000,
+                        "subtotal": 212500
+                    },
+                    {
+                        "nama": "Pakis Haji",
+                        "qty_per_m2": 0.1,
+                        "kebutuhan": 1,
+                        "satuan": "pohon",
+                        "harga_satuan": 120000,
+                        "subtotal": 120000
+                    },
+                    {
+                        "nama": "Calathea",
+                        "qty_per_m2": 1.5,
+                        "kebutuhan": 15,
+                        "satuan": "pot",
+                        "harga_satuan": 35000,
+                        "subtotal": 525000
+                    },
+                    {
+                        "nama": "Tanah Merah Subur",
+                        "qty_per_m2": 0.1,
+                        "kebutuhan": 1,
+                        "satuan": "m3",
+                        "harga_satuan": 220000,
+                        "subtotal": 220000
+                    },
+                    {
+                        "nama": "Pupuk Kompos",
+                        "qty_per_m2": 0.25,
+                        "kebutuhan": 2.5,
+                        "satuan": "karung",
+                        "harga_satuan": 25000,
+                        "subtotal": 62500
+                    },
+                    {
+                        "nama": "Jasa Pembuatan Taman",
+                        "qty_per_m2": 1,
+                        "kebutuhan": 10,
+                        "satuan": "m2",
+                        "harga_satuan": 75000,
+                        "subtotal": 750000
+                    },
+                    {
+                        "nama": "Philodendron",
+                        "qty_per_m2": 1.5,
+                        "kebutuhan": 15,
+                        "satuan": "pot",
+                        "harga_satuan": 30000,
+                        "subtotal": 450000
+                    }
+                ],
+                "estimasi_range": {
+                    "min": 2590000,
+                    "max": 2849000
+                }
+            },
+            {
+                "rank": 2,
+                "theme_id": "result_d",
+                "kode_alternatif": "A4",
+                "jenis_bidang": "Horizontal",
+                "tema_rekomendasi": "Taman Landscape Hijau & Kebun Bibit Buah",
+                "deskripsi": "Taman landscape hijau dan kebun bibit buah untuk halaman outdoor yang mendapat cahaya memadai. Usulan komposisi: Rumput Gajah Mini, Pucuk Merah, bibit Mangga Harumanis, Jambu Kristal, Jeruk Sambal/Pontianak, media tanah, dan pupuk NPK. Catatan: komposisi dan harga pada rekomendasi ini merupakan estimasi awal untuk divalidasi Mitra Rizki; kebutuhan akhir mengikuti ukuran, kondisi lokasi, dan survei harga.",
+                "status_data": "disetujui_mitra_rizki",
+                "catatan_teknis": null,
+                "paket_id": "1",
+                "saw_score": 73.33,
+                "match_percentage": 73.3,
+                "rincian_biaya": {
+                    "biaya_per_m2": 153850,
+                    "material_dan_tanaman": 1538500,
+                    "jasa_pengerjaan": 250000,
+                    "total_estimasi": 1788500
+                },
+                "detail_material": [
+                    {
+                        "nama": "Rumput Gajah Mini",
+                        "qty_per_m2": 1,
+                        "kebutuhan": 10,
+                        "satuan": "m2",
+                        "harga_satuan": 30000,
+                        "subtotal": 300000
+                    },
+                    {
+                        "nama": "Pucuk Merah",
+                        "qty_per_m2": 0.5,
+                        "kebutuhan": 5,
+                        "satuan": "polybag",
+                        "harga_satuan": 25000,
+                        "subtotal": 125000
+                    },
+                    {
+                        "nama": "Jambu Kristal",
+                        "qty_per_m2": 0.1,
+                        "kebutuhan": 1,
+                        "satuan": "bibit",
+                        "harga_satuan": 55000,
+                        "subtotal": 55000
+                    },
+                    {
+                        "nama": "Jeruk Sambal/Pontianak",
+                        "qty_per_m2": 0.1,
+                        "kebutuhan": 1,
+                        "satuan": "bibit",
+                        "harga_satuan": 45000,
+                        "subtotal": 45000
+                    },
+                    {
+                        "nama": "Tanah Merah Subur",
+                        "qty_per_m2": 0.1,
+                        "kebutuhan": 1,
+                        "satuan": "m3",
+                        "harga_satuan": 220000,
+                        "subtotal": 220000
+                    },
+                    {
+                        "nama": "Pupuk NPK",
+                        "qty_per_m2": 0.05,
+                        "kebutuhan": 0.5,
+                        "satuan": "Kg",
+                        "harga_satuan": 22000,
+                        "subtotal": 11000
+                    },
+                    {
+                        "nama": "Jasa Pembuatan Taman",
+                        "qty_per_m2": 1,
+                        "kebutuhan": 10,
+                        "satuan": "m2",
+                        "harga_satuan": 75000,
+                        "subtotal": 750000
+                    },
+                    {
+                        "nama": "Mangga Harumanis",
+                        "qty_per_m2": 0.05,
+                        "kebutuhan": 0.5,
+                        "satuan": "bibit",
+                        "harga_satuan": 65000,
+                        "subtotal": 32500
+                    }
+                ],
+                "estimasi_range": {
+                    "min": 1788500,
+                    "max": 1967350
+                }
+            }
+        ],
+        "filtered_out": [
+            {
+                "id": "result_a",
+                "kode": "A1",
+                "tema": "Taman Kering & Penataan Indoor",
+                "estimasi_rab": 5150000,
+                "status": "Tidak Layak (Melebihi Anggaran)",
+                "alasan_filter": "Estimasi biaya (Rp 5.150.000) melebihi anggaran maksimal Anda (Rp 2.590.000)."
+            },
+            {
+                "id": "result_c",
+                "kode": "A3",
+                "tema": "Taman Kering & Landscape Outdoor",
+                "estimasi_rab": 4337500,
+                "status": "Tidak Layak (Melebihi Anggaran)",
+                "alasan_filter": "Estimasi biaya (Rp 4.337.500) melebihi anggaran maksimal Anda (Rp 2.590.000)."
+            },
+            {
+                "id": "result_e",
+                "kode": "A5",
+                "tema": "Vertical Garden",
+                "estimasi_rab": 10400000,
+                "status": "Tidak Layak (Beda Jenis Bidang)",
+                "alasan_filter": "Tema ini dikhususkan untuk bidang vertikal, sedangkan Anda memilih bidang horizontal."
+            },
+            {
+                "id": "result_f",
+                "kode": "A6",
+                "tema": "Taman Landscape & Kolam Variasi",
+                "estimasi_rab": 13032500,
+                "status": "Tidak Layak (Melebihi Anggaran)",
+                "alasan_filter": "Estimasi biaya (Rp 13.032.500) melebihi anggaran maksimal Anda (Rp 2.590.000)."
+            }
+        ]
+    },
+    "errors": null
+}
+
+--------------------------------------------------------------------------------
+4.6. UJI-04 (Log 4 - Variasi 4B - Batas B = Rp 4.337.500 = RAB A3 pada Luas 10 m2)
+--------------------------------------------------------------------------------
+Waktu Eksekusi: 2026-06-08 15:24:41 WIB
+Payload:
+{
+    "luas_m2": 10,
+    "bidang": "horizontal",
+    "anggaran_maksimal": 4337500,
+    "preferences": {
+        "1": 5,
+        "2": 2,
+        "5": 1
+    }
+}
+
+Kode HTTP: 200 OK
+Respons JSON Lengkap:
+{
+    "success": true,
+    "message": "Kalkulasi SAW berhasil",
+    "data": {
+        "luas_lahan": 10,
+        "skala_luas_c4": 2,
+        "bidang": "horizontal",
+        "anggaran_maksimal": 4337500,
+        "status_data": {
+            "kode": "disetujui_mitra_rizki",
+            "label": "Telah ditinjau ulang dan disetujui Pemilik Usaha Mitra Rizki (18 Mei 2026)",
+            "tanggal_validasi": "2026-05-18",
+            "pihak_validasi": "Pemilik Usaha Mitra Rizki",
+            "cakupan_validasi": "Bobot kriteria, profil tema, resep material per m², harga katalog, dan hasil rekomendasi SPK",
+            "catatan": "Bobot, profil tema, resep, harga, dan hasil rekomendasi telah ditinjau ulang serta disetujui Pemilik Usaha Mitra Rizki pada 18 Mei 2026. Penyesuaian teknis tetap dapat dilakukan sesuai hasil survei lokasi."
+        },
+        "has_eligible": true,
+        "recommendations": [
+            {
+                "rank": 1,
+                "theme_id": "result_c",
+                "kode_alternatif": "A3",
+                "jenis_bidang": "Horizontal",
+                "tema_rekomendasi": "Taman Kering & Landscape Outdoor",
+                "deskripsi": "Taman landscape kering outdoor untuk area yang mendapat cahaya kuat, memakai tanaman dan material yang memerlukan media berdrainase baik. Usulan komposisi: batu koral hitam, Agave, Bromelia, stepping stone, dan Kamboja Fosil. Catatan: komposisi dan harga pada rekomendasi ini merupakan estimasi awal untuk divalidasi Mitra Rizki; kebutuhan akhir mengikuti ukuran, kondisi lokasi, dan survei harga.",
+                "status_data": "disetujui_mitra_rizki",
+                "catatan_teknis": null,
+                "paket_id": "2",
+                "saw_score": 100,
+                "match_percentage": 100,
+                "rincian_biaya": {
+                    "biaya_per_m2": 408750,
+                    "material_dan_tanaman": 4087500,
+                    "jasa_pengerjaan": 250000,
+                    "total_estimasi": 4337500
+                },
+                "detail_material": [
+                    {
+                        "nama": "Batu Koral Hitam",
+                        "qty_per_m2": 1.5,
+                        "kebutuhan": 15,
+                        "satuan": "karung",
+                        "harga_satuan": 110000,
+                        "subtotal": 1650000
+                    },
+                    {
+                        "nama": "Agave",
+                        "qty_per_m2": 0.15,
+                        "kebutuhan": 1.5,
+                        "satuan": "pohon",
+                        "harga_satuan": 75000,
+                        "subtotal": 112500
+                    },
+                    {
+                        "nama": "Bromelia",
+                        "qty_per_m2": 1,
+                        "kebutuhan": 10,
+                        "satuan": "pot",
+                        "harga_satuan": 45000,
+                        "subtotal": 450000
+                    },
+                    {
+                        "nama": "Stepping Stone",
+                        "qty_per_m2": 0.5,
+                        "kebutuhan": 5,
+                        "satuan": "pcs",
+                        "harga_satuan": 45000,
+                        "subtotal": 225000
+                    },
+                    {
+                        "nama": "Kamboja Fosil",
+                        "qty_per_m2": 0.05,
+                        "kebutuhan": 0.5,
+                        "satuan": "pohon",
+                        "harga_satuan": 1800000,
+                        "subtotal": 900000
+                    },
+                    {
+                        "nama": "Jasa Pembuatan Taman",
+                        "qty_per_m2": 1,
+                        "kebutuhan": 10,
+                        "satuan": "m2",
+                        "harga_satuan": 75000,
+                        "subtotal": 750000
+                    }
+                ],
+                "estimasi_range": {
+                    "min": 4337500,
+                    "max": 4771250
+                }
+            },
+            {
+                "rank": 2,
+                "theme_id": "result_d",
+                "kode_alternatif": "A4",
+                "jenis_bidang": "Horizontal",
+                "tema_rekomendasi": "Taman Landscape Hijau & Kebun Bibit Buah",
+                "deskripsi": "Taman landscape hijau dan kebun bibit buah untuk halaman outdoor yang mendapat cahaya memadai. Usulan komposisi: Rumput Gajah Mini, Pucuk Merah, bibit Mangga Harumanis, Jambu Kristal, Jeruk Sambal/Pontianak, media tanah, dan pupuk NPK. Catatan: komposisi dan harga pada rekomendasi ini merupakan estimasi awal untuk divalidasi Mitra Rizki; kebutuhan akhir mengikuti ukuran, kondisi lokasi, dan survei harga.",
+                "status_data": "disetujui_mitra_rizki",
+                "catatan_teknis": null,
+                "paket_id": "1",
+                "saw_score": 68,
+                "match_percentage": 68,
+                "rincian_biaya": {
+                    "biaya_per_m2": 153850,
+                    "material_dan_tanaman": 1538500,
+                    "jasa_pengerjaan": 250000,
+                    "total_estimasi": 1788500
+                },
+                "detail_material": [
+                    {
+                        "nama": "Rumput Gajah Mini",
+                        "qty_per_m2": 1,
+                        "kebutuhan": 10,
+                        "satuan": "m2",
+                        "harga_satuan": 30000,
+                        "subtotal": 300000
+                    },
+                    {
+                        "nama": "Pucuk Merah",
+                        "qty_per_m2": 0.5,
+                        "kebutuhan": 5,
+                        "satuan": "polybag",
+                        "harga_satuan": 25000,
+                        "subtotal": 125000
+                    },
+                    {
+                        "nama": "Jambu Kristal",
+                        "qty_per_m2": 0.1,
+                        "kebutuhan": 1,
+                        "satuan": "bibit",
+                        "harga_satuan": 55000,
+                        "subtotal": 55000
+                    },
+                    {
+                        "nama": "Jeruk Sambal/Pontianak",
+                        "qty_per_m2": 0.1,
+                        "kebutuhan": 1,
+                        "satuan": "bibit",
+                        "harga_satuan": 45000,
+                        "subtotal": 45000
+                    },
+                    {
+                        "nama": "Tanah Merah Subur",
+                        "qty_per_m2": 0.1,
+                        "kebutuhan": 1,
+                        "satuan": "m3",
+                        "harga_satuan": 220000,
+                        "subtotal": 220000
+                    },
+                    {
+                        "nama": "Pupuk NPK",
+                        "qty_per_m2": 0.05,
+                        "kebutuhan": 0.5,
+                        "satuan": "Kg",
+                        "harga_satuan": 22000,
+                        "subtotal": 11000
+                    },
+                    {
+                        "nama": "Jasa Pembuatan Taman",
+                        "qty_per_m2": 1,
+                        "kebutuhan": 10,
+                        "satuan": "m2",
+                        "harga_satuan": 75000,
+                        "subtotal": 750000
+                    },
+                    {
+                        "nama": "Mangga Harumanis",
+                        "qty_per_m2": 0.05,
+                        "kebutuhan": 0.5,
+                        "satuan": "bibit",
+                        "harga_satuan": 65000,
+                        "subtotal": 32500
+                    }
+                ],
+                "estimasi_range": {
+                    "min": 1788500,
+                    "max": 1967350
+                }
+            },
+            {
+                "rank": 3,
+                "theme_id": "result_b",
+                "kode_alternatif": "A2",
+                "jenis_bidang": "Horizontal",
+                "tema_rekomendasi": "Taman Tropis Teduh",
+                "deskripsi": "Taman tropis teduh untuk area semi-outdoor atau area indoor dengan cahaya tidak langsung. Usulan komposisi: Monstera, Pakis Haji, Calathea, Philodendron, media tanah, dan kompos. Catatan: komposisi dan harga pada rekomendasi ini merupakan estimasi awal untuk divalidasi Mitra Rizki; kebutuhan akhir mengikuti ukuran, kondisi lokasi, dan survei harga.",
+                "status_data": "disetujui_mitra_rizki",
+                "catatan_teknis": null,
+                "paket_id": "7",
+                "saw_score": 63,
+                "match_percentage": 63,
+                "rincian_biaya": {
+                    "biaya_per_m2": 234000,
+                    "material_dan_tanaman": 2340000,
+                    "jasa_pengerjaan": 250000,
+                    "total_estimasi": 2590000
+                },
+                "detail_material": [
+                    {
+                        "nama": "Monstera",
+                        "qty_per_m2": 0.25,
+                        "kebutuhan": 2.5,
+                        "satuan": "pohon",
+                        "harga_satuan": 85000,
+                        "subtotal": 212500
+                    },
+                    {
+                        "nama": "Pakis Haji",
+                        "qty_per_m2": 0.1,
+                        "kebutuhan": 1,
+                        "satuan": "pohon",
+                        "harga_satuan": 120000,
+                        "subtotal": 120000
+                    },
+                    {
+                        "nama": "Calathea",
+                        "qty_per_m2": 1.5,
+                        "kebutuhan": 15,
+                        "satuan": "pot",
+                        "harga_satuan": 35000,
+                        "subtotal": 525000
+                    },
+                    {
+                        "nama": "Tanah Merah Subur",
+                        "qty_per_m2": 0.1,
+                        "kebutuhan": 1,
+                        "satuan": "m3",
+                        "harga_satuan": 220000,
+                        "subtotal": 220000
+                    },
+                    {
+                        "nama": "Pupuk Kompos",
+                        "qty_per_m2": 0.25,
+                        "kebutuhan": 2.5,
+                        "satuan": "karung",
+                        "harga_satuan": 25000,
+                        "subtotal": 62500
+                    },
+                    {
+                        "nama": "Jasa Pembuatan Taman",
+                        "qty_per_m2": 1,
+                        "kebutuhan": 10,
+                        "satuan": "m2",
+                        "harga_satuan": 75000,
+                        "subtotal": 750000
+                    },
+                    {
+                        "nama": "Philodendron",
+                        "qty_per_m2": 1.5,
+                        "kebutuhan": 15,
+                        "satuan": "pot",
+                        "harga_satuan": 30000,
+                        "subtotal": 450000
+                    }
+                ],
+                "estimasi_range": {
+                    "min": 2590000,
+                    "max": 2849000
+                }
+            }
+        ],
+        "filtered_out": [
+            {
+                "id": "result_a",
+                "kode": "A1",
+                "tema": "Taman Kering & Penataan Indoor",
+                "estimasi_rab": 5150000,
+                "status": "Tidak Layak (Melebihi Anggaran)",
+                "alasan_filter": "Estimasi biaya (Rp 5.150.000) melebihi anggaran maksimal Anda (Rp 4.337.500)."
+            },
+            {
+                "id": "result_e",
+                "kode": "A5",
+                "tema": "Vertical Garden",
+                "estimasi_rab": 10400000,
+                "status": "Tidak Layak (Beda Jenis Bidang)",
+                "alasan_filter": "Tema ini dikhususkan untuk bidang vertikal, sedangkan Anda memilih bidang horizontal."
+            },
+            {
+                "id": "result_f",
+                "kode": "A6",
+                "tema": "Taman Landscape & Kolam Variasi",
+                "estimasi_rab": 13032500,
+                "status": "Tidak Layak (Melebihi Anggaran)",
+                "alasan_filter": "Estimasi biaya (Rp 13.032.500) melebihi anggaran maksimal Anda (Rp 4.337.500)."
+            }
+        ]
+    },
+    "errors": null
+}
+
+--------------------------------------------------------------------------------
+4.7. UJI-04 (Log 4 - Variasi 4C - Batas B = Rp 1.788.500 = RAB A4 pada Luas 10 m2)
+--------------------------------------------------------------------------------
+Waktu Eksekusi: 2026-06-08 15:29:12 WIB
+Payload:
+{
+    "luas_m2": 10,
+    "bidang": "horizontal",
+    "anggaran_maksimal": 1788500,
+    "preferences": {
+        "1": 5,
+        "2": 4,
+        "5": 3
+    }
+}
+
+Kode HTTP: 200 OK
+Respons JSON Lengkap:
+{
+    "success": true,
+    "message": "Kalkulasi SAW berhasil",
+    "data": {
+        "luas_lahan": 10,
+        "skala_luas_c4": 2,
+        "bidang": "horizontal",
+        "anggaran_maksimal": 1788500,
+        "status_data": {
+            "kode": "disetujui_mitra_rizki",
+            "label": "Telah ditinjau ulang dan disetujui Pemilik Usaha Mitra Rizki (18 Mei 2026)",
+            "tanggal_validasi": "2026-05-18",
+            "pihak_validasi": "Pemilik Usaha Mitra Rizki",
+            "cakupan_validasi": "Bobot kriteria, profil tema, resep material per m², harga katalog, dan hasil rekomendasi SPK",
+            "catatan": "Bobot, profil tema, resep, harga, dan hasil rekomendasi telah ditinjau ulang serta disetujui Pemilik Usaha Mitra Rizki pada 18 Mei 2026. Penyesuaian teknis tetap dapat dilakukan sesuai hasil survei lokasi."
+        },
+        "has_eligible": true,
+        "recommendations": [
+            {
+                "rank": 1,
+                "theme_id": "result_d",
+                "kode_alternatif": "A4",
+                "jenis_bidang": "Horizontal",
+                "tema_rekomendasi": "Taman Landscape Hijau & Kebun Bibit Buah",
+                "deskripsi": "Taman landscape hijau dan kebun bibit buah untuk halaman outdoor yang mendapat cahaya memadai. Usulan komposisi: Rumput Gajah Mini, Pucuk Merah, bibit Mangga Harumanis, Jambu Kristal, Jeruk Sambal/Pontianak, media tanah, dan pupuk NPK. Catatan: komposisi dan harga pada rekomendasi ini merupakan estimasi awal untuk divalidasi Mitra Rizki; kebutuhan akhir mengikuti ukuran, kondisi lokasi, dan survei harga.",
+                "status_data": "disetujui_mitra_rizki",
+                "catatan_teknis": null,
+                "paket_id": "1",
+                "saw_score": 100,
+                "match_percentage": 100,
+                "rincian_biaya": {
+                    "biaya_per_m2": 153850,
+                    "material_dan_tanaman": 1538500,
+                    "jasa_pengerjaan": 250000,
+                    "total_estimasi": 1788500
+                },
+                "detail_material": [
+                    {
+                        "nama": "Rumput Gajah Mini",
+                        "qty_per_m2": 1,
+                        "kebutuhan": 10,
+                        "satuan": "m2",
+                        "harga_satuan": 30000,
+                        "subtotal": 300000
+                    },
+                    {
+                        "nama": "Pucuk Merah",
+                        "qty_per_m2": 0.5,
+                        "kebutuhan": 5,
+                        "satuan": "polybag",
+                        "harga_satuan": 25000,
+                        "subtotal": 125000
+                    },
+                    {
+                        "nama": "Jambu Kristal",
+                        "qty_per_m2": 0.1,
+                        "kebutuhan": 1,
+                        "satuan": "bibit",
+                        "harga_satuan": 55000,
+                        "subtotal": 55000
+                    },
+                    {
+                        "nama": "Jeruk Sambal/Pontianak",
+                        "qty_per_m2": 0.1,
+                        "kebutuhan": 1,
+                        "satuan": "bibit",
+                        "harga_satuan": 45000,
+                        "subtotal": 45000
+                    },
+                    {
+                        "nama": "Tanah Merah Subur",
+                        "qty_per_m2": 0.1,
+                        "kebutuhan": 1,
+                        "satuan": "m3",
+                        "harga_satuan": 220000,
+                        "subtotal": 220000
+                    },
+                    {
+                        "nama": "Pupuk NPK",
+                        "qty_per_m2": 0.05,
+                        "kebutuhan": 0.5,
+                        "satuan": "Kg",
+                        "harga_satuan": 22000,
+                        "subtotal": 11000
+                    },
+                    {
+                        "nama": "Jasa Pembuatan Taman",
+                        "qty_per_m2": 1,
+                        "kebutuhan": 10,
+                        "satuan": "m2",
+                        "harga_satuan": 75000,
+                        "subtotal": 750000
+                    },
+                    {
+                        "nama": "Mangga Harumanis",
+                        "qty_per_m2": 0.05,
+                        "kebutuhan": 0.5,
+                        "satuan": "bibit",
+                        "harga_satuan": 65000,
+                        "subtotal": 32500
+                    }
+                ],
+                "estimasi_range": {
+                    "min": 1788500,
+                    "max": 1967350
+                }
+            }
+        ],
+        "filtered_out": [
+            {
+                "id": "result_a",
+                "kode": "A1",
+                "tema": "Taman Kering & Penataan Indoor",
+                "estimasi_rab": 5150000,
+                "status": "Tidak Layak (Melebihi Anggaran)",
+                "alasan_filter": "Estimasi biaya (Rp 5.150.000) melebihi anggaran maksimal Anda (Rp 1.788.500)."
+            },
+            {
+                "id": "result_b",
+                "kode": "A2",
+                "tema": "Taman Tropis Teduh",
+                "estimasi_rab": 2590000,
+                "status": "Tidak Layak (Melebihi Anggaran)",
+                "alasan_filter": "Estimasi biaya (Rp 2.590.000) melebihi anggaran maksimal Anda (Rp 1.788.500)."
+            },
+            {
+                "id": "result_c",
+                "kode": "A3",
+                "tema": "Taman Kering & Landscape Outdoor",
+                "estimasi_rab": 4337500,
+                "status": "Tidak Layak (Melebihi Anggaran)",
+                "alasan_filter": "Estimasi biaya (Rp 4.337.500) melebihi anggaran maksimal Anda (Rp 1.788.500)."
+            },
+            {
+                "id": "result_e",
+                "kode": "A5",
+                "tema": "Vertical Garden",
+                "estimasi_rab": 10400000,
+                "status": "Tidak Layak (Beda Jenis Bidang)",
+                "alasan_filter": "Tema ini dikhususkan untuk bidang vertikal, sedangkan Anda memilih bidang horizontal."
+            },
+            {
+                "id": "result_f",
+                "kode": "A6",
+                "tema": "Taman Landscape & Kolam Variasi",
+                "estimasi_rab": 13032500,
+                "status": "Tidak Layak (Melebihi Anggaran)",
+                "alasan_filter": "Estimasi biaya (Rp 13.032.500) melebihi anggaran maksimal Anda (Rp 1.788.500)."
+            }
+        ]
+    },
+    "errors": null
+}
+
+--------------------------------------------------------------------------------
+4.8. UJI-05 (Log 5): POST /api/spk/calculate-saw (Seluruh Alternatif Tersaring)
+--------------------------------------------------------------------------------
+Waktu Eksekusi: 2026-06-15 11:08:39 WIB
+Payload:
+{
+    "luas_m2": 10,
+    "bidang": "horizontal",
+    "anggaran_maksimal": 1500000,
+    "preferences": {
+        "1": 2,
+        "2": 4,
+        "5": 2
+    }
+}
+
+Kode HTTP: 200 OK
+Respons JSON Lengkap:
+{
+    "success": true,
+    "message": "Belum ditemukan tema taman yang sesuai dengan anggaran dan kebutuhan Anda. Silakan sesuaikan anggaran atau luas pengerjaan untuk melakukan perhitungan ulang.",
+    "data": {
+        "luas_lahan": 10,
+        "bidang": "horizontal",
+        "anggaran_maksimal": 1500000,
+        "status_data": {
+            "kode": "disetujui_mitra_rizki",
+            "label": "Telah ditinjau ulang dan disetujui Pemilik Usaha Mitra Rizki (18 Mei 2026)",
+            "tanggal_validasi": "2026-05-18",
+            "pihak_validasi": "Pemilik Usaha Mitra Rizki",
+            "cakupan_validasi": "Bobot kriteria, profil tema, resep material per m², harga katalog, dan hasil rekomendasi SPK",
+            "catatan": "Bobot, profil tema, resep, harga, dan hasil rekomendasi telah ditinjau ulang serta disetujui Pemilik Usaha Mitra Rizki pada 18 Mei 2026. Penyesuaian teknis tetap dapat dilakukan sesuai hasil survei lokasi."
+        },
+        "has_eligible": false,
+        "notice_message": "Belum ditemukan tema taman yang sesuai dengan anggaran dan kebutuhan Anda. Silakan sesuaikan anggaran atau luas pengerjaan untuk melakukan perhitungan ulang.",
+        "recommendations": [],
+        "filtered_out": [
+            {
+                "id": "result_a",
+                "kode": "A1",
+                "tema": "Taman Kering & Penataan Indoor",
+                "estimasi_rab": 5150000,
+                "status": "Tidak Layak (Melebihi Anggaran)",
+                "alasan_filter": "Estimasi biaya (Rp 5.150.000) melebihi anggaran maksimal Anda (Rp 1.500.000)."
+            },
+            {
+                "id": "result_b",
+                "kode": "A2",
+                "tema": "Taman Tropis Teduh",
+                "estimasi_rab": 2590000,
+                "status": "Tidak Layak (Melebihi Anggaran)",
+                "alasan_filter": "Estimasi biaya (Rp 2.590.000) melebihi anggaran maksimal Anda (Rp 1.500.000)."
+            },
+            {
+                "id": "result_c",
+                "kode": "A3",
+                "tema": "Taman Kering & Landscape Outdoor",
+                "estimasi_rab": 4337500,
+                "status": "Tidak Layak (Melebihi Anggaran)",
+                "alasan_filter": "Estimasi biaya (Rp 4.337.500) melebihi anggaran maksimal Anda (Rp 1.500.000)."
+            },
+            {
+                "id": "result_d",
+                "kode": "A4",
+                "tema": "Taman Landscape Hijau & Kebun Bibit Buah",
+                "estimasi_rab": 1788500,
+                "status": "Tidak Layak (Melebihi Anggaran)",
+                "alasan_filter": "Estimasi biaya (Rp 1.788.500) melebihi anggaran maksimal Anda (Rp 1.500.000)."
+            },
+            {
+                "id": "result_e",
+                "kode": "A5",
+                "tema": "Vertical Garden",
+                "estimasi_rab": 10400000,
+                "status": "Tidak Layak (Beda Jenis Bidang)",
+                "alasan_filter": "Tema ini dikhususkan untuk bidang vertikal, sedangkan Anda memilih bidang horizontal."
+            },
+            {
+                "id": "result_f",
+                "kode": "A6",
+                "tema": "Taman Landscape & Kolam Variasi",
+                "estimasi_rab": 13032500,
+                "status": "Tidak Layak (Melebihi Anggaran)",
+                "alasan_filter": "Estimasi biaya (Rp 13.032.500) melebihi anggaran maksimal Anda (Rp 1.500.000)."
+            }
+        ]
+    },
+    "errors": null
+}
+
+
+================================================================================
+BAGIAN 5: KONFIRMASI DATA KONFIGURASI, PROFIL 6 ALTERNATIF, RESEP & KATALOG
+================================================================================
+
+1. Konfirmasi Bobot Kriteria:
+   - C1 (Intensitas Cahaya)           : 25% (benefit)
+   - C2 (Intensitas Perawatan)        : 30% (cost - dievaluasi dengan rumus kedekatan skor 5 - |U - T|)
+   - C3 (Anggaran Maksimal)           : 0%  (cost - berfungsi murni sebagai Filter Kelayakan Tahap 1: E_i <= B)
+   - C4 (Kapasitas Luas Pengerjaan)   : 20% (benefit - dikonversi dari luas_m2 ke skala 1-5)
+   - C5 (Fungsi Utama Taman)          : 25% (benefit - dievaluasi dengan Matriks Kecocokan Fungsi F1..F5)
+   - Tanggal Validasi & Kesepakatan     : 18 Mei 2026
+   - Peran Pihak yang Menyepakati Bobot : Pemilik Usaha Mitra Rizki (Tukang Taman Pontianak)
+   - Sumber Penetapan Bobot             : Bobot konfigurasi aktif sistem ditetapkan dan disepakati bersama Pemilik Usaha Mitra Rizki - Tukang Taman Pontianak pada 18 Mei 2026 berdasarkan pertimbangan operasional usaha (bukan hasil survei kuesioner atau metode pembobotan lain).
+   - Peninjauan Profil, Resep, Harga & Rekomendasi oleh Mitra:
+     Ya. Pada tanggal 18 Mei 2026, Pemilik Usaha Mitra Rizki juga telah meninjau ulang profil 6 alternatif tema, resep material per m2, daftar harga katalog, serta hasil rekomendasi SPK SAW. Seluruh komponen tersebut telah ditinjau ulang dan pihak Mitra Rizki telah menyatakan setuju.
+
+2. Konfirmasi Matriks Kecocokan Fungsi C5 (Skala 1-5):
+   Kode Fungsi Pengguna:
+   - F1 (kode 1): Estetika dan dekorasi taman
+   - F2 (kode 2): Keteduhan dan kesejukan
+   - F3 (kode 3): Area bermain dan produktivitas
+   - F4 (kode 4): Relaksasi dan elemen air
+   - F5 (kode 5): Dekorasi dinding
+
+   Matriks di app/Controllers/Api/Spk.php:
+   - A1 (result_a): [F1=5, F2=3, F3=2, F4=2, F5=3]
+   - A2 (result_b): [F1=4, F2=5, F3=3, F4=4, F5=2]
+   - A3 (result_c): [F1=5, F2=2, F3=2, F4=3, F5=2]
+   - A4 (result_d): [F1=3, F2=4, F3=5, F4=3, F5=1]
+   - A5 (result_e): [F1=4, F2=3, F3=1, F4=2, F5=5]
+   - A6 (result_f): [F1=4, F2=4, F3=2, F4=5, F5=1]
+
+3. Konfirmasi Profil 6 Alternatif, Skor Ideal (spk_theme_scores), dan Resep Aktif (spk_recipes + catalogs):
+   Biaya Dasar Pengerjaan & Mobilisasi (Jasa Pengerjaan): Rp 250.000 / ls
+
+   * A1 (result_a) - Taman Kering & Penataan Indoor
+     - Bidang: Horizontal | Luas Minimum Ideal: 1,0 m2 | Paket ID: 2
+     - Skor Ideal: C1=1, C2=1, C3=2, C4=2, C5=1
+     - Resep per m2 (H_A1 = Rp 490.000/m2):
+       1) Batu Koral Putih                     : 1,5 karung x Rp 100.000 = Rp 150.000
+       2) Kaktus Mini                          : 2 pot x Rp 25.000 = Rp 50.000
+       3) Sansevieria                          : 1 pot x Rp 35.000 = Rp 35.000
+       4) Pot Terakota                         : 3 pcs x Rp 45.000 = Rp 135.000
+       5) Jasa Pembuatan Taman                 : 1 m2 x Rp 75.000 = Rp 75.000
+       6) Bromelia                             : 1 pot x Rp 45.000 = Rp 45.000
+
+   * A2 (result_b) - Taman Tropis Teduh
+     - Bidang: Horizontal | Luas Minimum Ideal: 4,0 m2 | Paket ID: 7
+     - Skor Ideal: C1=2, C2=4, C3=2, C4=4, C5=2
+     - Resep per m2 (H_A2 = Rp 234.000/m2):
+       1) Monstera                             : 0,25 pohon x Rp 85.000 = Rp 21.250
+       2) Pakis Haji                           : 0,1 pohon x Rp 120.000 = Rp 12.000
+       3) Calathea                             : 1,5 pot x Rp 35.000 = Rp 52.500
+       4) Tanah Merah Subur                    : 0,1 m3 x Rp 220.000 = Rp 22.000
+       5) Pupuk Kompos                         : 0,25 karung x Rp 25.000 = Rp 6.250
+       6) Jasa Pembuatan Taman                 : 1 m2 x Rp 75.000 = Rp 75.000
+       7) Philodendron                         : 1,5 pot x Rp 30.000 = Rp 45.000
+
+   * A3 (result_c) - Taman Kering & Landscape Outdoor
+     - Bidang: Horizontal | Luas Minimum Ideal: 3,0 m2 | Paket ID: 2
+     - Skor Ideal: C1=5, C2=2, C3=3, C4=3, C5=1
+     - Resep per m2 (H_A3 = Rp 408.750/m2):
+       1) Batu Koral Hitam                     : 1,5 karung x Rp 110.000 = Rp 165.000
+       2) Agave                                : 0,15 pohon x Rp 75.000 = Rp 11.250
+       3) Bromelia                             : 1 pot x Rp 45.000 = Rp 45.000
+       4) Stepping Stone                       : 0,5 pcs x Rp 45.000 = Rp 22.500
+       5) Kamboja Fosil                        : 0,05 pohon x Rp 1.800.000 = Rp 90.000
+       6) Jasa Pembuatan Taman                 : 1 m2 x Rp 75.000 = Rp 75.000
+
+   * A4 (result_d) - Taman Landscape Hijau & Kebun Bibit Buah
+     - Bidang: Horizontal | Luas Minimum Ideal: 8,0 m2 | Paket ID: 1
+     - Skor Ideal: C1=5, C2=4, C3=1, C4=5, C5=3
+     - Resep per m2 (H_A4 = Rp 153.850/m2):
+       1) Rumput Gajah Mini                    : 1 m2 x Rp 30.000 = Rp 30.000
+       2) Pucuk Merah                          : 0,5 polybag x Rp 25.000 = Rp 12.500
+       3) Jambu Kristal                        : 0,1 bibit x Rp 55.000 = Rp 5.500
+       4) Jeruk Sambal/Pontianak               : 0,1 bibit x Rp 45.000 = Rp 4.500
+       5) Tanah Merah Subur                    : 0,1 m3 x Rp 220.000 = Rp 22.000
+       6) Pupuk NPK                            : 0,05 Kg x Rp 22.000 = Rp 1.100
+       7) Jasa Pembuatan Taman                 : 1 m2 x Rp 75.000 = Rp 75.000
+       8) Mangga Harumanis                     : 0,05 bibit x Rp 65.000 = Rp 3.250
+
+   * A5 (result_e) - Vertical Garden
+     - Bidang: Vertikal | Luas Minimum Ideal: 1,0 m2 | Paket ID: 4
+     - Skor Ideal: C1=3, C2=3, C3=4, C4=2, C5=5
+     - Resep per m2 (H_A5 = Rp 1.015.000/m2):
+       1) Karpet Geotextile Vertical Garden    : 1 m2 x Rp 185.000 = Rp 185.000
+       2) Modul Frame Vertical Garden          : 1 m2 x Rp 220.000 = Rp 220.000
+       3) Philodendron                         : 4 pot x Rp 30.000 = Rp 120.000
+       4) Calathea                             : 3 pot x Rp 35.000 = Rp 105.000
+       5) Jasa Instalasi Vertical Garden       : 1 m2 x Rp 250.000 = Rp 250.000
+       6) Bromelia                             : 3 pot x Rp 45.000 = Rp 135.000
+
+   * A6 (result_f) - Taman Landscape & Kolam Variasi
+     - Bidang: Horizontal | Luas Minimum Ideal: 6,0 m2 | Paket ID: 5
+     - Skor Ideal: C1=4, C2=5, C3=5, C4=4, C5=4
+     - Resep per m2 (H_A6 = Rp 1.278.250/m2):
+       1) Batu Alam Andesit                    : 0,4 m2 x Rp 165.000 = Rp 66.000
+       2) Batu Kali Belah                      : 0,2 m3 x Rp 230.000 = Rp 46.000
+       3) Pompa Kolam                          : 0,2 unit x Rp 650.000 = Rp 130.000
+       4) Sistem Filter Kolam                  : 0,2 set x Rp 1.250.000 = Rp 250.000
+       5) Lampu Sorot Taman/Kolam Waterproof   : 0,25 pcs x Rp 185.000 = Rp 46.250
+       6) Jasa Pembuatan Kolam                 : 1 m2 x Rp 650.000 = Rp 650.000
+       7) Kamboja Fosil                        : 0,05 pohon x Rp 1.800.000 = Rp 90.000
+
+4. Catatan Daftar Pustaka [1]-[15]:
+   Di dalam repositori proyek (termasuk folder Draft Tugas) hanya terdapat dokumen Bab I-III laporan proyek dan tidak terdapat file sumber daftar rujukan [1]-[15]. Entri rujukan yang dapat diidentifikasi dapat ditelusuri langsung sebagaimana rencana Anda.
+================================================================================

@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1200, initial-scale=1.0" />
+  <title>X-Banner POBE Siram Tumbuh Web Customer — Final Opsi 2 (60×160 cm)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <style>
+    @page {
+      size: 600mm 1600mm;
+      margin: 0;
+    }
+
+    @media print {
+      html {
+        zoom: 1.88976378;
+      }
+    }
+
+    :root {
+      --forest: #244B3A;
+      --forest-dark: #1A382B;
+      --sage: #8FAE91;
+      --sage-dark: #3E6250;
+      --sage-soft: #ECF2EE;
+      --sage-border: #D3E0D7;
+      --sand: #D9C5A1;
+      --sand-soft: #F2EDE3;
+      --sand-border: #E4D7BE;
+      --terracotta: #B45309;
+      --terracotta-dark: #92400E;
+      --canvas: #F7F8F4;
+      --surface: #FFFFFF;
+      --ink: #26332C;
+      --ink-muted: #5A6860;
+      --line: #E2E5DC;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    html, body {
+      width: 1200px;
+      height: 3200px;
+      overflow: hidden;
+      background: var(--canvas);
+      font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+      color: var(--ink);
+    }
+
+    h1, h2, h3, .font-heading {
+      font-family: 'Lora', Georgia, Cambria, serif;
+    }
+
+    .banner {
+      width: 1200px;
+      height: 3200px;
+      display: flex;
+      flex-direction: column;
+      background: var(--canvas);
+      overflow: hidden;
+    }
+
+    /* ================= 1. OFFICIAL PRODI LOGO BAR (SAFE-ZONE PROTECTED) ================= */
+    .logo-header-bar {
+      background: #ffffff;
+      border-bottom: 3px solid var(--sand);
+      padding: 58px 72px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      z-index: 10;
+    }
+
+    .prodi-left {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .logo-ubsi {
+      height: 82px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .prodi-text {
+      border-left: 2px solid var(--line);
+      padding-left: 18px;
+    }
+
+    .prodi-text .univ {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #1f2b7b;
+    }
+
+    .prodi-text .prodi {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+
+    .logos-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo-kdk {
+      height: 68px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .logo-akreditasi {
+      height: 84px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* ================= 2. FULL-BLEED FOREST HERO (JUDUL & DESKRIPSI) ================= */
+    .hero-full {
+      position: relative;
+      height: 805px;
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 46px 72px 54px;
+      color: #ffffff;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(26, 56, 43, 0.94) 0%,
+        rgba(36, 75, 58, 0.84) 50%,
+        rgba(26, 56, 43, 0.95) 100%
+      );
+      z-index: 1;
+    }
+
+    .hero-top, .hero-bottom {
+      position: relative;
+      z-index: 2;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 30px;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1.5px solid rgba(217, 197, 161, 0.48);
+      padding: 12px 24px 12px 14px;
+      border-radius: 18px;
+    }
+
+    .brand-mark {
+      width: 54px;
+      height: 54px;
+      border-radius: 13px;
+      background: var(--forest);
+      border: 1.5px solid rgba(217, 197, 161, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-pill .t1 {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.05;
+    }
+
+    .brand-pill .t2 {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--sand);
+      margin-top: 3px;
+    }
+
+    .pobe-badge {
+      background: var(--terracotta);
+      color: #ffffff;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      box-shadow: 0 8px 22px rgba(180, 83, 9, 0.42);
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--sand);
+      margin-bottom: 12px;
+    }
+
+    .hero-title {
+      font-size: 56px;
+      font-weight: 700;
+      line-height: 1.13;
+      letter-spacing: -0.015em;
+      margin-bottom: 18px;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.28);
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--sand);
+    }
+
+    .hero-desc {
+      font-size: 23px;
+      line-height: 1.5;
+      color: #E6ECE8;
+      max-width: 1020px;
+      font-weight: 400;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      background: rgba(26, 40, 33, 0.68);
+      border: 1.5px solid rgba(217, 197, 161, 0.36);
+      border-radius: 20px;
+      padding: 20px 24px;
+    }
+
+    .h-stat {
+      border-right: 1px solid rgba(255, 255, 255, 0.18);
+      padding-right: 12px;
+    }
+
+    .h-stat:last-child {
+      border-right: none;
+      padding-right: 0;
+    }
+
+    .h-stat .num {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 34px;
+      font-weight: 700;
+      color: var(--sand);
+      line-height: 1.05;
+    }
+
+    .h-stat .lbl {
+      font-size: 16px;
+      font-weight: 600;
+      color: #E6ECE8;
+      margin-top: 4px;
+    }
+
+    /* ================= 3. MIDDLE CONTENT ================= */
+    .mid {
+      flex: 1;
+      padding: 36px 72px 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 26px;
+    }
+
+    .sec-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .sec-row h2 {
+      font-size: 33px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .sec-chip {
+      background: var(--sand-soft);
+      border: 1px solid var(--sand-border);
+      color: var(--terracotta-dark);
+      font-size: 15px;
+      font-weight: 700;
+      padding: 7px 16px;
+      border-radius: 999px;
+    }
+
+    /* SCREENSHOT PRODUK ASLI */
+    .shots-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .browser-card {
+      background: #ffffff;
+      border: 1.5px solid var(--line);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 28px rgba(36, 75, 58, 0.08);
+    }
+
+    .browser-bar {
+      background: #EEF1EA;
+      border-bottom: 1px solid var(--line);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .url-pill {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 3px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--sage-dark);
+    }
+
+    .shot-img-wrap {
+      width: 100%;
+      height: 325px;
+      overflow: hidden;
+      background: var(--canvas);
+    }
+
+    .shot-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    .shot-cap {
+      padding: 12px 18px;
+      background: #ffffff;
+      border-top: 1px solid var(--line);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--forest);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .shot-cap span {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    /* KEUNGGULAN & FITUR UTAMA */
+    .feat-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .feat-row {
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: 20px;
+      padding: 19px 24px;
+      display: grid;
+      grid-template-columns: 64px 1fr auto;
+      align-items: center;
+      gap: 20px;
+      box-shadow: 0 6px 18px rgba(36, 75, 58, 0.04);
+    }
+
+    .feat-ico {
+      width: 64px;
+      height: 64px;
+      border-radius: 17px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+    }
+
+    .feat-row h3 {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .feat-row p {
+      font-size: 17px;
+      line-height: 1.42;
+      color: var(--ink-muted);
+    }
+
+    .feat-tag {
+      font-size: 14px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 8px 14px;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+
+    /* DEEP FOREST SPK SAW PANEL */
+    .spk-forest {
+      background: linear-gradient(135deg, var(--forest-dark) 0%, var(--forest) 100%);
+      border-radius: 24px;
+      padding: 28px 32px;
+      color: #ffffff;
+      box-shadow: 0 14px 32px rgba(26, 56, 43, 0.16);
+    }
+
+    .spk-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .spk-head h2 {
+      font-size: 31px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .spk-head .pill {
+      background: rgba(217, 197, 161, 0.18);
+      border: 1.5px solid var(--sand);
+      color: var(--sand);
+      font-size: 15px;
+      font-weight: 700;
+      padding: 7px 16px;
+      border-radius: 999px;
+    }
+
+    .steps-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .step-card {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .step-no {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--sand);
+      margin-bottom: 6px;
+    }
+
+    .step-card h4 {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 21px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .step-card p {
+      font-size: 16px;
+      line-height: 1.42;
+      color: #D7E3DC;
+    }
+
+    .weights-row {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .w-pill {
+      background: var(--sand-soft);
+      border-radius: 12px;
+      padding: 11px 12px;
+      text-align: center;
+    }
+
+    .w-pill strong {
+      display: block;
+      font-family: 'Lora', Georgia, serif;
+      font-size: 25px;
+      font-weight: 700;
+      color: var(--forest);
+      line-height: 1.1;
+    }
+
+    .w-pill.t strong { color: var(--terracotta); }
+
+    .w-pill span {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    /* 7 TEMA TROPIS COMPACT */
+    .themes-card {
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: 20px;
+      padding: 20px 24px;
+    }
+
+    .themes-card h3 {
+      font-size: 23px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+
+    .t-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .t-chip {
+      background: var(--canvas);
+      border: 1.5px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .t-chip b {
+      color: var(--forest);
+      background: var(--sage-soft);
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+
+    .t-chip.highlight {
+      background: var(--sage-soft);
+      border-color: var(--sage-border);
+    }
+
+    /* IDENTITAS PENYUSUN / TIM KARYA (WAJIB POBE) */
+    .author-card {
+      background: var(--sand-soft);
+      border: 1.5px solid var(--sand-border);
+      border-radius: 22px;
+      padding: 22px 28px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .author-kicker {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--terracotta-dark);
+      margin-bottom: 6px;
+    }
+
+    .author-name {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+
+    .author-sub {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--forest);
+      margin-top: 6px;
+    }
+
+    .author-meta-box {
+      background: #ffffff;
+      border: 1.5px solid var(--line);
+      border-radius: 16px;
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 16px;
+      border-bottom: 1px dashed var(--line);
+      padding-bottom: 6px;
+    }
+
+    .meta-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .meta-row span {
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .meta-row strong {
+      color: var(--ink);
+      font-weight: 800;
+    }
+
+    /* ================= 4. BOTTOM DEEP FOREST DOCK + QR PLACEHOLDER ================= */
+    .bottom-dock {
+      background: var(--forest-dark);
+      color: #ffffff;
+      padding: 36px 72px 66px;
+      display: grid;
+      grid-template-columns: 1fr 212px;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .cta-btn-pill {
+      display: inline-block;
+      background: var(--terracotta);
+      color: #ffffff;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 9px 20px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .bottom-dock h3 {
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1.15;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .bottom-dock p {
+      font-size: 19px;
+      line-height: 1.45;
+      color: #C5D4CB;
+      margin-bottom: 16px;
+    }
+
+    .contact-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--sand);
+    }
+
+    .qr-box {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 15px;
+      text-align: center;
+    }
+
+    .qr-inner {
+      width: 180px;
+      height: 180px;
+      margin: 0 auto 8px;
+      border-radius: 14px;
+      background: var(--canvas);
+      border: 2px dashed var(--forest);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .qr-txt {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--forest);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .qr-sub {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--terracotta);
+    }
+  </style>
+</head>
+<body>
+  <div class="banner">
+    <!-- 1. HEADER RESMI 3 LOGO WAJIB PROGRAM STUDI UBSI -->
+    <div class="logo-header-bar">
+      <div class="prodi-left">
+        <img class="logo-ubsi" src="./logos/logo-ubsi.png" alt="Logo Universitas Bina Sarana Informatika" />
+        <div class="prodi-text">
+          <div class="univ">Universitas Bina Sarana Informatika</div>
+          <div class="prodi">Program Studi Sistem Informasi</div>
+        </div>
+      </div>
+      <div class="logos-right">
+        <img class="logo-kdk" src="./logos/logo-kdk.png" alt="Kampus Digital Kreatif" />
+        <img class="logo-akreditasi" src="./logos/logo-akreditasi.png" alt="Akreditasi Unggul BAN-PT UBSI" />
+      </div>
+    </div>
+
+    <!-- 2. FULL-BLEED BOTANICAL HERO (NAMA/JUDUL KARYA & DESKRIPSI SINGKAT) -->
+    <header class="hero-full">
+      <img class="hero-bg" src="./hero-garden.jpg" alt="Taman Tropis Siram Tumbuh Pontianak" />
+      <div class="hero-overlay"></div>
+
+      <div class="hero-top">
+        <div class="brand-row">
+          <div class="brand-pill">
+            <div class="brand-mark">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#F7F8F4" stroke-width="1.9">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21V9m0 0C12 5 8 3 4 4c0 4 2 8 8 5zm0 0c0-4 4-6 8-5 0 4-2 8-8 5z" />
+              </svg>
+            </div>
+            <div>
+              <div class="t1">Siram Tumbuh</div>
+              <div class="t2">Mitra Rizki &middot; Pontianak</div>
+            </div>
+          </div>
+          <div class="pobe-badge">Pameran Karya &middot; Web Customer</div>
+        </div>
+
+        <span class="hero-kicker">Judul Karya Proyek Sistem Informasi</span>
+        <h1 class="hero-title">
+          Website Pemesanan Jasa Lanskap &amp; <em>Rekomendasi Taman Tropis</em> Berbasis SPK SAW pada Mitra Rizki Pontianak
+        </h1>
+        <p class="hero-desc">
+          Platform web pelanggan yang mendigitalisasi layanan lanskap Mitra Rizki Pontianak — membantu calon klien memilih konsep taman tropis adaptif tanah gambut melalui simulasi SPK SAW 2-Tahap transparan, estimasi RAB PDF otomatis, booking survei, hingga pantau progres proyek secara real-time.
+        </p>
+      </div>
+
+      <div class="hero-bottom">
+        <div class="hero-stats">
+          <div class="h-stat">
+            <div class="num">7 Tema</div>
+            <div class="lbl">Taman Tropis T01–T07</div>
+          </div>
+          <div class="h-stat">
+            <div class="num">42 Spesies</div>
+            <div class="lbl">Tanaman Adaptif Gambut</div>
+          </div>
+          <div class="h-stat">
+            <div class="num">SPK SAW</div>
+            <div class="lbl">Matriks &amp; RAB PDF</div>
+          </div>
+          <div class="h-stat">
+            <div class="num">Real-Time</div>
+            <div class="lbl">Desain 2D &amp; Progres</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 3. MIDDLE CONTENT -->
+    <main class="mid">
+      <!-- VISUAL / SCREENSHOT PRODUK ASLI -->
+      <section>
+        <div class="sec-row">
+          <h2>Visual &amp; Antarmuka Web Customer</h2>
+          <span class="sec-chip">Laravel 12 &middot; Blade &middot; Tailwind v4</span>
+        </div>
+        <div class="shots-grid">
+          <div class="browser-card">
+            <div class="browser-bar">
+              <div class="dots">
+                <span style="background:#ef4444"></span>
+                <span style="background:#f59e0b"></span>
+                <span style="background:#10b981"></span>
+              </div>
+              <div class="url-pill">siramtumbuh.web / beranda</div>
+            </div>
+            <div class="shot-img-wrap">
+              <img src="./screenshots/shot-home.png" alt="Screenshot Beranda Siram Tumbuh Web Customer" />
+            </div>
+            <div class="shot-cap">
+              Halaman Beranda &amp; Katalog
+              <span>Hero &amp; 7 Tema Tropis</span>
+            </div>
+          </div>
+
+          <div class="browser-card">
+            <div class="browser-bar">
+              <div class="dots">
+                <span style="background:#ef4444"></span>
+                <span style="background:#f59e0b"></span>
+                <span style="background:#10b981"></span>
+              </div>
+              <div class="url-pill">siramtumbuh.web / spk</div>
+            </div>
+            <div class="shot-img-wrap">
+              <img src="./screenshots/shot-spk.png" alt="Screenshot Simulasi SPK SAW Siram Tumbuh" />
+            </div>
+            <div class="shot-cap">
+              Wizard Simulasi SPK SAW
+              <span>4 Langkah &amp; Auto RAB</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- KEUNGGULAN & FITUR UTAMA -->
+      <section>
+        <div class="sec-row">
+          <h2>Keunggulan &amp; Fitur Utama Karya</h2>
+          <span class="sec-chip">End-to-End Customer Journey</span>
+        </div>
+        <div class="feat-stack">
+          <div class="feat-row">
+            <div class="feat-ico" style="background: var(--forest);">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21V9m0 0C12 5 8 3 4 4c0 4 2 8 8 5zm0 0c0-4 4-6 8-5 0 4-2 8-8 5z"/></svg>
+            </div>
+            <div>
+              <h3>Katalog 7 Tema Tropis, 42 Tanaman &amp; Bandingkan</h3>
+              <p>Detail karakter desain, syarat cahaya, kesesuaian lahan gambut Pontianak, 8 paket layanan, wishlist favorit, &amp; perbandingan hingga 3 tema.</p>
+            </div>
+            <span class="feat-tag" style="background: var(--sage-soft); color: var(--forest);">Eksplorasi</span>
+          </div>
+
+          <div class="feat-row">
+            <div class="feat-ico" style="background: var(--terracotta);">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </div>
+            <div>
+              <h3>Booking Survei &amp; Persetujuan Desain 2D Berversi</h3>
+              <p>Booking otomatis terisi dari hasil SPK, unggah foto lokasi, tinjau riwayat versi desain 2D, serta setujui atau ajukan revisi digital.</p>
+            </div>
+            <span class="feat-tag" style="background: var(--sand-soft); color: var(--terracotta-dark);">Pemesanan</span>
+          </div>
+
+          <div class="feat-row">
+            <div class="feat-ico" style="background: var(--sage-dark);">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <div>
+              <h3>Progres Harian Real-Time, Midtrans &amp; Live Chat</h3>
+              <p>Galeri foto progres pengerjaan, pembayaran Midtrans Snap / transfer manual, unduh Invoice PDF resmi, notifikasi, &amp; live chat admin.</p>
+            </div>
+            <span class="feat-tag" style="background: var(--sage-soft); color: var(--sage-dark);">Transparan</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SPK SAW FOREST HIGHLIGHT -->
+      <section class="spk-forest">
+        <div class="spk-head">
+          <h2>SPK SAW 2-Tahap &amp; Ekspor RAB PDF</h2>
+          <span class="pill">Ref. Perwali Pontianak No. 27/2025</span>
+        </div>
+
+        <div class="steps-3">
+          <div class="step-card">
+            <div class="step-no">Tahap 01</div>
+            <h4>Filter Kelayakan</h4>
+            <p>Menyaring orientasi bidang (horizontal/vertikal) &amp; kesesuaian anggaran maksimal pelanggan.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-no">Tahap 02</div>
+            <h4>Transparansi SAW</h4>
+            <p>Menampilkan matriks X<sub>ij</sub>, normalisasi R<sub>ij</sub>, dan skor preferensi V<sub>i</sub> secara terbuka.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-no">Output</div>
+            <h4>Top-3 &amp; RAB PDF</h4>
+            <p>Peringkat tema terbaik, perbandingan 3 tema, &amp; unduh dokumen estimasi RAB PDF A4.</p>
+          </div>
+        </div>
+
+        <div class="weights-row">
+          <div class="w-pill"><strong>25%</strong><span>C1 Cahaya</span></div>
+          <div class="w-pill t"><strong>30%</strong><span>C2 Perawatan</span></div>
+          <div class="w-pill"><strong>20%</strong><span>C4 Luas Lahan</span></div>
+          <div class="w-pill t"><strong>25%</strong><span>C5 Fungsi</span></div>
+        </div>
+      </section>
+
+      <!-- 7 TEMA TROPIS -->
+      <section class="themes-card">
+        <h3>7 Konsep Tema Taman Tropis Pontianak (T01–T07)</h3>
+        <div class="t-chips">
+          <span class="t-chip"><b>T01</b> Tropical Color Garden</span>
+          <span class="t-chip"><b>T02</b> Tropical Shade Retreat</span>
+          <span class="t-chip"><b>T03</b> Edible Tropical Garden</span>
+          <span class="t-chip"><b>T04</b> Tropical Water Garden</span>
+          <span class="t-chip"><b>T05</b> Tropical Vertical Garden</span>
+          <span class="t-chip highlight"><b>T06</b> Peatland Adaptive (Gambut)</span>
+          <span class="t-chip"><b>T07</b> Tropical Pollinator Garden</span>
+        </div>
+      </section>
+
+      <!-- IDENTITAS PENYUSUN KARYA (WAJIB POBE) -->
+      <section class="author-card">
+        <div>
+          <div class="author-kicker">Penyusun / Pengembang Karya</div>
+          <div class="author-name">Muhamad Ferdyanto</div>
+          <div class="author-sub">NIM: 19221608 &middot; Prodi Sistem Informasi</div>
+        </div>
+        <div class="author-meta-box">
+          <div class="meta-row">
+            <span>Institusi</span>
+            <strong>Universitas Bina Sarana Informatika</strong>
+          </div>
+          <div class="meta-row">
+            <span>Program Studi</span>
+            <strong>Sistem Informasi (S1)</strong>
+          </div>
+          <div class="meta-row">
+            <span>Mitra Usaha</span>
+            <strong>Mitra Rizki — Pontianak</strong>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 4. BOTTOM DOCK + QR CODE PLACEHOLDER -->
+    <footer class="bottom-dock">
+      <div>
+        <span class="cta-btn-pill">Coba Demo Web Customer di Booth!</span>
+        <h3>Simulasikan Taman Tropis Anda<br/>Bersama Siram Tumbuh</h3>
+        <p>Pindai QR Code di samping untuk mengakses demo Website Pelanggan Siram Tumbuh, mencoba rekomendasi SPK SAW, dan mengunduh estimasi RAB PDF.</p>
+        <div class="contact-line">
+          <span>📍 Mitra Rizki — Jl. Parit Demang, Pontianak Selatan</span>
+          <span>🌿 Siram Tumbuh Customer Web</span>
+        </div>
+      </div>
+
+      <!-- PLACEHOLDER QR CODE: Ganti blok <svg> ini dengan <img src="./qr-demo.png" ...> saat link demo tersedia -->
+      <div class="qr-box">
+        <div class="qr-inner">
+          <svg width="104" height="104" viewBox="0 0 24 24" fill="none" stroke="#244B3A" stroke-width="1.6">
+            <rect x="3" y="3" width="7" height="7" rx="1"/>
+            <rect x="5" y="5" width="3" height="3" fill="#244B3A"/>
+            <rect x="14" y="3" width="7" height="7" rx="1"/>
+            <rect x="16" y="5" width="3" height="3" fill="#244B3A"/>
+            <rect x="3" y="14" width="7" height="7" rx="1"/>
+            <rect x="5" y="16" width="3" height="3" fill="#244B3A"/>
+            <path d="M14 14h3v3h-3zM19 14h2v2h-2zM14 19h2v2h-2zM18 18h3v3h-3z" fill="#B45309" stroke="none"/>
+          </svg>
+          <span class="qr-sub">QR DEMO (PLACEHOLDER)</span>
+        </div>
+        <div class="qr-txt">Scan Tautan Demo</div>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

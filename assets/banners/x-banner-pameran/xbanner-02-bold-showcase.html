@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1200, initial-scale=1.0" />
+  <title>X-Banner Siram Tumbuh — Opsi 2 (Bold Showcase 60×160 cm)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    @page {
+      size: 600mm 1600mm;
+      margin: 0;
+    }
+
+    @media print {
+      html {
+        zoom: 1.88976378;
+      }
+    }
+
+    :root {
+      --primary: #435ebe;
+      --navy: #25396f;
+      --navy-deep: #152245;
+      --green: #198754;
+      --mint: #5ddab4;
+      --purple: #9694ff;
+      --sky: #57caeb;
+      --coral: #ff7976;
+      --bg: #f2f7ff;
+      --surface: #ffffff;
+      --body: #607080;
+      --muted: #7c8db5;
+      --border: #dce7f1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    html, body {
+      width: 1200px;
+      height: 3200px;
+      overflow: hidden;
+      background: #ffffff;
+      font-family: 'Nunito', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      color: var(--body);
+    }
+
+    .banner {
+      width: 1200px;
+      height: 3200px;
+      display: flex;
+      flex-direction: column;
+      background: #ffffff;
+      overflow: hidden;
+    }
+
+    /* ================= FULL-BLEED PHOTO HERO ================= */
+    .hero-full {
+      position: relative;
+      height: 1140px;
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 84px 72px 110px;
+      color: #ffffff;
+    }
+
+    .hero-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+
+    .hero-gradient {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(21, 34, 69, 0.92) 0%,
+        rgba(37, 57, 111, 0.78) 44%,
+        rgba(67, 94, 190, 0.56) 72%,
+        rgba(21, 34, 69, 0.94) 100%
+      );
+      z-index: 1;
+    }
+
+    .hero-top, .hero-bottom {
+      position: relative;
+      z-index: 2;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 52px;
+    }
+
+    .logo-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 18px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      padding: 14px 26px 14px 16px;
+      border-radius: 22px;
+    }
+
+    .logo-mark {
+      width: 62px;
+      height: 62px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #435ebe, #198754);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-pill .t1 {
+      font-size: 34px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+
+    .logo-pill .t2 {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--mint);
+      margin-top: 4px;
+    }
+
+    .campus-tag {
+      background: var(--green);
+      color: #ffffff;
+      padding: 14px 26px;
+      border-radius: 999px;
+      font-size: 19px;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      box-shadow: 0 8px 22px rgba(25, 135, 84, 0.42);
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--mint);
+      margin-bottom: 18px;
+    }
+
+    .hero-title {
+      font-size: 92px;
+      font-weight: 900;
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+      margin-bottom: 24px;
+      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    .hero-desc {
+      font-size: 31px;
+      line-height: 1.46;
+      color: rgba(255, 255, 255, 0.92);
+      font-weight: 600;
+      max-width: 960px;
+    }
+
+    /* Glass stat strip at bottom of hero */
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      background: rgba(15, 23, 42, 0.56);
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      border-radius: 24px;
+      padding: 24px 26px;
+    }
+
+    .h-stat {
+      border-right: 1px solid rgba(255, 255, 255, 0.18);
+      padding-right: 14px;
+    }
+
+    .h-stat:last-child {
+      border-right: none;
+      padding-right: 0;
+    }
+
+    .h-stat .num {
+      font-size: 40px;
+      font-weight: 900;
+      color: var(--mint);
+      line-height: 1.05;
+    }
+
+    .h-stat .lbl {
+      font-size: 18px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.88);
+      margin-top: 4px;
+    }
+
+    /* ================= MIDDLE BODY ================= */
+    .mid-body {
+      flex: 1;
+      background: var(--bg);
+      padding: 54px 72px 54px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 34px;
+      position: relative;
+    }
+
+    .mid-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .mid-heading h2 {
+      font-size: 38px;
+      font-weight: 900;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+    }
+
+    .mid-heading .chip {
+      background: #ebf3ff;
+      color: var(--primary);
+      font-size: 18px;
+      font-weight: 800;
+      padding: 8px 18px;
+      border-radius: 999px;
+    }
+
+    /* Feature Timeline / Vertical Accent Cards */
+    .pillars {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .pillar-card {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 26px 30px;
+      display: grid;
+      grid-template-columns: 84px 1fr auto;
+      align-items: center;
+      gap: 24px;
+      border: 1.5px solid var(--border);
+      box-shadow: 0 10px 26px rgba(37, 57, 111, 0.05);
+    }
+
+    .pillar-icon {
+      width: 84px;
+      height: 84px;
+      border-radius: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+    }
+
+    .pillar-card h3 {
+      font-size: 30px;
+      font-weight: 900;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .pillar-card p {
+      font-size: 21px;
+      line-height: 1.42;
+      color: var(--body);
+      font-weight: 600;
+    }
+
+    .pillar-tag {
+      font-size: 17px;
+      font-weight: 900;
+      padding: 10px 18px;
+      border-radius: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    /* SPK SAW Visual Formula Banner */
+    .spk-hero-box {
+      background: linear-gradient(135deg, #25396f 0%, #435ebe 100%);
+      border-radius: 28px;
+      padding: 36px 38px;
+      color: #ffffff;
+      box-shadow: 0 16px 36px rgba(37, 57, 111, 0.18);
+    }
+
+    .spk-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+
+    .spk-top-row h2 {
+      font-size: 36px;
+      font-weight: 900;
+      color: #ffffff;
+    }
+
+    .spk-valid-badge {
+      background: rgba(93, 218, 180, 0.2);
+      border: 1.5px solid #5ddab4;
+      color: #5ddab4;
+      font-size: 18px;
+      font-weight: 800;
+      padding: 8px 18px;
+      border-radius: 999px;
+    }
+
+    .flow-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .flow-step {
+      background: rgba(255, 255, 255, 0.11);
+      border: 1.5px solid rgba(255, 255, 255, 0.18);
+      border-radius: 20px;
+      padding: 22px;
+    }
+
+    .step-no {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--mint);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }
+
+    .flow-step h4 {
+      font-size: 24px;
+      font-weight: 900;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .flow-step p {
+      font-size: 19px;
+      line-height: 1.42;
+      color: rgba(255, 255, 255, 0.86);
+      font-weight: 600;
+    }
+
+    .criteria-bar {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .crit-pill {
+      background: #ffffff;
+      color: var(--navy);
+      border-radius: 14px;
+      padding: 13px 16px;
+      text-align: center;
+    }
+
+    .crit-pill strong {
+      display: block;
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+
+    .crit-pill.g strong { color: var(--green); }
+
+    .crit-pill span {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--body);
+    }
+
+    /* Services Compact Row */
+    .services-strip {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 26px 30px;
+      border: 1.5px solid var(--border);
+    }
+
+    .services-strip h3 {
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--navy);
+      margin-bottom: 16px;
+    }
+
+    .svc-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .svc-item {
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .svc-item::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--green);
+      flex-shrink: 0;
+    }
+
+    /* ================= BOTTOM NAVY DOCK ================= */
+    .bottom-bar {
+      background: var(--navy-deep);
+      color: #ffffff;
+      padding: 46px 72px 68px;
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .bottom-cta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--green);
+      color: #ffffff;
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-size: 19px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .bottom-bar h3 {
+      font-size: 44px;
+      font-weight: 900;
+      line-height: 1.12;
+      margin-bottom: 14px;
+    }
+
+    .bottom-bar p {
+      font-size: 22px;
+      line-height: 1.45;
+      color: rgba(255, 255, 255, 0.82);
+      margin-bottom: 22px;
+      font-weight: 600;
+    }
+
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--mint);
+    }
+
+    .qr-card {
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 18px;
+      text-align: center;
+    }
+
+    .qr-inner {
+      width: 184px;
+      height: 184px;
+      margin: 0 auto 10px;
+      border-radius: 14px;
+      background: #f2f7ff;
+      border: 2px dashed var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qr-label {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--navy);
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+  <div class="banner">
+    <!-- TOP FULL-BLEED PHOTO HERO -->
+    <header class="hero-full">
+      <img class="hero-bg-img" src="./hero-garden.jpg" alt="Taman Modern Siram Tumbuh" />
+      <div class="hero-gradient"></div>
+
+      <div class="hero-top">
+        <div class="brand-row">
+          <div class="logo-pill">
+            <div class="logo-mark">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22v-7"/>
+                <path d="M12 15C7.5 15 4 11.5 4 7c0-.7.1-1.3.3-2 4.3 0 7.7 3.4 7.7 7.7"/>
+                <path d="M12 15c4.5 0 8-3.5 8-8 0-.7-.1-1.3-.3-2-4.3 0-7.7 3.4-7.7 7.7"/>
+              </svg>
+            </div>
+            <div>
+              <div class="t1">SIRAM TUMBUH</div>
+              <div class="t2">Mitra Rizki • Pontianak</div>
+            </div>
+          </div>
+          <div class="campus-tag">Expo Proyek SI • UBSI</div>
+        </div>
+
+        <span class="hero-kicker">Smart Landscaping Ecosystem</span>
+        <h1 class="hero-title">
+          Rancang &amp; Kelola<br/>
+          Taman Impian<br/>
+          Lebih Cerdas
+        </h1>
+        <p class="hero-desc">
+          Platform digital terintegrasi untuk pemesanan jasa lanskap, rekomendasi tema taman berbasis SPK SAW 2-Tahap, kalkulasi RAB otomatis, dan monitoring progres real-time.
+        </p>
+      </div>
+
+      <div class="hero-bottom">
+        <div class="hero-stats">
+          <div class="h-stat">
+            <div class="num">3 App</div>
+            <div class="lbl">Web, Customer, Worker</div>
+          </div>
+          <div class="h-stat">
+            <div class="num">15 Modul</div>
+            <div class="lbl">Dashboard Admin</div>
+          </div>
+          <div class="h-stat">
+            <div class="num">2-Tahap</div>
+            <div class="lbl">SPK SAW &amp; Filter</div>
+          </div>
+          <div class="h-stat">
+            <div class="num">Auto RAB</div>
+            <div class="lbl">Estimasi Transparan</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- MIDDLE CONTENT -->
+    <main class="mid-body">
+      <!-- 3 PILAR EKOSISTEM -->
+      <section>
+        <div class="mid-heading">
+          <h2>Arsitektur 3 Platform Terintegrasi</h2>
+          <span class="chip">CodeIgniter 4 • Flutter • MySQL</span>
+        </div>
+
+        <div class="pillars">
+          <div class="pillar-card">
+            <div class="pillar-icon" style="background:#435ebe;">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </div>
+            <div>
+              <h3>Web Admin &amp; REST API</h3>
+              <p>Kontrol terpusat proyek klien, katalog RAB, stok gudang &amp; alat, analitik keuangan, serta pengelolaan bobot SPK.</p>
+            </div>
+            <span class="pillar-tag" style="background:#ebf3ff;color:#435ebe;">Admin</span>
+          </div>
+
+          <div class="pillar-card">
+            <div class="pillar-icon" style="background:#198754;">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            </div>
+            <div>
+              <h3>Customer Mobile App</h3>
+              <p>Booking layanan, simulasi rekomendasi tema &amp; RAB, pantau timeline foto progres, pembayaran Midtrans, &amp; live chat.</p>
+            </div>
+            <span class="pillar-tag" style="background:#d2ffe8;color:#198754;">Pelanggan</span>
+          </div>
+
+          <div class="pillar-card">
+            <div class="pillar-icon" style="background:#9694ff;">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            </div>
+            <div>
+              <h3>Worker Mobile App</h3>
+              <p>Jadwal penugasan lapangan, absensi clock-in/out harian, unggah bukti progres kerja, dan pengajuan material.</p>
+            </div>
+            <span class="pillar-tag" style="background:#f1f0ff;color:#5b58d6;">Pekerja</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SPK SAW 2-TAHAP HIGHLIGHT -->
+      <section class="spk-hero-box">
+        <div class="spk-top-row">
+          <h2>Inovasi SPK SAW 2-Tahap</h2>
+          <span class="spk-valid-badge">✓ Disetujui Mitra Rizki</span>
+        </div>
+
+        <div class="flow-steps">
+          <div class="flow-step">
+            <div class="step-no">Langkah 01</div>
+            <h4>Input Lahan &amp; Budget</h4>
+            <p>Pilih orientasi bidang, luas (m²), batas anggaran, cahaya, perawatan, &amp; fungsi taman.</p>
+          </div>
+          <div class="flow-step">
+            <div class="step-no">Langkah 02</div>
+            <h4>Filter Kelayakan</h4>
+            <p>Sistem menyaring tema sesuai bidang &amp; memastikan estimasi RAB ≤ anggaran klien.</p>
+          </div>
+          <div class="flow-step">
+            <div class="step-no">Langkah 03</div>
+            <h4>Top-3 &amp; Auto RAB</h4>
+            <p>Pemeringkatan SAW menampilkan 3 tema terbaik beserta estimasi biaya akurat.</p>
+          </div>
+        </div>
+
+        <div class="criteria-bar">
+          <div class="crit-pill"><strong>25%</strong><span>C1 Cahaya</span></div>
+          <div class="crit-pill g"><strong>30%</strong><span>C2 Perawatan</span></div>
+          <div class="crit-pill"><strong>20%</strong><span>C4 Luas</span></div>
+          <div class="crit-pill g"><strong>25%</strong><span>C5 Fungsi</span></div>
+        </div>
+      </section>
+
+      <!-- 6 TEMA LAYANAN -->
+      <section class="services-strip">
+        <h3>6 Tema Taman &amp; Layanan Mitra Rizki</h3>
+        <div class="svc-grid">
+          <div class="svc-item">Taman Kering Indoor</div>
+          <div class="svc-item">Taman Tropis Teduh</div>
+          <div class="svc-item">Taman Kering Outdoor</div>
+          <div class="svc-item">Landscape &amp; Bibit Buah</div>
+          <div class="svc-item">Vertical Garden</div>
+          <div class="svc-item">Landscape &amp; Kolam</div>
+        </div>
+      </section>
+    </main>
+
+    <!-- BOTTOM CTA & QR -->
+    <footer class="bottom-bar">
+      <div>
+        <div class="bottom-cta-pill">Kunjungi Booth &amp; Coba Demo</div>
+        <h3>Rasakan Pengalaman<br/>Siram Tumbuh Langsung</h3>
+        <p>Pindai QR untuk mencoba simulasi rekomendasi SPK SAW, mengunduh APK Customer App, atau melihat dashboard Web Admin.</p>
+        <div class="contact-row">
+          <span>📍 Jl. Parit Demang, Pontianak Selatan</span>
+          <span>🎓 Universitas Bina Sarana Informatika</span>
+        </div>
+      </div>
+
+      <!-- Ganti SVG placeholder ini dengan gambar QR Code asli Anda -->
+      <div class="qr-card">
+        <div class="qr-inner">
+          <svg width="110" height="110" viewBox="0 0 24 24" fill="none" stroke="#25396f" stroke-width="1.6">
+            <rect x="3" y="3" width="7" height="7" rx="1"/>
+            <rect x="5" y="5" width="3" height="3" fill="#25396f"/>
+            <rect x="14" y="3" width="7" height="7" rx="1"/>
+            <rect x="16" y="5" width="3" height="3" fill="#25396f"/>
+            <rect x="3" y="14" width="7" height="7" rx="1"/>
+            <rect x="5" y="16" width="3" height="3" fill="#25396f"/>
+            <path d="M14 14h3v3h-3zM19 14h2v2h-2zM14 19h2v2h-2zM18 18h3v3h-3z" fill="#198754" stroke="none"/>
+          </svg>
+        </div>
+        <div class="qr-label">Scan Demo / APK</div>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

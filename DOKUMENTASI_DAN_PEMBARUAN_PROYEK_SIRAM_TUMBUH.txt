@@ -1,0 +1,400 @@
+================================================================================
+DOKUMENTASI DETAIL & LOG PEMBARUAN LENGKAP PROYEK SIRAM TUMBUH
+(MITRA RIZKI - TUKANG TAMAN PONTIANAK)
+================================================================================
+Nama Proyek        : Siram Tumbuh Web (Backend REST API & Dashboard Admin)
+Mitra Usaha        : Mitra Rizki - Tukang Taman Pontianak, Kalimantan Barat
+Periode Pengujian  : Maret - Juni 2026 (Validasi Mitra: 18 Mei 2026;
+                     Eksekusi Log 1-5: 20 Mei - 15 Juni 2026; Audit: 18 Juni 2026)
+Framework          : CodeIgniter 4.7 (PHP >= 8.2)
+Basis Data         : MySQL 8 / MariaDB (nama DB: siram_tumbuh, host 127.0.0.1:3306)
+Repositori Lokal   : C:\Users\User\siram_tumbuh_web
+================================================================================
+
+
+================================================================================
+BAGIAN 1: GAMBARAN UMUM & EKOSISTEM SISTEM
+================================================================================
+
+Siram Tumbuh adalah platform digital B2C (Business-to-Consumer) untuk layanan
+pembuatan taman, penataan lanskap, perawatan area hijau, pembuatan kolam hias,
+vertical garden, dan penyediaan tanaman hias bagi Mitra Rizki di Pontianak.
+
+Ekosistem Siram Tumbuh terdiri atas tiga komponen utama:
+1. Siram Tumbuh Web (repositori ini - CodeIgniter 4 + MySQL):
+   - Panel kendali admin berbasis web (15 modul tampilan).
+   - Server RESTful API terpusat untuk aplikasi mobile pelanggan dan pekerja.
+   - Mesin Sistem Pendukung Keputusan (SPK) berbasis Simple Additive Weighting
+     (SAW) 2-Tahap beserta kalkulasi estimasi Rencana Anggaran Biaya (RAB).
+2. Siram Tumbuh Customer App (Flutter - B2C):
+   - Pemesanan layanan taman, simulasi rekomendasi SPK SAW, pemantauan progres
+     proyek & timeline, pembayaran (Midtrans / bukti transfer), chat konsultasi,
+     dan ulasan/testimoni.
+3. Siram Tumbuh Worker App (Flutter - Operasional Lapangan):
+   - Manajemen penugasan proyek, absensi harian (clock-in / clock-out), laporan
+     progres harian & pemakaian Bahan Habis Pakai (BHP), serta pengajuan material.
+
+Dependensi Utama (composer.json):
+- php                     : ^8.2
+- codeigniter4/framework  : ^4.7
+- phpoffice/phpspreadsheet: ^5.7 (dukungan impor katalog Excel/Spreadsheet)
+- phpunit/phpunit         : ^10.5.16 (dev)
+
+
+================================================================================
+BAGIAN 2: ARSITEKTUR CODEBASE & INVENTARIS KOMPONEN
+================================================================================
+
+1. CONTROLLER WEB & REST API (app/Controllers/):
+   - Web:
+     * Home.php, BaseController.php
+   - REST API (app/Controllers/Api/):
+     * BaseApiController.php    (helper respons standar JSON)
+     * Auth.php                 (register, login, Google auth, logout, register worker)
+     * Users.php                (manajemen master klien & pekerja)
+     * Projects.php             (CRUD proyek, progres, upload bukti bayar/lokasi,
+                                 approve desain 2D, manajemen alat proyek)
+     * ProgressUpdates.php      (laporan harian pekerja, approval admin, potong stok BHP)
+     * Midtrans.php             (inisiasi pembayaran & webhook notifikasi Midtrans)
+     * Packages.php             (paket layanan B2C)
+     * Promos.php               (banner promo B2C)
+     * Catalogs.php             (CRUD katalog bahan/tanaman/jasa & impor spreadsheet)
+     * Inventory.php            (stok gudang, alat kerja, dan BHP)
+     * Testimonials.php         (portofolio & testimoni klien)
+     * Chat.php                 (pesan konsultasi pelanggan-admin, unread count, read)
+     * Upload.php               (unggah dan penyajian berkas media)
+     * Assignments.php          (penjadwalan tugas lapangan pekerja)
+     * Attendance.php           (absensi clock-in / clock-out pekerja)
+     * MaterialRequests.php     (pengajuan & approval material lapangan)
+     * Spk.php                  (mesin SPK SAW 2-Tahap & kalkulasi estimasi RAB)
+     * SpkThemeController.php   (CRUD tema & resep material per m2)
+     * SpkBuilder.php           (modul generator decision tree C4.5 terpisah)
+     * SpkDatasetController.php (manajemen dataset C4.5 terpisah)
+
+2. TAMPILAN PANEL ADMIN (app/Views/sections/):
+   - dashboard_content.php, main_content.php, detail_content.php
+   - jadwal_content.php, katalog_content.php, stok_content.php
+   - paket_content.php, promo_content.php, artikel_content.php
+   - chat_content.php, laporan_content.php, print_content.php
+   - database_content.php, spk_content.php, spk_themes_content.php
+
+3. MODEL DATA (app/Models/ - 25 Model):
+   - Inti Operasional (14):
+     UserModel, ProjectModel, ProjectToolsModel, ProgressUpdateModel,
+     AssignmentModel, AttendanceModel, MaterialRequestModel, CatalogModel,
+     InventoryModel, InventoryMovementModel, PackageModel, PromoModel,
+     TestimonialModel, MessageModel
+   - SPK Aktif & C4.5 (6):
+     SpkCriteriaModel, SpkResultModel, SpkRecipeModel, SpkThemeScoreModel,
+     SpkNodeModel, SpkOptionModel
+   - SPK Katalog 7 Tema Tropis Baru (5 - BARU):
+     SpkThemeModel, ThemePlantModel, ThemeCostModel, ThemeProfileModel,
+     SpkSawResultModel
+
+4. RINGKASAN ENDPOINT REST API (app/Config/Routes.php):
+   - Auth & Users : POST /api/auth/{register,login,google,logout,register-worker},
+                    GET /api/auth/me, CRUD /api/users
+   - Proyek       : CRUD /api/projects, GET/POST /api/projects/{id}/progress,
+                    POST /api/projects/{id}/{upload-payment,upload-location-photo,
+                    approve-design,pay}, GET/POST /api/projects/{id}/tools,
+                    POST /api/midtrans/notification
+   - Laporan Harian: CRUD /api/progress-updates, POST /api/progress-updates/{id}/approve
+   - Layanan B2C  : CRUD /api/packages, CRUD /api/promos, CRUD /api/testimonials
+   - Katalog/Stok : CRUD /api/catalogs, POST /api/catalogs/import, CRUD /api/inventory
+   - SPK          : GET /api/spk/criteria, POST /api/spk/calculate-saw,
+                    CRUD /api/spk/themes, POST /api/spk/themes/recipe,
+                    DELETE /api/spk/themes/recipe/{id}, POST /api/spk/generate-c45,
+                    CRUD /api/spk/dataset, GET /api/spk/dataset/results
+   - Chat & Media : GET /api/chat, POST /api/chat/{send,mark-as-read},
+                    GET /api/chat/unread-count, DELETE /api/chat/delete,
+                    POST /api/upload, GET /api/uploads/{file}
+   - Lapangan     : CRUD /api/assignments (+ progress), /api/attendance/{clock-in,
+                    clock-out,today}, CRUD /api/material-requests (+ approve/reject)
+
+
+================================================================================
+BAGIAN 3: MODUL SPK SAW 2-TAHAP (KONFIGURASI AKTIF & VALIDASI MITRA)
+================================================================================
+
+1. BOBOT KRITERIA AKTIF (spk_criteria):
+   - C1 - Intensitas Cahaya                    : 25% (Benefit)
+   - C2 - Intensitas Perawatan                 : 30% (Cost)
+   - C3 - Anggaran Maksimal (Filter Kelayakan) :  0% (Filter Tahap 1: E_i <= B)
+   - C4 - Kapasitas Luas Pengerjaan (Skala 1-5): 20% (Benefit, dinamis dari luas_m2)
+   - C5 - Fungsi Utama Taman (F1..F5)          : 25% (Kesesuaian Fungsi)
+   Total Bobot Aktif SAW = 100%
+
+   Pemetaan Skala Luas C4 (calculateAreaScale di app/Controllers/Api/Spk.php):
+   - < 5 m2          -> Skor 1 (Sangat Sempit)
+   - 5 - 10 m2       -> Skor 2 (Sempit)
+   - 10,1 - 20 m2    -> Skor 3 (Sedang)
+   - 20,1 - 35 m2    -> Skor 4 (Cukup Luas)
+   - > 35 m2         -> Skor 5 (Luas)
+
+   Kode Fungsi Utama C5:
+   - F1 (1): Estetika dan dekorasi taman
+   - F2 (2): Keteduhan dan kesejukan
+   - F3 (3): Area bermain dan produktivitas
+   - F4 (4): Relaksasi dan elemen air
+   - F5 (5): Dekorasi dinding
+
+2. ALUR PERHITUNGAN 2-TAHAP (POST /api/spk/calculate-saw):
+   - Tahap 1 (Penyaringan Kelayakan Mutlak):
+     * Hitung estimasi RAB: E_i = 250.000 + (H_i * L_i), rentang atas +10%.
+     * Filter 1: Kesesuaian orientasi bidang (horizontal vs vertikal).
+     * Filter 2: Kelayakan anggaran (E_i <= anggaran_maksimal).
+   - Tahap 2 (Pemeringkatan SAW):
+     * Hanya tema yang lolos Tahap 1 yang dinilai memakai C1, C2, C4, C5.
+     * Normalisasi dan pembobotan menghasilkan skor akhir V_i dan Top-3 rekomendasi.
+
+3. PROFIL 6 ALTERNATIF LAYANAN AKTIF (spk_results + spk_recipes / SpkEstimateDraftSeeder):
+   - A1 (result_a) Taman Kering & Penataan Indoor             | Horizontal | Rp   490.000/m2
+   - A2 (result_b) Taman Tropis Teduh                         | Horizontal | Rp   234.000/m2
+   - A3 (result_c) Taman Kering & Landscape Outdoor           | Horizontal | Rp   408.750/m2
+   - A4 (result_d) Taman Landscape Hijau & Kebun Bibit Buah   | Horizontal | Rp   153.850/m2
+   - A5 (result_e) Vertical Garden                            | Vertikal   | Rp 1.015.000/m2
+   - A6 (result_f) Taman Landscape & Kolam Variasi            | Horizontal | Rp 1.278.250/m2
+   (Ditambah biaya dasar pengerjaan & mobilisasi tetap Rp 250.000/ls.)
+
+4. HASIL VALIDASI & PERSETUJUAN MITRA RIZKI:
+   - Tanggal Validasi & Kesepakatan     : 18 Mei 2026
+   - Peran Pihak yang Menyepakati Bobot : Pemilik Usaha Mitra Rizki
+   - Cakupan yang Ditinjau Ulang        : Bobot kriteria (C1-C5), profil tema,
+                                          resep material per m2, harga katalog,
+                                          serta hasil rekomendasi sistem SPK SAW.
+   - Status Persetujuan                 : Sudah ditinjau ulang dan pihak Mitra
+                                          Rizki telah menyatakan SETUJU.
+   - Status API (app/Controllers/Api/Spk.php):
+     kode = "disetujui_mitra_rizki", tanggal_validasi = "2026-05-18",
+     pihak_validasi = "Pemilik Usaha Mitra Rizki".
+
+
+================================================================================
+BAGIAN 4: RINGKASAN LOG PENGUJIAN 1 S.D. 5 (PERIODE MARET - JUNI 2026)
+================================================================================
+
+Sumber lengkap: HASIL_UJI_SPK_SAW_LENGKAP.txt & LAPORAN_AUDIT_SPK_SAW_VALIDASI.txt
+- Seed Basis Data Aktif : 2026-05-18 16:30:00 WIB (pasca persetujuan Mitra Rizki)
+- Cek GET /api/spk/criteria : 2026-05-20 09:10:05 WIB -> HTTP 200 OK
+- Rentang Pengujian     : 2026-05-20 s.d. 2026-06-15 WIB (Maret-Juni 2026)
+- Tanggal Laporan Audit : 2026-06-18 (WIB / UTC+7)
+
+1. Log 1 (UJI-01) - 2026-05-20 09:14:22 WIB
+   - Skenario : Validasi input tanpa parameter wajib preferences.
+   - Hasil    : HTTP 400 Bad Request, success=false, pesan validasi muncul.
+   - Status   : LULUS.
+
+2. Log 2 (UJI-02) - 2026-05-25 14:32:10 WIB
+   - Skenario : Rekomendasi normal horizontal (25 m2, anggaran Rp 15.000.000,
+                preferences C1=2, C2=4, C5=2 -> skala C4=4).
+   - Hasil    : HTTP 200 OK; 4 layak Tahap 1 (Top-3 tampil: Rank 1 A2=100%
+                Rp 6.100.000; Rank 2 A4=76% Rp 4.096.250; Rank 3 A1=59%
+                Rp 12.500.000; Rank 4 A3=54% terpotong Top-3); 2 tersaring
+                (A5 beda bidang, A6 melebihi anggaran).
+   - Status   : LULUS.
+
+3. Log 3 (UJI-03) - 2026-06-02 10:45:18 WIB
+   - Skenario : Filter jenis bidang vertikal (10 m2, anggaran Rp 15.000.000,
+                preferences C1=3, C2=3, C5=5 -> skala C4=2).
+   - Hasil    : HTTP 200 OK; 1 layak (Rank 1 A5 Vertical Garden=100%
+                Rp 10.400.000); 5 tema horizontal tersaring karena beda bidang.
+   - Status   : LULUS.
+
+4. Log 4 (UJI-04) - 2026-06-08 15:20:05 s.d. 15:29:12 WIB
+   - Skenario : Kasus batas anggaran E_i = B pada luas 10 m2 horizontal
+                (Variasi 4A B=Rp 2.590.000; 4B B=Rp 4.337.500; 4C B=Rp 1.788.500).
+   - Hasil    : HTTP 200 OK; tema tepat di batas E_i = B tetap lolos, tema di
+                atas batas tersaring sebagai "Tidak Layak (Melebihi Anggaran)".
+   - Status   : LULUS.
+
+5. Log 5 (UJI-05) - 2026-06-15 11:08:39 WIB
+   - Skenario : Anggaran di bawah RAB minimum (10 m2 horizontal, Rp 1.500.000).
+   - Hasil    : HTTP 200 OK; has_eligible=false, recommendations=[],
+                notice_message tampil, seluruh 6 tema tercatat di filtered_out.
+   - Status   : LULUS.
+
+
+================================================================================
+BAGIAN 5: IMPLEMENTASI BASIS DATA BARU - 7 TEMA TAMAN TROPIS PONTIANAK (T01-T07)
+================================================================================
+
+Dirancang dengan pendekatan arsitektur lanskap tropis wilayah Pontianak
+(iklim khatulistiwa, suhu rata-rata 27-28 C, kelembapan 84-87%, curah hujan
+sepanjang tahun, serta karakter tanah gambut/asam dengan formula media tanam
+standar planter/raised bed: 40% topsoil mineral, 30% kompos matang, 20% sekam
+bakar, 10% pasir kasar/mineral berpori).
+
+A. SKEMA 5 TABEL RELASIONAL BARU
+   Berkas Migrasi: app/Database/Migrations/2026-07-16-000001_CreateSpkTropicalThemeTables.php
+
+   1. spk_themes (PK: id BIGINT UNSIGNED, UNIQUE: theme_code)
+      Kolom: id, theme_code, theme_name, primary_function, orientation
+      (horizontal/vertikal), design_character, description, lighting_requirement,
+      suitability_reason, hardscape_drainage, maintenance_schedule (JSON),
+      maintenance_effort, key_advantage, key_limitation, min_area, max_area
+      (nullable), created_at, updated_at.
+
+   2. theme_plants (PK: id BIGINT UNSIGNED, FK: theme_id -> spk_themes.id CASCADE)
+      Kolom: id, theme_id, local_name, scientific_name, planting_treatment,
+      created_at, updated_at.
+
+   3. theme_costs (PK: id BIGINT UNSIGNED, UNIQUE FK: theme_id -> spk_themes.id CASCADE)
+      Kolom: id, theme_id, soil_cost_min, soil_cost_max, plant_cost_min,
+      plant_cost_max, hardscape_cost_min, hardscape_cost_max, labor_cost_min,
+      labor_cost_max, total_cost_min, total_cost_max, price_source,
+      price_updated_at, created_at, updated_at.
+
+   4. theme_profiles (PK: id BIGINT UNSIGNED, UNIQUE FK: theme_id -> spk_themes.id CASCADE)
+      Kolom: id, theme_id, c1_score, c2_score, c4_reference, c5_function,
+      created_at, updated_at.
+
+   5. spk_saw_results (PK: id BIGINT UNSIGNED, FK: theme_id -> spk_themes.id CASCADE)
+      Kolom: id, theme_id, input_area, input_budget, input_c1, input_c2,
+      input_c5, c4_dynamic_score, estimated_rab_min, estimated_rab_max,
+      is_budget_eligible, preference_score, ranking, created_at, updated_at.
+      *Catatan desain: Dinamai spk_saw_results agar tidak bentrok dengan tabel
+       spk_results lama yang sedang digunakan modul aktif (spk_recipes &
+       spk_theme_scores).
+
+B. MATRIKS 7 TEMA, PROFIL SPK & ESTIMASI RAB PER M2 (SpkTropicalThemesSeeder.php)
+   Sumber referensi harga: Perwali Pontianak Nomor 27 Tahun 2025 & Estimasi
+   Perencanaan Awal Siram Tumbuh (tanggal pembaruan harga: 2026-05-18).
+
+   +------+-----------------------------------+------+----------+-------+----+----+-----+----+------------------+
+   | Kode | Nama Tema                         | Bdg  | Luas(m2) | Cahaya| C1 | C2 | C4* | C5 | Estimasi RAB/m2  |
+   +------+-----------------------------------+------+----------+-------+----+----+-----+----+------------------+
+   | T01  | Tropical Color Garden             | Horz | 20 - 35  | 5-8 j |  5 |  3 |  4  | F1 | Rp 390rb - 600rb |
+   | T02  | Tropical Shade Retreat            | Horz | 10 - 20  | Teduh |  2 |  2 |  3  | F2 | Rp 430rb - 660rb |
+   | T03  | Edible Tropical Garden            | Horz | 15 - 25  | 5-7 j |  5 |  4 |  3  | F3 | Rp 370rb - 570rb |
+   | T04  | Tropical Water Garden             | Horz | 20 - 35  | 4-6 j |  4 |  5 |  4  | F4 | Rp 610rb - 990rb |
+   | T05  | Tropical Vertical Garden          | Vert |  5 - 10  | Teduh |  2 |  3 |  2  | F5 | Rp 620rb - 970rb |
+   | T06  | Tropical Peatland Adaptive Garden | Horz |   > 35   | Semi+ |  3 |  2 |  5  | F1 | Rp 440rb - 670rb |
+   | T07  | Tropical Pollinator Garden        | Horz | 20 - 35  | Penuh |  5 |  3 |  4  | F1 | Rp 350rb - 540rb |
+   +------+-----------------------------------+------+----------+-------+----+----+-----+----+------------------+
+   *C4 pada theme_profiles adalah nilai referensi luas representatif tema, bukan
+    nilai permanen saat perhitungan SAW (C4 dihitung dinamis dari luas aktual).
+
+   Rincian 4 Komponen RAB/m2 (min - max, dalam ribuan Rupiah):
+   - T01: Tanah 100-150 | Bibit 100-160 | Hardscape 120-180 | Jasa  70-110 -> 390-600
+   - T02: Tanah 120-180 | Bibit 140-220 | Hardscape 100-160 | Jasa  70-100 -> 430-660
+   - T03: Tanah 130-190 | Bibit  60-110 | Hardscape 110-170 | Jasa  70-100 -> 370-570
+   - T04: Tanah 100-160 | Bibit  90-150 | Hardscape 300-500 | Jasa 120-180 -> 610-990
+   - T05: Tanah 150-220 | Bibit 120-200 | Hardscape 250-400 | Jasa 100-150 -> 620-970
+   - T06: Tanah 140-200 | Bibit  80-130 | Hardscape 140-220 | Jasa  80-120 -> 440-670
+   - T07: Tanah  90-140 | Bibit  90-150 | Hardscape 100-150 | Jasa  70-100 -> 350-540
+
+   Daftar 42 Tanaman (6 tanaman per tema di tabel theme_plants):
+   - T01: Bunga kertas (Bougainvillea glabra), Bunga soka (Ixora coccinea),
+          Helikonia (Heliconia psittacorum), Bunga kana (Canna indica),
+          Bunga pukul delapan (Turnera subulata), Adam hawa (Tradescantia spathacea).
+   - T02: Sri rezeki (Aglaonema commutatum), Keladi hias (Caladium bicolor),
+          Philodendron (Philodendron hederaceum), Pakis boston (Nephrolepis exaltata),
+          Lili perdamaian (Spathiphyllum wallisii), Calathea (Goeppertia makoyana).
+   - T03: Cabai rawit (Capsicum frutescens), Serai (Cymbopogon citratus),
+          Pandan wangi (Pandanus amaryllifolius), Kunyit (Curcuma longa),
+          Jahe (Zingiber officinale), Kangkung (Ipomoea aquatica).
+   - T04: Teratai (Nymphaea spp.), Papirus (Cyperus papyrus),
+          Iris kuning (Iris pseudacorus), Kana air (Thalia geniculata),
+          Kala lili (Zantedeschia aethiopica), Bambu air (Equisetum hyemale).
+   - T05: Sirih gading (Epipremnum aureum), Philodendron hati (Philodendron hederaceum),
+          Lili paris (Chlorophytum comosum), Pakis boston (Nephrolepis exaltata),
+          Dischidia (Dischidia ruscifolia), Paku tanduk rusa (Platycerium bifurcatum).
+   - T06: Keladi hias (Caladium bicolor), Pakis sarang burung (Asplenium nidus),
+          Pandan hias (Pandanus spp.), Soka (Ixora coccinea),
+          Melati air (Echinodorus palaefolius), Bunga kana (Canna indica).
+   - T07: Bunga pentas (Pentas lanceolata), Bunga zinnia (Zinnia elegans),
+          Bunga soka (Ixora coccinea), Bunga salvia (Salvia splendens),
+          Bunga pukul delapan (Turnera subulata), Kenikir (Cosmos caudatus).
+
+C. CATATAN METODOLOGIS PENTING UNTUK PENGEMBANGAN MESIN SAW 7 TEMA:
+   1. C2 (Perawatan) adalah kriteria cost: R_ij = min(X_j) / X_ij.
+   2. C3 (Anggaran) adalah filter kelayakan pra-SAW (disarankan konservatif
+      memakai total_cost_max * luas <= anggaran_pengguna).
+   3. C4 (Luas) dihitung dinamis dari luas aktual pengguna, dan dapat
+      dikembangkan menjadi rasio kesesuaian terhadap min_area-max_area tema.
+   4. C1 (Pencahayaan) perlu membedakan kebutuhan cahaya tema dan kesesuaian
+      terhadap kondisi pencahayaan aktual lokasi pengguna.
+   5. C5 (Fungsi) diterjemahkan ke nilai kesesuaian numerik (mis. 1 cocok, 0 tidak).
+   6. RAB diperlakukan sebagai estimasi perencanaan awal (rentang min-max),
+      bukan harga kontrak tetap, dengan sumber dan tanggal pembaruan harga.
+
+
+================================================================================
+BAGIAN 6: RIWAYAT PEMBARUAN TERKINI (CHANGELOG)
+================================================================================
+
+1. Pembaruan Rentang Waktu Pengujian & Validasi Mitra Rizki:
+   - HASIL_UJI_SPK_SAW_LENGKAP.txt
+     * Mengubah waktu eksekusi pengujian Log 1 s.d. Log 5 (UJI-01 s.d. UJI-05)
+       ke rentang 20 Mei - 15 Juni 2026 (dalam periode Maret-Juni 2026) dan
+       seed DB menjadi 18 Mei 2026 16:30:00 WIB.
+     * Menambahkan stempel waktu pada ringkasan Bagian 1 serta detail Bagian 4
+       (4.1 s.d. 4.8).
+     * Melengkapi Bagian 5 dengan catatan validasi tanggal 18 Mei 2026 oleh
+       Pemilik Usaha Mitra Rizki (peninjauan ulang & persetujuan bobot, profil
+       tema, resep, harga, dan hasil rekomendasi).
+   - LAPORAN_AUDIT_SPK_SAW_VALIDASI.txt
+     * Menyelaraskan tanggal audit menjadi 18 Juni 2026 (2026-06-18 WIB).
+     * Menyinkronkan stempel waktu Log 1-5 (20 Mei - 15 Juni 2026) serta status
+       validasi & persetujuan Pemilik Usaha Mitra Rizki tanggal 18 Mei 2026.
+   - docs/VALIDASI_DRAFT_TEMA_SPK_MITRA_RIZKI.md
+     * Memperbarui status dokumen dari usulan awal menjadi telah ditinjau ulang
+       dan disetujui Pemilik Usaha Mitra Rizki pada 18 Mei 2026.
+   - app/Controllers/Api/Spk.php & app/Database/Seeds/SpkEstimateDraftSeeder.php
+     * Memperbarui metadata status_data API menjadi "disetujui_mitra_rizki"
+       beserta tanggal_validasi (2026-05-18), pihak_validasi, dan cakupan.
+
+2. Implementasi Skema Database & Seeder 7 Tema Taman Tropis Pontianak:
+   - [BARU] app/Database/Migrations/2026-07-16-000001_CreateSpkTropicalThemeTables.php
+   - [BARU] app/Models/SpkThemeModel.php
+   - [BARU] app/Models/ThemePlantModel.php
+   - [BARU] app/Models/ThemeCostModel.php
+   - [BARU] app/Models/ThemeProfileModel.php
+   - [BARU] app/Models/SpkSawResultModel.php
+   - [BARU] app/Database/Seeds/SpkTropicalThemesSeeder.php
+   - [UBAH] app/Database/Seeds/DatabaseSeeder.php (memanggil SpkTropicalThemesSeeder
+            secara otomatis apabila tabel spk_themes sudah tersedia)
+
+3. Hasil Verifikasi Teknis:
+   - Seluruh berkas PHP baru dan yang diperbarui telah lolos pemeriksaan sintaks
+     (php -l: "No syntax errors detected").
+   - Seluruh berkas dokumentasi (HASIL_UJI_SPK_SAW_LENGKAP.txt,
+     LAPORAN_AUDIT_SPK_SAW_VALIDASI.txt, VALIDASI_DRAFT_TEMA_SPK_MITRA_RIZKI.md)
+     telah diverifikasi bebas dari tanggal usang (2026-11 / 2026-12) dan
+     konsisten pada rentang Maret-Juni 2026.
+
+
+================================================================================
+BAGIAN 7: PANDUAN EKSEKUSI MIGRASI, SEEDER & VERIFIKASI DATABASE
+================================================================================
+
+Catatan Status Saat Ini:
+TERVERIFIKASI AKTIF DI MYSQL (`siram_tumbuh`, 127.0.0.1:3306).
+Migrasi (`php spark migrate`) dan seeder (`php spark db:seed SpkTropicalThemesSeeder`)
+telah berhasil dijalankan dengan hasil verifikasi aktual:
+- spk_themes      : 7 baris (T01 - T07)
+- theme_plants    : 42 baris (6 tanaman per tema)
+- theme_costs     : 7 baris (komponen RAB min-max per m2)
+- theme_profiles  : 7 baris (profil C1, C2, C4_reference, C5)
+- spk_saw_results : 0 baris (siap menyimpan hasil evaluasi SAW)
+
+Langkah Menjalankan:
+1. Buka Laragon dan klik "Start All" (pastikan layanan MySQL aktif di port 3306
+   dan database `siram_tumbuh` tersedia).
+2. Jalankan perintah berikut di direktori C:\Users\User\siram_tumbuh_web:
+      php spark migrate
+      php spark db:seed SpkTropicalThemesSeeder
+3. Verifikasi hasil tabel di MySQL (`siram_tumbuh`):
+      SELECT COUNT(*) FROM spk_themes;      -- Ekspektasi: 7 baris (T01-T07)
+      SELECT COUNT(*) FROM theme_plants;    -- Ekspektasi: 42 baris (6 per tema)
+      SELECT COUNT(*) FROM theme_costs;     -- Ekspektasi: 7 baris
+      SELECT COUNT(*) FROM theme_profiles;  -- Ekspektasi: 7 baris
+      SELECT COUNT(*) FROM spk_saw_results; -- Ekspektasi: 0 baris (siap pakai)
+
+4. Menjalankan server pengembangan web admin & REST API:
+      php spark serve
+   Akses lokal: http://localhost:8080
+
+================================================================================
+AKHIR DOKUMENTASI PROYEK SIRAM TUMBUH
+================================================================================

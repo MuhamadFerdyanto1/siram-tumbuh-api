@@ -1,0 +1,315 @@
+﻿--- Bab 1 Pendahuluan.docx ---
+BAB I
+PENDAHULUAN
+I.1 Latar Belakang Proyek
+Perkembangan sektor jasa di Indonesia terus mengalami pertumbuhan yang signifikan seiring meningkatnya kesadaran masyarakat terhadap estetika lingkungan dan keindahan ruang hijau. Salah satu sektor yang turut berkembang adalah jasa pembuatan dan perawatan taman, baik untuk kebutuhan residensial, komersial, maupun ruang publik. Keberadaan taman yang terawat tidak hanya meningkatkan nilai estetika suatu tempat, tetapi juga memberikan manfaat psikologis dan lingkungan bagi penghuninya.
+Mitra Rizki merupakan salah satu usaha yang bergerak di bidang jasa pembuatan dan perawatan taman yang berlokasi di Jl. Parit Demang, Parit Tokaya, Kecamatan Pontianak Selatan, Kota Pontianak, Kalimantan Barat. Usaha ini menawarkan berbagai layanan meliputi pembuatan dan perawatan taman, penjualan tanaman hias dan bibit buah, pembuatan vertical garden, serta pembuatan kolam berbagai variasi. Dengan lebih dari 1.600 kiriman konten dan 33.900 pengikut di platform media sosial Instagram, Mitra Rizki telah memiliki jangkauan pelanggan yang cukup luas di wilayah Pontianak dan sekitarnya.
+Meskipun Mitra Rizki telah memiliki eksposur yang baik di media sosial, pengelolaan pemesanan jasa dan perawatan pelanggan masih dilakukan secara manual dan tidak terstruktur. Proses pemesanan layanan umumnya dilakukan melalui pesan langsung di media sosial atau komunikasi via WhatsApp, sehingga riwayat pesanan, jadwal kunjungan, serta data pelanggan tidak tersimpan secara sistematis. Kondisi ini berpotensi menyebabkan keterlambatan respons, kehilangan data pesanan, serta sulitnya pemantauan progres pekerjaan di lapangan.
+Berdasarkan permasalahan tersebut, diperlukan sebuah sistem informasi berbasis aplikasi mobile yang dapat membantu Mitra Rizki dalam mengelola pemesanan jasa, menjadwalkan kunjungan perawatan, mencatat data pelanggan, serta memantau status pengerjaan proyek taman secara lebih efisien dan terorganisir. Dengan memanfaatkan framework Flutter dari Google, aplikasi ini dapat dijalankan pada platform Android dengan tampilan antarmuka yang modern dan ramah pengguna, serta terintegrasi dengan Firebase sebagai layanan basis data berbasis cloud.
+Proyek ini dikembangkan sebagai bagian dari mata kuliah Proyek Sistem Informasi di Universitas Bina Sarana Informatika (BSI), dengan Mitra Rizki sebagai mitra nyata yang menjadi objek penerapan sistem informasi yang dibangun.
+I.2 Tujuan Proyek
+Tujuan yang ingin dicapai melalui pengembangan proyek sistem informasi ini adalah sebagai berikut:
+1.	Merancang dan mengembangkan aplikasi mobile berbasis Flutter yang mencakup fitur pemesanan jasa taman, manajemen pelanggan, penjadwalan kunjungan, pemantauan status proyek, dan pelaporan keuangan untuk usaha Mitra Rizki.
+2.	Merancang sistem basis data berbasis Firebase Firestore yang terstruktur dan mampu mendukung operasional aplikasi secara efisien dan andal.
+3.	Mengimplementasikan fitur notifikasi dan pemantauan status pekerjaan agar pelanggan dapat mengikuti perkembangan layanan secara real-time.
+4.	Menghasilkan fitur laporan transaksi dan keuangan yang membantu pemilik Mitra Rizki dalam memantau kinerja usaha dan pengambilan keputusan bisnis.
+I.3 Ruang Lingkup Proyek
+Pengembangan aplikasi mobile manajemen jasa taman ini dibatasi pada ruang lingkup sebagai berikut:
+1.	Aplikasi dikembangkan menggunakan framework Flutter dengan bahasa pemrograman Dart dan ditargetkan untuk platform Android.
+2.	Sistem mencakup modul pemesanan jasa (pengajuan, konfirmasi, dan pelacakan status), manajemen pelanggan, penjadwalan kunjungan perawatan, pencatatan transaksi pembayaran, serta pelaporan.
+3.	Layanan yang dapat dipesan melalui aplikasi meliputi pembuatan taman, perawatan taman berkala, vertical garden, dan pembuatan kolam, sesuai dengan layanan yang ditawarkan Mitra Rizki.
+4.	Basis data yang digunakan adalah Firebase Firestore sebagai layanan basis data cloud yang terintegrasi dengan Flutter.
+5.	Aplikasi ini dirancang untuk digunakan oleh dua jenis pengguna, yaitu admin/pemilik Mitra Rizki dan pelanggan.
+6.	Proyek tidak mencakup fitur integrasi pembayaran digital (payment gateway) dan manajemen stok tanaman secara mendetail.
+I.4 Manfaat Proyek
+Manfaat yang diharapkan dari pengembangan proyek ini dibagi menjadi dua bagian, yaitu manfaat bagi mahasiswa dan manfaat bagi mitra.
+a. Manfaat bagi Mahasiswa
+1.	Meningkatkan kompetensi teknis dalam pengembangan aplikasi mobile menggunakan framework Flutter dan integrasi Firebase sebagai backend berbasis cloud.
+2.	Memberikan pengalaman nyata dalam mengelola proyek sistem informasi secara menyeluruh, mulai dari analisis kebutuhan, perancangan, implementasi, hingga pengujian sistem.
+3.	Membangun portofolio proyek nyata berbasis mitra usaha yang dapat digunakan sebagai bekal memasuki dunia kerja profesional di bidang teknologi informasi.
+b. Manfaat bagi Mitra (Mitra Rizki)
+1.	Mitra Rizki memperoleh solusi sistem informasi berbasis aplikasi mobile yang meningkatkan efektivitas pengelolaan pemesanan jasa, penjadwalan kunjungan, dan pencatatan transaksi.
+2.	Membantu pemilik usaha dalam memantau dan mengelola seluruh operasional bisnis taman secara lebih terstruktur, akurat, dan efisien.
+3.	Meningkatkan kepuasan dan kepercayaan pelanggan melalui layanan yang lebih profesional, transparan, dan responsif berkat fitur pemantauan status pekerjaan secara real-time.
+4.	Mendukung pertumbuhan bisnis Mitra Rizki dengan tersedianya data laporan keuangan dan operasional yang dapat dijadikan dasar pengambilan keputusan strategis.
+
+
+--- Bab 2 rev Analisa Kebutuhan.docx ---
+BAB II
+ANALISIS KEBUTUHAN
+II.1 Analisis Kebutuhan Fungsional dan Non-Fungsional
+Analisis kebutuhan merupakan tahap penting untuk memastikan sistem informasi yang dikembangkan benar-benar sesuai dengan kebutuhan pengguna dan tujuan organisasi. Pada proyek ini, analisis kebutuhan dilakukan terhadap sistem informasi manajemen jasa taman berbasis aplikasi mobile untuk mitra Mitra Rizki di Pontianak. Kebutuhan sistem dibagi menjadi dua kategori utama, yaitu kebutuhan fungsional dan kebutuhan non-fungsional.
+A. Kebutuhan Fungsional
+Kebutuhan fungsional menjelaskan fungsi utama yang harus dimiliki oleh sistem, seperti proses input data pesanan, pengolahan jadwal kunjungan, penyimpanan data pelanggan, serta penyajian informasi dalam bentuk laporan dan dashboard. Kebutuhan ini dirumuskan berdasarkan proses bisnis yang berjalan pada usaha Mitra Rizki. Adapun kebutuhan fungsional yang telah diidentifikasi adalah sebagai berikut.
+
+Tabel 2.1 Kebutuhan Fungsional Sistem
+No.
+Kode
+Kebutuhan Fungsional
+Pengguna
+1
+KF-01
+Sistem menyediakan fitur login dan autentikasi pengguna menggunakan email dan kata sandi.
+Admin & Pelanggan
+2
+KF-02
+Admin dapat mengelola data pesanan masuk: melihat, mengonfirmasi, memperbarui status, dan menghapus pesanan.
+Admin
+3
+KF-03
+Admin dapat membuat dan mengelola jadwal kunjungan atau pekerjaan tim lapangan.
+Admin
+4
+KF-04
+Admin dapat memperbarui status pengerjaan proyek secara real-time (Menunggu Konfirmasi, Diproses, Selesai).
+Admin
+5
+KF-05
+Admin dapat mengelola data pelanggan: melihat profil, riwayat pesanan, dan informasi kontak.
+Admin
+6
+KF-06
+Admin dapat mengelola katalog layanan yang tersedia beserta deskripsi dan estimasi harga.
+Admin
+7
+KF-07
+Admin dapat melihat laporan transaksi dan ringkasan pendapatan berdasarkan periode waktu tertentu.
+Admin
+8
+KF-08
+Pelanggan dapat mendaftarkan akun baru menggunakan data diri dan email.
+Pelanggan
+9
+KF-09
+Pelanggan dapat melihat katalog layanan jasa taman lengkap dengan deskripsi dan estimasi harga.
+Pelanggan
+10
+KF-10
+Pelanggan dapat melakukan pemesanan layanan jasa taman melalui formulir yang tersedia di aplikasi.
+Pelanggan
+11
+KF-11
+Pelanggan dapat memantau status pengerjaan pesanan secara real-time melalui halaman riwayat pesanan.
+Pelanggan
+12
+KF-12
+Pelanggan menerima notifikasi push notification ketika status pesanan diperbarui oleh admin.
+Pelanggan
+13
+KF-13
+Pelanggan dapat melihat riwayat seluruh pesanan yang pernah dilakukan beserta detail pengerjaan.
+Pelanggan
+14
+KF-14
+Pelanggan dapat menghubungi Mitra Rizki langsung melalui tombol WhatsApp yang terintegrasi dalam aplikasi.
+Pelanggan
+
+B. Kebutuhan Non-Fungsional
+Kebutuhan non-fungsional berkaitan dengan kualitas sistem, seperti keamanan data, kemudahan penggunaan (usability), kinerja sistem, keandalan, serta kompatibilitas dengan perangkat dan teknologi yang digunakan. Kedua jenis kebutuhan ini harus dianalisis secara lengkap agar sistem informasi jasa taman Mitra Rizki dapat berjalan secara optimal. Adapun kebutuhan non-fungsional yang ditetapkan adalah sebagai berikut.
+
+Tabel 2.2 Kebutuhan Non-Fungsional Sistem
+No.
+Kode
+Kategori
+Deskripsi Kebutuhan
+1
+KNF-01
+Performa
+Aplikasi harus mampu memuat halaman utama dalam waktu kurang dari 3 detik pada koneksi internet normal (4G/Wi-Fi).
+2
+KNF-02
+Kemudahan Penggunaan (Usability)
+Antarmuka aplikasi harus intuitif dan mudah digunakan oleh pengguna awam tanpa memerlukan pelatihan khusus.
+3
+KNF-03
+Keandalan (Reliability)
+Sistem harus memiliki tingkat ketersediaan minimal 99% dan mampu menangani kegagalan koneksi tanpa kehilangan data.
+4
+KNF-04
+Keamanan (Security)
+Data pengguna harus dilindungi dengan Firebase Authentication dan aturan keamanan Firestore Rules sesuai peran pengguna.
+5
+KNF-05
+Kompatibilitas
+Aplikasi harus dapat berjalan dengan baik pada perangkat Android versi 8.0 (API level 26) ke atas.
+6
+KNF-06
+Skalabilitas
+Sistem berbasis Firebase harus mampu menangani pertumbuhan data pelanggan dan pesanan tanpa penurunan performa yang signifikan.
+7
+KNF-07
+Pemeliharaan (Maintainability)
+Kode program harus terstruktur menggunakan pola arsitektur yang baik agar mudah dipelihara dan dikembangkan lebih lanjut.
+8
+KNF-08
+Portabilitas
+Aplikasi dikembangkan menggunakan Flutter agar dapat diadaptasi ke platform iOS di masa mendatang tanpa penulisan ulang kode secara keseluruhan.
+
+II.2 Stakeholder yang Terlibat
+Stakeholder adalah pihak-pihak yang terlibat secara langsung maupun tidak langsung dalam proyek sistem informasi ini. Identifikasi stakeholder penting dilakukan untuk memahami peran, kebutuhan, dan tingkat kepentingan masing-masing pihak agar komunikasi dalam pengembangan sistem berjalan efektif dan kesalahpahaman dapat diminimalkan.
+Stakeholder dalam proyek sistem informasi manajemen jasa taman Mitra Rizki berasal dari pihak internal maupun eksternal. Pihak internal meliputi pemilik usaha sebagai pengelola data dan pengguna utama sistem, sedangkan pihak eksternal meliputi pelanggan sebagai pengguna akhir dan tim pengembang sebagai pihak yang membangun sistem. Berikut adalah identifikasi lengkap stakeholder yang terlibat.
+
+Tabel 2.3 Daftar Stakeholder yang Terlibat
+No.
+Stakeholder
+Nama / Pihak
+Jenis
+Peran dan Kepentingan
+1
+Pemilik / Admin
+Pemilik Mitra Rizki
+Internal
+Mengelola data pesanan, pelanggan, jadwal kunjungan, memperbarui status pengerjaan, serta memantau laporan keuangan melalui fitur admin aplikasi.
+2
+Pelanggan
+Masyarakat umum pengguna jasa taman
+Eksternal
+Memesan layanan jasa taman, memantau status pengerjaan secara real-time, melihat riwayat pesanan, dan berkomunikasi dengan pihak Mitra Rizki melalui aplikasi.
+3
+Tim Lapangan
+Tenaga kerja / karyawan Mitra Rizki
+Internal
+Menerima informasi jadwal kunjungan dan detail pekerjaan yang telah ditugaskan oleh admin melalui sistem.
+4
+Tim Pengembang
+Mahasiswa Proyek Sistem Informasi BSI
+Eksternal
+Merancang, mengembangkan, menguji, dan mendokumentasikan sistem informasi aplikasi mobile jasa taman Mitra Rizki menggunakan Flutter dan Firebase.
+5
+Dosen Pembimbing
+Dosen Pengampu Proyek SI BSI
+Eksternal
+Memberikan arahan, bimbingan, dan evaluasi terhadap proses dan hasil pengembangan proyek sistem informasi.
+
+II.3 Identifikasi Masalah dan Solusi yang Diusulkan
+Identifikasi masalah bertujuan untuk menemukan kendala atau kelemahan pada sistem atau proses yang sedang berjalan pada usaha Mitra Rizki. Berdasarkan hasil observasi dan wawancara awal yang dilakukan, ditemukan sejumlah permasalahan berupa proses manual yang tidak efisien, data yang tidak terintegrasi, keterlambatan informasi, serta tingkat risiko kesalahan yang cukup tinggi dalam pengelolaan pesanan dan pelanggan.
+Berdasarkan permasalahan tersebut, dirumuskan solusi yang diusulkan dalam bentuk pengembangan sistem informasi berbasis aplikasi mobile menggunakan Flutter dan Firebase. Solusi yang diusulkan bersifat logis, realistis, dan sesuai dengan kebutuhan stakeholder serta ruang lingkup proyek yang telah ditetapkan. Berikut adalah rincian identifikasi masalah dan solusi yang diusulkan.
+
+Tabel 2.4 Identifikasi Masalah dan Solusi yang Diusulkan
+No.
+Identifikasi Masalah
+Solusi yang Diusulkan
+1
+Proses pemesanan jasa taman masih dilakukan secara manual melalui WhatsApp dan direct message Instagram, sehingga tidak ada pencatatan yang terstruktur, mudah hilang, dan sulit ditelusuri kembali.
+Menyediakan fitur formulir pemesanan digital di dalam aplikasi mobile yang menyimpan data pesanan secara otomatis ke Firebase Firestore, sehingga seluruh riwayat pesanan dapat diakses kapan saja.
+2
+Tidak tersedia sistem penjadwalan kunjungan perawatan taman, sehingga pemilik kesulitan mengatur jadwal tim lapangan dan berisiko terjadi tumpang tindih pekerjaan.
+Mengembangkan fitur manajemen jadwal kunjungan berbasis kalender digital di dalam aplikasi admin, yang memungkinkan pemilik menjadwalkan, mengedit, dan memantau jadwal tim lapangan secara terpusat.
+3
+Data pelanggan tidak tersimpan secara terpusat, sehingga pemilik kesulitan melakukan tindak lanjut, penawaran perawatan berkala, atau mengidentifikasi pelanggan lama.
+Membangun modul manajemen pelanggan yang menyimpan seluruh data profil dan riwayat layanan pelanggan di Firestore, sehingga pemilik dapat mengakses informasi pelanggan dengan cepat dan akurat.
+4
+Pelanggan tidak dapat memantau status pengerjaan proyek taman secara mandiri dan harus menghubungi pihak Mitra Rizki secara langsung untuk mendapatkan informasi perkembangan.
+Mengimplementasikan fitur pemantauan status pesanan real-time di aplikasi pelanggan, disertai dengan notifikasi push notification otomatis menggunakan Firebase Cloud Messaging (FCM) setiap kali status pesanan diperbarui.
+5
+Pencatatan transaksi pembayaran dilakukan secara manual dan tidak menghasilkan laporan keuangan yang terstruktur, sehingga pemilik sulit menganalisis kinerja dan pendapatan usaha.
+Menyediakan fitur pencatatan transaksi terintegrasi dan dashboard laporan keuangan pada panel admin, yang menampilkan ringkasan pendapatan, jumlah pesanan, dan layanan terpopuler berdasarkan periode waktu yang dipilih.
+6
+Seluruh komunikasi terkait pemesanan bergantung pada platform media sosial yang tidak terhubung satu sama lain, menyebabkan informasi tersebar dan tidak konsisten.
+Menyatukan seluruh proses pemesanan, komunikasi, dan pemantauan dalam satu platform aplikasi mobile terpadu, sehingga alur informasi lebih terstruktur, konsisten, dan mudah dipantau oleh semua pihak yang berkepentingan.
+
+Berdasarkan analisis yang telah dilakukan pada sub-bab II.1 hingga II.3, dapat disimpulkan bahwa Mitra Rizki membutuhkan sistem informasi digital berbasis mobile yang mampu menjawab seluruh permasalahan operasional yang ada. Dengan ditetapkannya 14 kebutuhan fungsional, 8 kebutuhan non-fungsional, 5 stakeholder utama, serta 6 pasang identifikasi masalah dan solusi yang logis dan realistis, maka pengembangan aplikasi mobile berbasis Flutter dan Firebase diyakini menjadi solusi yang tepat dan berkelanjutan. Hasil analisis ini selanjutnya akan menjadi landasan pada tahap perancangan sistem di Bab IV.
+
+
+--- Bab 3 Pembahasan Proyek Akhir.docx ---
+BAB III
+PEMBAHASAN PROYEK AKHIR
+III.1 Deskripsi Proyek Akhir
+Proyek akhir ini berjudul "Sistem Informasi Manajemen Jasa Taman Berbasis Aplikasi Mobile pada Mitra Rizki Pontianak". Sistem yang dikembangkan termasuk dalam kategori Sistem Informasi Manajemen (SIM) berbasis aplikasi mobile, yang dirancang untuk mendigitalisasi dan mengintegrasikan seluruh proses operasional usaha jasa taman milik Mitra Rizki, mulai dari penerimaan pesanan, penjadwalan kunjungan, pemantauan status pengerjaan, hingga pelaporan keuangan.
+Aplikasi ini dikembangkan menggunakan framework Flutter dengan bahasa pemrograman Dart, sehingga dapat berjalan pada platform Android. Penyimpanan dan pengelolaan data dilakukan secara cloud menggunakan Firebase Firestore, sedangkan autentikasi pengguna memanfaatkan Firebase Authentication. Fitur notifikasi real-time diimplementasikan menggunakan Firebase Cloud Messaging (FCM) untuk memastikan pelanggan selalu mendapatkan informasi terkini terkait status pesanan mereka.
+Sistem ini melayani dua jenis pengguna utama, yaitu Admin (pemilik Mitra Rizki) dan Pelanggan. Admin memiliki akses penuh untuk mengelola seluruh data operasional, sedangkan pelanggan dapat melakukan pemesanan layanan, memantau progres pekerjaan, dan berkomunikasi dengan pihak Mitra Rizki secara langsung melalui integrasi WhatsApp.
+
+Tabel 3.1 Identitas Proyek Akhir
+Atribut Proyek
+Keterangan
+Nama Proyek
+IMPLEMENTASI APLIKASI SIRAMTUMBUH BERBASIS FLUTTER PADA MITRA USAHA MITRA RIZKI
+Jenis Sistem
+Sistem Informasi Manajemen (SIM) Berbasis Mobile
+Platform
+Android (Flutter Framework)
+Backend / Database
+Firebase Firestore, Firebase Authentication, Firebase Cloud Messaging
+Nama Mitra
+Mitra Rizki
+Lokasi Mitra
+Jl. Parit Demang, Parit Tokaya, Kec. Pontianak Selatan, Kota Pontianak, Kalimantan Barat
+Pengguna Sistem
+Admin (Pemilik Mitra Rizki) dan Pelanggan
+Fungsi Utama Sistem
+Manajemen pesanan, penjadwalan kunjungan, pemantauan status pengerjaan, manajemen pelanggan, dan laporan keuangan
+Metode Pengembangan
+Waterfall (Analisis, Perancangan, Implementasi, Pengujian)
+
+Pemilihan proyek ini didasarkan pada permasalahan nyata yang ditemukan pada usaha Mitra Rizki, sebagaimana telah dianalisis pada Bab II. Ketergantungan terhadap komunikasi manual melalui WhatsApp dan media sosial menyebabkan proses bisnis tidak terstruktur, data pelanggan tidak tersimpan secara terpusat, dan pelanggan tidak dapat memantau status pekerjaan secara mandiri. Oleh karena itu, pengembangan aplikasi mobile ini dipilih sebagai solusi yang paling relevan, efisien, dan mudah diadopsi oleh mitra dengan skala usaha menengah seperti Mitra Rizki.
+
+III.2 Tujuan Spesifik Proyek
+Tujuan spesifik proyek merupakan target atau capaian konkret yang ingin diwujudkan melalui pengembangan sistem informasi ini. Tujuan ini diturunkan dari tujuan umum yang telah dirumuskan pada Bab I dan dijabarkan secara lebih terarah dan terukur agar dapat dijadikan tolok ukur keberhasilan proyek pada tahap akhir. Tujuan spesifik proyek ini meliputi peningkatan efisiensi proses, pengurangan kesalahan pengolahan data, penyediaan informasi yang akurat dan tepat waktu, serta peningkatan kualitas layanan kepada pengguna.
+Adapun tujuan spesifik yang ingin dicapai melalui proyek ini adalah sebagai berikut.
+
+Tabel 3.2 Tujuan Spesifik Proyek
+No.
+Tujuan Spesifik
+Indikator Keberhasilan
+1
+Mendigitalisasi proses pemesanan jasa taman agar tidak lagi bergantung pada komunikasi manual melalui WhatsApp atau media sosial.
+Pelanggan dapat mengirimkan pesanan melalui aplikasi dan data tersimpan otomatis di sistem tanpa perlu dicatat ulang.
+2
+Menyediakan sistem penjadwalan kunjungan digital yang memungkinkan admin mengatur jadwal tim lapangan secara terstruktur dan bebas tumpang tindih.
+Admin dapat membuat, mengedit, dan memantau jadwal kunjungan seluruh tim melalui satu panel manajemen di aplikasi.
+3
+Membangun basis data pelanggan yang terpusat agar pemilik Mitra Rizki dapat mengidentifikasi, menghubungi, dan melayani pelanggan lama dengan lebih mudah.
+Seluruh data profil dan riwayat layanan pelanggan tersimpan dan dapat diakses oleh admin kapan saja melalui aplikasi.
+4
+Mengimplementasikan fitur pemantauan status pengerjaan proyek secara real-time agar pelanggan dapat mengikuti perkembangan layanan tanpa perlu menghubungi pihak Mitra Rizki secara langsung.
+Pelanggan menerima notifikasi otomatis dan dapat melihat perubahan status pesanan (Diterima, Diproses, Selesai) kapan saja melalui aplikasi.
+5
+Menyediakan fitur pencatatan transaksi dan laporan keuangan yang akurat untuk membantu pemilik Mitra Rizki dalam memantau kinerja dan pendapatan usaha.
+Admin dapat melihat ringkasan pendapatan, jumlah pesanan, dan layanan terpopuler berdasarkan periode waktu tertentu melalui dashboard laporan.
+6
+Meningkatkan kualitas dan profesionalisme layanan Mitra Rizki kepada pelanggan melalui platform digital yang terintegrasikan dan mudah digunakan.
+Hasil User Acceptance Testing (UAT) menunjukkan tingkat kepuasan pengguna minimal 80% terhadap kemudahan penggunaan dan fitur aplikasi.
+
+Keenam tujuan spesifik di atas dirancang agar saling melengkapi dan membentuk ekosistem digital yang komprehensif bagi usaha Mitra Rizki. Perumusan tujuan yang terukur melalui indikator keberhasilan akan memudahkan tim pengembang dalam mengevaluasi ketercapaian proyek pada tahap pengujian dan evaluasi di Bab VI dan Bab VII.
+
+III.3 Konteks Bisnis atau Organisasi yang Relevan
+Konteks bisnis atau organisasi menjelaskan lingkungan nyata tempat sistem informasi ini akan diterapkan. Pemahaman yang mendalam terhadap konteks bisnis sangat penting agar sistem yang dikembangkan benar-benar selaras dengan kebutuhan nyata dan kondisi operasional mitra, sehingga proyek ini tidak hanya bernilai teknis tetapi juga memiliki nilai strategis yang relevan bagi penggunanya.
+
+A. Profil Organisasi Mitra
+Mitra Rizki adalah usaha perseorangan yang bergerak di bidang jasa pembuatan dan perawatan taman, berkedudukan di Jl. Parit Demang, Parit Tokaya, Kecamatan Pontianak Selatan, Kota Pontianak, Kalimantan Barat 78115. Usaha ini dikenal di kalangan masyarakat Pontianak dengan tagline "Tukang Taman Pontianak #1" dan telah membangun reputasi yang baik melalui keaktifannya di platform media sosial Instagram (@mitra_rizki) dengan lebih dari 33.900 pengikut dan lebih dari 1.600 konten yang telah dipublikasikan.
+Berikut adalah profil lengkap organisasi mitra yang menjadi objek penerapan sistem informasi pada proyek ini.
+
+Tabel 3.3 Profil Organisasi Mitra Rizki
+Keterangan
+Detail
+Nama Usaha
+Mitra Rizki
+Tagline
+Tukang Taman Pontianak #1
+Bidang Usaha
+Jasa Pembuatan dan Perawatan Taman, Penjualan Tanaman Hias
+Alamat
+Jl. Parit Demang, Parit Tokaya, Kec. Pontianak Selatan, Kota Pontianak, Kalimantan Barat 78115
+Media Sosial
+Instagram: @mitra_rizki (33.900+ pengikut, 1.600+ kiriman)
+Layanan Utama
+Pembuatan Taman, Perawatan Taman, Vertical Garden, Kolam Berbagai Variasi, Jual Tanaman Hias dan Bibit Buah
+Skala Usaha
+Usaha Mikro, Kecil, dan Menengah (UMKM)
+Jangkauan Pasar
+Kota Pontianak dan sekitarnya, Kalimantan Barat
+
+B. Karakteristik Proses Bisnis Mitra Rizki
+Proses bisnis Mitra Rizki mencakup empat alur utama yang saat ini masih berjalan secara manual dan belum terintegrasi secara digital. Pertama, proses penerimaan pesanan yang dilakukan melalui pesan langsung di Instagram atau WhatsApp. Kedua, proses penjadwalan kunjungan tim lapangan yang dikelola secara lisan oleh pemilik. Ketiga, proses pengerjaan dan pelaporan progres pekerjaan yang tidak terdokumentasikan secara sistematis. Keempat, proses pembayaran dan pencatatan keuangan yang dilakukan secara manual tanpa sistem pelaporan yang terstruktur.
+Karakteristik proses bisnis Mitra Rizki yang perlu diperhatikan dalam pengembangan sistem ini antara lain: volume pesanan yang fluktuatif bergantung musim dan promosi media sosial, ketergantungan tinggi pada komunikasi langsung antara pemilik dan pelanggan, serta kebutuhan akan visibilitas status pekerjaan oleh pelanggan secara real-time. Karakteristik ini menjadi landasan dalam perancangan fitur-fitur utama aplikasi mobile yang dikembangkan.
+
+C. Peran Sistem Informasi dalam Mendukung Aktivitas Mitra Rizki
+Sistem informasi yang dikembangkan dalam proyek ini berperan sebagai tulang punggung digital operasional Mitra Rizki. Secara strategis, sistem ini menjalankan empat peran utama yang saling berkaitan.
+Peran Operasional: Menggantikan proses pemesanan manual dengan formulir digital terstruktur, sehingga seluruh data pesanan tercatat otomatis, lengkap, dan dapat ditelusuri kapan saja tanpa risiko kehilangan informasi.
+Peran Manajerial: Menyediakan dashboard laporan transaksi dan penjadwalan yang membantu pemilik Mitra Rizki dalam mengambil keputusan operasional sehari-hari, seperti penugasan tim lapangan dan pemantauan pendapatan usaha.
+Peran Strategis: Meningkatkan citra profesional Mitra Rizki di mata pelanggan melalui layanan berbasis aplikasi yang modern, transparan, dan responsif, sehingga mendukung pertumbuhan dan loyalitas pelanggan jangka panjang.
+Peran Komunikasi: Menjembatani komunikasi antara pemilik, tim lapangan, dan pelanggan dalam satu platform terpadu, mengurangi ketergantungan pada media komunikasi yang tersebar dan tidak terstruktur.
+
+Dengan memahami konteks bisnis Mitra Rizki secara menyeluruh, sistem informasi yang dikembangkan dirancang bukan sekadar alat teknis, melainkan sebagai solusi strategis yang mampu meningkatkan efisiensi operasional, kualitas layanan, dan daya saing usaha Mitra Rizki dalam ekosistem jasa taman di Kota Pontianak dan sekitarnya. Konteks ini selanjutnya menjadi acuan utama dalam perancangan sistem yang akan dibahas pada Bab IV.
+
+

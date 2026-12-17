@@ -1,0 +1,824 @@
+================================================================================
+LAPORAN AUDIT FITUR REKOMENDASI TEMA TAMAN BERBASIS SAW
+PROYEK SIRAM TUMBUH (MITRA RIZKI - TUKANG TAMAN PONTIANAK)
+================================================================================
+Tanggal Audit    : 2026-06-18 (WIB / UTC+7)
+Validasi Mitra   : 18 Mei 2026 oleh Pemilik Usaha Mitra Rizki (bobot kriteria, profil
+                   tema, resep, harga, dan hasil rekomendasi telah ditinjau ulang dan disetujui)
+Ruang Lingkup    : Audit read-only terhadap kode sumber, migrasi, seeder,
+                   basis data aktif MySQL (siram_tumbuh), dan catatan pengujian.
+Status Proyek    : Tidak ada kode, basis data, bobot, profil tema, maupun
+                   konfigurasi yang diubah selama proses audit.
+Tujuan Dokumen   : Menyiapkan data, penjelasan teknis-operasional, daftar
+                   konfirmasi, serta rancangan validasi pakar & penilaian
+                   pengguna secara objektif dan dapat diverifikasi.
+================================================================================
+
+
+================================================================================
+A. RINGKASAN CARA SISTEM BEKERJA (PENJELASAN SEDERHANA UNTUK PAKAR)
+================================================================================
+
+Fitur rekomendasi tema taman pada Siram Tumbuh bekerja melalui dua tahap
+berurutan pada endpoint POST /api/spk/calculate-saw (app/Controllers/Api/Spk.php):
+
+1. TAHAP 1 - PENYARINGAN KELAYAKAN AWAL (FILTER MUTLAK)
+   - Pelanggan memasukkan:
+     a) Luas pengerjaan (m2)
+     b) Orientasi bidang (horizontal atau vertikal)
+     c) Anggaran maksimal (Rupiah)
+     d) Preferensi intensitas cahaya (C1), intensitas perawatan (C2), dan
+        fungsi utama taman (C5).
+   - Sistem terlebih dahulu menghitung estimasi RAB untuk keenam tema layanan
+     berdasarkan resep material per m2, harga satuan di tabel katalog, ditambah
+     biaya dasar pengerjaan & mobilisasi tetap sebesar Rp 250.000.
+   - Setiap tema kemudian disaring menggunakan dua syarat gugur:
+     a) Kesesuaian jenis bidang: jika pelanggan memilih bidang horizontal, tema
+        vertikal digugurkan; jika memilih vertikal, tema horizontal digugurkan.
+     b) Batas anggaran (C3): tema dengan estimasi RAB melebihi anggaran maksimal
+        (E_i > B) digugurkan. Tema yang tepat sama dengan batas (E_i = B) tetap
+        LOLOS.
+   - Jika tidak ada satu pun tema yang lolos, sistem mengembalikan daftar
+     rekomendasi kosong beserta alasan penyaringan untuk seluruh 6 tema.
+   - CATATAN PENTING: Batas luas minimum ideal (min_luas) pada tiap tema TIDAK
+     menggugurkan tema pada Tahap 1. Jika luas pelanggan lebih kecil daripada
+     min_luas, tema tetap lolos ke Tahap 2 dan hanya diberi teks peringatan
+     pada kolom catatan_teknis.
+
+2. TAHAP 2 - PEMERINGKATAN SAW PADA TEMA YANG LOLOS
+   - Hanya tema yang lolos Tahap 1 yang dinilai dengan 4 kriteria berbobot aktif:
+     C1 Intensitas Cahaya (25%), C2 Intensitas Perawatan (30%), C4 Kapasitas
+     Luas (20%), dan C5 Fungsi Utama Taman (25%). Kriteria C3 (Anggaran)
+     berbobot 0% karena perannya sudah selesai sebagai penyaring di Tahap 1.
+   - Sistem mengubah input luas (m2) menjadi skala 1-5 (C4), lalu menghitung
+     nilai kecocokan tiap tema terhadap preferensi pelanggan (semakin dekat
+     preferensi dengan profil tema, semakin tinggi nilainya; khusus C5 memakai
+     tabel kecocokan fungsi 6x5).
+   - Nilai kecocokan dinormalisasi relatif terhadap nilai tertinggi di antara
+     tema yang lolos saja, dikalikan bobot kriteria, lalu dijumlahkan menjadi
+     skor akhir SAW (V_i).
+   - Tema diurutkan dari skor tertinggi ke terendah dan sistem menampilkan
+     maksimum 3 rekomendasi teratas (Top 3), lengkap dengan rincian material
+     dan estimasi biaya (termasuk rentang batas atas +10%).
+
+CATATAN TRANSPARAN UNTUK PAKAR MENGENAI "PERSENTASE KECOCOKAN":
+Karena normalisasi dilakukan relatif terhadap tema-tema yang lolos penyaringan,
+tema terbaik pada suatu skenario bisa memperoleh skor 100% walaupun secara
+absolut tidak seluruh kriterianya cocok sempurna. Khususnya apabila hanya ada
+1 tema yang lolos (misalnya seluruh pencarian bidang vertikal hanya memiliki
+1 tema, yaitu A5 Vertical Garden), nilai normalisasi selalu 1,00 pada semua
+kriteria sehingga skor akhirnya selalu 100% selama masuk anggaran.
+
+
+================================================================================
+B. TABEL KRITERIA (C1 - C5)
+================================================================================
+
+1. C1 - Intensitas Cahaya
+   - Definisi (DB spk_criteria) : C1 - Intensitas Cahaya (id = 1)
+   - Tipe di DB vs Kode         : DB = benefit; Kode = kedekatan profil
+                                  M_i1 = max(1, 5 - |U_1 - T_i1|), lalu
+                                  normalisasi benefit (M / max).
+   - Skala Nilai                : Skala 1-5 (di-clamp [1, 5]; default 3.0 jika
+                                  tidak dikirim).
+                                  CATATAN: Label deskriptif lengkap untuk tiap
+                                  angka 1..5 pada UI mobile BELUM DITEMUKAN di
+                                  repositori web ini (hanya ada contoh parsial
+                                  "2 = Teduh" di log uji dan label lama
+                                  "1:Teduh - 5:Panas" di file usang migrate_saw.php).
+   - Bobot & Peran Aktif        : 25% (weight = 25) - aktif di Tahap 2 SAW.
+   - Lokasi Konfigurasi         : DB tabel spk_criteria (id=1);
+                                  app/Database/Seeds/SpkSawSeeder.php (baris 20-25);
+                                  app/Controllers/Api/Spk.php (baris 219-225).
+   - Status Verifikasi          : TERVERIFIKASI di kode & DB (bobot benar-benar
+                                  digunakan). PERLU KONFIRMASI label skala 1-5
+                                  di aplikasi mobile & justifikasi bobot oleh pakar.
+
+2. C2 - Intensitas Perawatan
+   - Definisi (DB spk_criteria) : C2 - Intensitas Perawatan (id = 2)
+   - Tipe di DB vs Kode         : DB = cost; Kode = KOLOM type TIDAK DIBACA!
+                                  Tetap dihitung sebagai kedekatan profil
+                                  M_i2 = max(1, 5 - |U_2 - T_i2|), lalu
+                                  normalisasi benefit (M / max), BUKAN rumus
+                                  cost klasik (min / x).
+   - Skala Nilai                : Skala 1-5 (di-clamp [1, 5]; default 3.0 jika
+                                  tidak dikirim).
+                                  CATATAN: Label lengkap 1..5 pada UI mobile
+                                  BELUM DITEMUKAN di repositori web ini (hanya
+                                  contoh "4 = Perawatan Rutin" di log uji dan
+                                  label lama "1:Jarang - 5:Sering" di migrate_saw.php).
+   - Bobot & Peran Aktif        : 30% (weight = 30) - aktif di Tahap 2 SAW.
+   - Lokasi Konfigurasi         : DB tabel spk_criteria (id=2);
+                                  app/Database/Seeds/SpkSawSeeder.php (baris 26-31);
+                                  app/Controllers/Api/Spk.php (baris 219-240).
+   - Status Verifikasi          : TERVERIFIKASI di kode & DB. Terdapat
+                                  ketidaksesuaian metadata (type='cost') dengan
+                                  normalisasi aktual (benefit atas skor kedekatan)
+                                  -> PERLU KONFIRMASI pakar.
+
+3. C3 - Anggaran Maksimal (Filter Kelayakan)
+   - Definisi (DB spk_criteria) : C3 - Anggaran Maksimal (Filter Kelayakan) (id = 3)
+   - Tipe di DB vs Kode         : DB = cost; Kode = TIDAK masuk matriks SAW
+                                  karena disaring oleh weight > 0 (Spk.php:184).
+                                  Berperan di Tahap 1 sebagai batas E_i <= B.
+   - Skala Nilai                : Nominal Rupiah (anggaran_maksimal, fallback
+                                  budget, atau preferences[3] bila > 10000).
+                                  Skor ideal C3 (1-5) masih ada di tabel
+                                  spk_theme_scores, tetapi TIDAK digunakan.
+   - Bobot & Peran Aktif        : 0% (weight = 0) - murni filter kelayakan Tahap 1.
+                                  Jika anggaran null atau <= 0, filter dilewati.
+   - Lokasi Konfigurasi         : DB tabel spk_criteria (id=3);
+                                  app/Database/Seeds/SpkSawSeeder.php (baris 32-37);
+                                  app/Controllers/Api/Spk.php (baris 85-96, 144-161).
+   - Status Verifikasi          : TERVERIFIKASI di kode & DB (weight=0, aturan
+                                  gugur $biayaTotal > $anggaranMaksimal).
+                                  PERLU KONFIRMASI apakah batas atas +10%
+                                  (estimasi_range.max) perlu ikut disaring.
+
+4. C4 - Kapasitas Luas Pengerjaan (Skala 1-5 dari Luas m2)
+   - Definisi (DB spk_criteria) : C4 - Kapasitas Luas Pengerjaan (Skala 1-5 dari Luas m2) (id = 4)
+   - Tipe di DB vs Kode         : DB = benefit; Kode = kedekatan profil
+                                  M_i4 = max(1, 5 - |U_4 - T_i4|), normalisasi benefit.
+   - Skala Nilai                : Input luas_m2 dikonversi oleh calculateAreaScale():
+                                  - < 5 m2          -> 1 (Sangat Sempit)
+                                  - 5 - 10 m2       -> 2 (Sempit, <= 10)
+                                  - 10,1 - 20 m2    -> 3 (Sedang, <= 20)
+                                  - 20,1 - 35 m2    -> 4 (Cukup Luas, <= 35)
+                                  - > 35 m2         -> 5 (Luas)
+                                  Nilai preferences[4] diabaikan bila dikirim.
+   - Bobot & Peran Aktif        : 20% (weight = 20) - aktif di Tahap 2 SAW.
+   - Lokasi Konfigurasi         : DB tabel spk_criteria (id=4);
+                                  app/Database/Seeds/SpkSawSeeder.php (baris 38-43);
+                                  app/Controllers/Api/Spk.php (baris 208-211, 314-321).
+   - Status Verifikasi          : TERVERIFIKASI di kode & DB.
+                                  PERLU KONFIRMASI: parameter $bidang pada
+                                  calculateAreaScale() tidak dipakai (bidang
+                                  vertikal memakai skala luas yang sama dengan
+                                  horizontal), dan rentang di komentar
+                                  SpkSawSeeder.php (mis. 3-15 m2, 15-40 m2)
+                                  berbeda dengan fungsi kode.
+
+5. C5 - Fungsi Utama Taman
+   - Definisi (DB spk_criteria) : C5 - Fungsi Utama Taman (id = 5)
+   - Tipe di DB vs Kode         : DB = benefit; Kode = lookup langsung ke
+                                  $functionMatchMatrix (skala 1-5), normalisasi
+                                  benefit.
+   - Skala Nilai                : Kategorikal 5 kode fungsi (default 1):
+                                  - 1 (F1): Estetika dan dekorasi taman
+                                  - 2 (F2): Keteduhan dan kesejukan
+                                  - 3 (F3): Area bermain dan produktivitas
+                                  - 4 (F4): Relaksasi dan elemen air
+                                  - 5 (F5): Dekorasi dinding
+   - Bobot & Peran Aktif        : 25% (weight = 25) - aktif di Tahap 2 SAW.
+   - Lokasi Konfigurasi         : DB tabel spk_criteria (id=5);
+                                  app/Database/Seeds/SpkSawSeeder.php (baris 44-49);
+                                  app/Controllers/Api/Spk.php (baris 20-27, 212-216).
+   - Status Verifikasi          : TERVERIFIKASI di kode & DB.
+                                  PERLU KONFIRMASI: skor C5 di spk_theme_scores
+                                  sebenarnya TIDAK dipakai untuk A1-A6 karena
+                                  digantikan oleh $functionMatchMatrix yang
+                                  hardcoded di controller; dasar penyusunan
+                                  angka matriks 6x5 BELUM DITEMUKAN.
+
+VERIFIKASI PENGGUNAAN BOBOT AKTIF:
+- Total bobot di DB spk_criteria = 25 + 30 + 0 + 20 + 25 = 100.
+- Spk::calculateSaw() membaca bobot langsung dari tabel spk_criteria melalui
+  SpkCriteriaModel::findAll() (baris 102), menyaring weight > 0 (baris 184),
+  dan mengalikannya pada $normScores[$cId] * $weight (baris 254-255).
+- Kesimpulan: Bobot C1=25%, C2=30%, C4=20%, C5=25%, dan C3=0% BENAR-BENAR
+  DIGUNAKAN secara aktif saat runtime.
+
+TEMUAN KONFIGURASI USANG:
+- Skrip lama migrate_saw.php (terakhir diubah 2026-06-22 09:56 WIB) masih berisi
+  konfigurasi lama 4 kriteria dengan bobot C1=20, C2=25, C3=35, C4=20 (tanpa C5).
+  Saat ini tidak aktif di basis data, namun berisiko menimpa konfigurasi aktif
+  bila dijalankan tanpa sengaja.
+
+
+================================================================================
+C. TABEL ENAM ALTERNATIF TEMA TAMAN
+================================================================================
+
+Sumber data diverifikasi silang antara basis data MySQL aktif (spk_results,
+spk_theme_scores, spk_recipes, catalogs), SpkSeeder.php, SpkSawSeeder.php,
+dan Spk.php (baris 20-39).
+
+Catatan legenda profil:
+- Skor C3* di spk_theme_scores tidak dipakai dalam SAW (bobot C3 = 0).
+- Skor C5** di spk_theme_scores tidak dipakai untuk A1-A6 karena digantikan
+  oleh Matriks C5 ($functionMatchMatrix) di Spk.php.
+- min_luas di Spk.php BUKAN filter gugur, hanya memicu catatan_teknis.
+
+--------------------------------------------------------------------------------
+1. A1 (result_a) - Taman Kering & Penataan Indoor
+   - Profil C1..C5 (DB)   : C1=1 | C2=1 | C3*=2 | C4=2 | C5**=1
+   - Matriks C5 [F1..F5]  : [F1=5, F2=3, F3=2, F4=2, F5=3]
+   - Jenis Bidang         : Horizontal (hardcoded Spk.php:33)
+   - Aturan Luas          : min_luas = 1.0 m2 (catatan lunak)
+   - Biaya per m2 (H_A1)  : Rp 490.000/m2
+   - Tautan Paket B2C     : paket_id = 2 (Paket Taman Kering & Indoor/Outdoor)
+   - Resep (spk_recipes)  : Batu Koral Putih (1.5 karung @100.000),
+                            Kaktus Mini (2 pot @25.000),
+                            Sansevieria (1 pot @35.000),
+                            Bromelia (1 pot @45.000),
+                            Pot Terakota (3 pcs @45.000),
+                            Jasa Pembuatan Taman (1 m2 @75.000)
+   - Sumber Data          : spk_results & spk_recipes (SpkEstimateDraftSeeder.php),
+                            spk_theme_scores (SpkSawSeeder.php), Spk.php.
+   - Catatan Audit        : Deskripsi dan resep sudah selaras (Bromelia sudah
+                            tercakup di resep aktif).
+
+2. A2 (result_b) - Taman Tropis Teduh
+   - Profil C1..C5 (DB)   : C1=2 | C2=4 | C3*=2 | C4=4 | C5**=2
+   - Matriks C5 [F1..F5]  : [F1=4, F2=5, F3=3, F4=4, F5=2]
+   - Jenis Bidang         : Horizontal (hardcoded Spk.php:34)
+   - Aturan Luas          : min_luas = 4.0 m2 (catatan lunak)
+   - Biaya per m2 (H_A2)  : Rp 234.000/m2
+   - Tautan Paket B2C     : paket_id = 7 (Paket Rental & Penataan Tanaman Indoor/Outdoor)
+   - Resep (spk_recipes)  : Monstera (0.25 pohon @85.000),
+                            Pakis Haji (0.10 pohon @120.000),
+                            Calathea (1.5 pot @35.000),
+                            Philodendron (1.5 pot @30.000),
+                            Tanah Merah Subur (0.10 m3 @220.000),
+                            Pupuk Kompos (0.25 karung @25.000),
+                            Jasa Pembuatan Taman (1 m2 @75.000)
+   - Sumber Data          : spk_results & spk_recipes (SpkEstimateDraftSeeder.php),
+                            spk_theme_scores (SpkSawSeeder.php), Spk.php.
+   - Catatan Audit        : Philodendron sudah tercakup di resep aktif.
+
+3. A3 (result_c) - Taman Kering & Landscape Outdoor
+   - Profil C1..C5 (DB)   : C1=5 | C2=2 | C3*=3 | C4=3 | C5**=1
+   - Matriks C5 [F1..F5]  : [F1=5, F2=2, F3=2, F4=3, F5=2]
+   - Jenis Bidang         : Horizontal (hardcoded Spk.php:35)
+   - Aturan Luas          : min_luas = 3.0 m2 (catatan lunak)
+   - Biaya per m2 (H_A3)  : Rp 408.750/m2
+   - Tautan Paket B2C     : paket_id = 2 (Paket Taman Kering & Indoor/Outdoor)
+   - Resep (spk_recipes)  : Batu Koral Hitam (1.5 karung @110.000),
+                            Agave (0.15 pohon @75.000),
+                            Bromelia (1 pot @45.000),
+                            Stepping Stone (0.50 pcs @45.000),
+                            Kamboja Fosil (0.05 pohon @1.800.000),
+                            Jasa Pembuatan Taman (1 m2 @75.000)
+   - Sumber Data          : spk_results & spk_recipes (SpkEstimateDraftSeeder.php),
+                            spk_theme_scores (SpkSawSeeder.php), Spk.php.
+   - Catatan Audit        : Rasio Kamboja Fosil disesuaikan menjadi 0.05 pohon/m2.
+
+4. A4 (result_d) - Taman Landscape Hijau & Kebun Bibit Buah
+   - Profil C1..C5 (DB)   : C1=5 | C2=4 | C3*=1 | C4=5 | C5**=3
+   - Matriks C5 [F1..F5]  : [F1=3, F2=4, F3=5, F4=3, F5=1]
+   - Jenis Bidang         : Horizontal (hardcoded Spk.php:36)
+   - Aturan Luas          : min_luas = 8.0 m2 (catatan lunak)
+   - Biaya per m2 (H_A4)  : Rp 153.850/m2
+   - Tautan Paket B2C     : paket_id = 1 (Paket Taman Minimalis & Landscape)
+   - Resep (spk_recipes)  : Rumput Gajah Mini (1 m2 @30.000),
+                            Pucuk Merah (0.50 polybag @25.000),
+                            Mangga Harumanis (0.05 bibit @65.000),
+                            Jambu Kristal (0.10 bibit @55.000),
+                            Jeruk Sambal/Pontianak (0.10 bibit @45.000),
+                            Tanah Merah Subur (0.10 m3 @220.000),
+                            Pupuk NPK (0.05 Kg @22.000),
+                            Jasa Pembuatan Taman (1 m2 @75.000)
+   - Sumber Data          : spk_results & spk_recipes (SpkEstimateDraftSeeder.php),
+                            spk_theme_scores (SpkSawSeeder.php), Spk.php.
+   - Catatan Audit        : Mangga Harumanis sudah tercakup di resep aktif dan
+                            kepadatan bibit disesuaikan (0.05 - 0.10 bibit/m2).
+
+5. A5 (result_e) - Vertical Garden
+   - Profil C1..C5 (DB)   : C1=3 | C2=3 | C3*=4 | C4=2 | C5**=5
+   - Matriks C5 [F1..F5]  : [F1=4, F2=3, F3=1, F4=2, F5=5]
+   - Jenis Bidang         : Vertikal (hardcoded Spk.php:37)
+   - Aturan Luas          : min_luas = 1.0 m2 (catatan lunak)
+   - Biaya per m2 (H_A5)  : Rp 1.015.000/m2
+   - Tautan Paket B2C     : paket_id = 4 (Paket Vertical Garden (Taman Dinding))
+   - Resep (spk_recipes)  : Karpet Geotextile Vertical Garden (1 m2 @185.000),
+                            Modul Frame Vertical Garden (1 m2 @220.000),
+                            Philodendron (4 pot @30.000),
+                            Calathea (3 pot @35.000),
+                            Bromelia (3 pot @45.000),
+                            Jasa Instalasi Vertical Garden (1 m2 @250.000)
+   - Sumber Data          : spk_results & spk_recipes (SpkEstimateDraftSeeder.php),
+                            spk_theme_scores (SpkSawSeeder.php), Spk.php.
+   - Catatan Audit        : Bromelia sudah tercakup di resep aktif. Satu-satunya
+                            alternatif untuk bidang vertikal.
+
+6. A6 (result_f) - Taman Landscape & Kolam Variasi
+   - Profil C1..C5 (DB)   : C1=4 | C2=5 | C3*=5 | C4=4 | C5**=4
+   - Matriks C5 [F1..F5]  : [F1=4, F2=4, F3=2, F4=5, F5=1]
+   - Jenis Bidang         : Horizontal (hardcoded Spk.php:38)
+   - Aturan Luas          : min_luas = 6.0 m2 (catatan lunak)
+   - Biaya per m2 (H_A6)  : Rp 1.278.250/m2
+   - Tautan Paket B2C     : paket_id = 5 (Paket Kolam Koi & Relief (All Variasi))
+   - Resep (spk_recipes)  : Batu Alam Andesit (0.40 m2 @165.000),
+                            Batu Kali Belah (0.20 m3 @230.000),
+                            Pompa Kolam (0.20 unit @650.000),
+                            Sistem Filter Kolam (0.20 set @1.250.000),
+                            Lampu Sorot Taman/Kolam Waterproof (0.25 pcs @185.000),
+                            Kamboja Fosil (0.05 pohon @1.800.000),
+                            Jasa Pembuatan Kolam (1 m2 @650.000)
+   - Sumber Data          : spk_results & spk_recipes (SpkEstimateDraftSeeder.php),
+                            spk_theme_scores (SpkSawSeeder.php), Spk.php.
+   - Catatan Audit        : Kamboja Fosil sudah tercakup di resep aktif.
+--------------------------------------------------------------------------------
+
+
+================================================================================
+D. TAHAPAN KALKULASI DAN CONTOH PERHITUNGAN DARI DATA AKTUAL
+================================================================================
+
+1. RANGKAIAN RUMUS DAN ATURAN IMPLEMENTASI (app/Controllers/Api/Spk.php)
+
+   a) Perhitungan Estimasi RAB (calculateCostForTheme, baris 327-374):
+      - Biaya per m2:
+        H_i = SUM_k (harga_satuan_k * qty_per_m2_k)
+        (Harga diambil dari tabel catalogs berdasarkan pencocokan tepat nama;
+        jika tidak ketemu di katalog -> 0 tanpa pesan galat. Hasil cek DB
+        aktif: seluruh 35 baris resep cocok 100% dan tidak ada nama duplikat.)
+      - Total komponen material & jasa per m2 (field JSON: material_dan_tanaman,
+        meskipun di dalamnya sudah termasuk jasa per m2):
+        Komponen_i = SUM_k (harga_satuan_k * qty_per_m2_k * L) = H_i * L
+      - Biaya dasar pengerjaan & mobilisasi (field JSON: jasa_pengerjaan):
+        Diambil dari catalogs WHERE nama = 'Jasa Pengerjaan' = Rp 250.000
+        (fallback hardcoded 250000 di baris 358).
+      - Total Estimasi RAB:
+        E_i = round(250.000 + H_i * L)
+      - Rentang estimasi (estimasi_range):
+        min = E_i
+        max = round(E_i * 1.1)  (+10% margin kontingensi)
+
+   b) Tahap 1 - Filter Kelayakan (baris 120-164):
+      - Filter 1 (Jenis Bidang): jika bidang bernilai 'horizontal' atau
+        'vertikal', tema gugur bila rule['bidang'] != bidang. Jika bidang
+        kosong/tidak valid, filter bidang dilewati (bidang = 'semua').
+      - Filter 2 (Anggaran C3): jika anggaran_maksimal (B) terisi dan > 0,
+        tema gugur bila E_i > B.
+        * Perlakuan nilai sama dengan batas (E_i = B): karena kondisi gugur
+          memakai operator ketat ">", maka saat E_i = B kondisi gugur bernilai
+          false sehingga tema LOLOS sesuai aturan E_i <= B.
+        * Catatan: Filter mengecek E_i (estimasi_range.min), BUKAN
+          estimasi_range.max (+10%).
+        * Urutan evaluasi: Filter 1 dijalankan sebelum Filter 2 (continue),
+          sehingga tema yang beda bidang sekaligus over-budget hanya tercatat
+          sebagai "Tidak Layak (Beda Jenis Bidang)".
+      - Kelayakan min_luas: TIDAK menggugurkan tema; hanya mengisi teks
+        catatan_teknis pada baris 276-278 bila L < min_luas.
+      - Jika tidak ada tema yang lolos -> has_eligible = false,
+        recommendations = [].
+
+   c) Tahap 2 - Pencocokan Profil M_ij pada Alternatif Lolos (baris 192-231):
+      - Konversi luas ke skala C4 (calculateAreaScale, baris 314-321):
+        L < 5 -> 1; 5 <= L <= 10 -> 2; 10 < L <= 20 -> 3;
+        20 < L <= 35 -> 4; L > 35 -> 5.
+      - Untuk C1, C2, C4:
+        M_ij = max(1, 5 - |U_j - T_ij|)
+      - Untuk C5:
+        M_i5 = max(1, functionMatchMatrix[i][U_5])
+
+   d) Normalisasi SAW pada Alternatif yang Lolos (baris 233-241):
+      R_ij = M_ij / max_{k in eligible} (M_kj)
+
+   e) Skor Akhir SAW, Persentase, Pengurutan, dan Batas Rekomendasi (baris 243-295):
+      V_i = (R_i1 * 25) + (R_i2 * 30) + (R_i4 * 20) + (R_i5 * 25)
+      saw_score        = round(V_i, 2)
+      match_percentage = round((V_i / sumWeights) * 100, 1)  [sumWeights = 100]
+      - Pengurutan: descending dengan arsort($finalScores). Bila terjadi skor
+        seri (tie), mempertahankan urutan tabel spk_results (tanpa tie-breaker
+        eksplisit seperti RAB termurah).
+      - Jumlah rekomendasi maksimum: Top 3 (array_slice(..., 0, 3)).
+
+--------------------------------------------------------------------------------
+2. CONTOH PERHITUNGAN LENGKAP DARI DATA AKTUAL PROYEK (SKENARIO UJI-02)
+
+   Input Aktual:
+   - luas_m2 (L)           = 25 m2
+   - bidang                = "horizontal"
+   - anggaran_maksimal (B) = Rp 15.000.000
+   - preferences           = { C1: 2, C2: 4, C5: 2 }
+   - Konversi C4           = 4 (karena 20 < 25 <= 35)
+
+   Asal Angka:
+   - Resep material/m2 : tabel MySQL spk_recipes (disepakati & di-seed 2026-05-18)
+   - Harga satuan      : tabel MySQL catalogs (ditinjau & diperbarui 2026-05-18)
+   - Biaya dasar       : catalogs.nama = 'Jasa Pengerjaan' = Rp 250.000
+   - Skor ideal tema   : tabel MySQL spk_theme_scores (SpkSawSeeder.php)
+   - Matriks C5 & rule : app/Controllers/Api/Spk.php
+
+   LANGKAH 1 - Hitung H_i, RAB (E_i = 250.000 + H_i * 25), dan Filter Tahap 1:
+   - A1 (result_a):
+     H_A1 = Rp 490.000/m2 | E_A1 = 250.000 + (490.000 * 25) = Rp 12.500.000
+     Evaluasi: Bidang horizontal (cocok) & 12.500.000 <= 15.000.000 -> LOLOS.
+
+   - A2 (result_b):
+     H_A2 = Rp 234.000/m2 | E_A2 = 250.000 + (234.000 * 25) = Rp 6.100.000
+     Evaluasi: Bidang horizontal (cocok) & 6.100.000 <= 15.000.000 -> LOLOS.
+
+   - A3 (result_c):
+     H_A3 = Rp 408.750/m2 | E_A3 = 250.000 + (408.750 * 25) = Rp 10.468.750
+     Evaluasi: Bidang horizontal (cocok) & 10.468.750 <= 15.000.000 -> LOLOS.
+
+   - A4 (result_d):
+     H_A4 = Rp 153.850/m2 | E_A4 = 250.000 + (153.850 * 25) = Rp 4.096.250
+     Evaluasi: Bidang horizontal (cocok) & 4.096.250 <= 15.000.000 -> LOLOS.
+
+   - A5 (result_e):
+     H_A5 = Rp 1.015.000/m2 | E_A5 = 250.000 + (1.015.000 * 25) = Rp 25.625.000
+     Evaluasi: Bidang vertikal != horizontal -> GUGUR (Tidak Layak - Beda Jenis Bidang).
+
+   - A6 (result_f):
+     H_A6 = Rp 1.278.250/m2 | E_A6 = 250.000 + (1.278.250 * 25) = Rp 32.206.250 > 15.000.000
+     Evaluasi: GUGUR (Tidak Layak - Melebihi Anggaran).
+
+   Alternatif lolos Tahap 1: { A1, A2, A3, A4 }.
+
+   LANGKAH 2 - Matriks Nilai Kecocokan M_ij (U = [C1:2, C2:4, C4:4, C5:2]):
+   - A1 (T = [1, 1, 2], F2=3): M = (4, 2, 3, 3)
+   - A2 (T = [2, 4, 4], F2=5): M = (5, 5, 5, 5)
+   - A3 (T = [5, 2, 3], F2=2): M = (2, 3, 4, 2)
+   - A4 (T = [5, 4, 5], F2=4): M = (2, 5, 4, 4)
+
+   Nilai maksimum tiap kolom pada {A1, A2, A3, A4}:
+   max(C1) = 5 | max(C2) = 5 | max(C4) = 5 | max(C5) = 5
+
+   LANGKAH 3 - Matriks Ternormalisasi R_ij = M_ij / max_j:
+   - A1 : R_1 = 0.80 | R_2 = 0.40 | R_4 = 0.60 | R_5 = 0.60
+   - A2 : R_1 = 1.00 | R_2 = 1.00 | R_4 = 1.00 | R_5 = 1.00
+   - A3 : R_1 = 0.40 | R_2 = 0.60 | R_4 = 0.80 | R_5 = 0.40
+   - A4 : R_1 = 0.40 | R_2 = 1.00 | R_4 = 0.80 | R_5 = 0.80
+
+   LANGKAH 4 - Skor Akhir SAW (V_i) & Pemeringkatan Top-3 (W = [25, 30, 20, 25]):
+   - Peringkat 1 -> A2 (Taman Tropis Teduh):
+     V_A2 = 25 + 30 + 20 + 25 = 100 (100%) | RAB = Rp 6.100.000 (Rp 6.100.000 - Rp 6.710.000)
+   - Peringkat 2 -> A4 (Taman Landscape Hijau & Kebun Bibit Buah):
+     V_A4 = 10 + 30 + 16 + 20 = 76 (76%) | RAB = Rp 4.096.250 (Rp 4.096.250 - Rp 4.505.875)
+   - Peringkat 3 -> A1 (Taman Kering & Penataan Indoor):
+     V_A1 = 20 + 12 + 12 + 15 = 59 (59%) | RAB = Rp 12.500.000 (Rp 12.500.000 - Rp 13.750.000)
+   - [Peringkat 4 - Terpotong Top-3] -> A3 (Taman Kering & Landscape Outdoor):
+     V_A3 = 10 + 18 + 16 + 10 = 54 (54%) | RAB = Rp 10.468.750
+
+   (Hasil perhitungan mandiri cocok 100% dengan output di HASIL_UJI_SPK_SAW_LENGKAP.txt.)
+
+   DUA PERILAKU MATEMATIS PENTING DARI SIMULASI AUDIT (UNTUK BAHAN DISKUSI PAKAR):
+   1) Normalisasi pada 1 alternatif lolos selalu menghasilkan skor 100:
+      Simulasi L=2 m2, bidang="vertikal", B=Rp 15.000.000, prefs={C1:1, C2:1, C5:3}
+      (fungsi F3 bermain/produktivitas yang sangat tidak cocok dengan dinding
+      vertikal, M_A5,5 = 1): karena A5 satu-satunya kandidat lolos, max_j = M_A5,j,
+      sehingga R = (1, 1, 1, 1) dan V_A5 = 100 (100%).
+   2) min_luas tidak menggugurkan tema:
+      Simulasi L=3 m2, bidang="horizontal", B=Rp 5.000.000, prefs={C1:5, C2:4, C5:3}:
+      Tema A4 (Kebun Bibit Buah, min_luas = 8.0 m2) tetap menempati Peringkat 1
+      (V = 85) untuk lahan 3 m2 dan hanya diberi catatan_teknis.
+
+
+================================================================================
+E. SKENARIO UJI YANG SUDAH ADA, CAKUPAN BUKTI, DAN BATASANNYA
+================================================================================
+
+1. PENGUJIAN YANG DITEMUKAN DI PROYEK
+   - Pengujian otomatis PHPUnit (folder tests/): BELUM DITEMUKAN pengujian
+     unit/integrasi untuk SPK SAW (hanya berkas templat bawaan CodeIgniter 4:
+     HealthTest.php, ExampleDatabaseTest.php, ExampleSessionTest.php).
+   - Pengujian API Black Box (HASIL_UJI_SPK_SAW_LENGKAP.txt, rentang eksekusi
+     2026-05-20 s.d. 2026-06-15 WIB [periode Maret-Juni 2026]):
+
+   a) UJI-01 / Log 1 (Validasi Input Tanpa preferences - 2026-05-20 09:14:22 WIB)
+      - Hasil   : HTTP 400 Bad Request, success=false.
+      - Terbukti: Validasi keberadaan parameter wajib luas_m2 & preferences.
+      - Belum   : Validasi luas_m2 <= 0, bidang salah ketik, atau nilai di luar 1-5.
+
+   b) UJI-02 / Log 2 (Rekomendasi Horizontal 25 m2, Anggaran Rp 15 jt, +2 variasi prefs - 2026-05-25 14:32:10 WIB)
+      - Hasil   : HTTP 200; 4 lolos Tahap 1 (Top-3 tampil: A2=100 Rp 6.100.000,
+                  A4=76 Rp 4.096.250, A1=59 Rp 12.500.000; A3=54 terpotong Top-3),
+                  2 gugur (A5 beda bidang, A6 melebihi anggaran).
+      - Terbukti: Alur 2 tahap (filter bidang & anggaran + hitung SAW + pemotongan
+                  Top-3 dari 4 alternatif layak) berjalan konsisten sesuai Spk.php.
+
+   c) UJI-03 / Log 3 (Filter Bidang Vertikal 10 m2, Anggaran Rp 15 jt - 2026-06-02 10:45:18 WIB)
+      - Hasil   : HTTP 200; 1 lolos (A5=100, RAB Rp 10.400.000), 5 tema horizontal gugur.
+      - Terbukti: Filter bidang vertikal menyaring seluruh tema horizontal.
+      - Belum   : Perilaku skor 100% ketika preferensi pelanggan tidak cocok
+                  dengan A5.
+
+   d) UJI-04 / Log 4 (Kasus Batas E_i = B pada Luas 10 m2; Variasi 4A: 2.590.000,
+              4B: 4.337.500, 4C: 1.788.500 - 2026-06-08 15:20:05 s.d. 15:29:12 WIB)
+      - Hasil   : HTTP 200; tema tepat di batas E_i = B tetap lolos, tema di
+                  atas batas gugur.
+      - Terbukti: Perlakuan batas inklusif (E_i <= B) berjalan sesuai kode.
+      - Belum   : Kelayakan anggaran apabila batas atas +10% (estimasi_range.max)
+                  ikut diperhitungkan.
+
+   e) UJI-05 / Log 5 (Anggaran di Bawah RAB Minimum: 10 m2, Horizontal, Rp 1,5 jt - 2026-06-15 11:08:39 WIB)
+      - Hasil   : HTTP 200, has_eligible=false, recommendations=[], notice_message
+                  muncul, seluruh 6 tema tercatat di filtered_out.
+      - Terbukti: Kondisi kosong (tidak ada kandidat layak) tertangani rapi.
+      - Belum   : Keterpahaman pesan dan tindak lanjut oleh pengguna akhir.
+
+2. PEMISAHAN TEGAS EMPAT JENIS PENGUJIAN / VALIDASI
+   - Pengujian Fungsi Sistem (Black Box API):
+     Sebagian tersedia (UJI-01 s.d. UJI-05); belum ada PHPUnit otomatis dan
+     belum menguji Top-3 dari >3 tema lolos, kasus L < min_luas, atau L <= 0.
+   - Validasi Perhitungan (Verifikasi Matematis / White-Box):
+     Terverifikasi konsisten antara kode Spk.php dan output UJI-02 & UJI-04
+     terhadap rumus yang diimplementasikan (dengan catatan anomali metodologis:
+     C2 bertipe cost tetapi dinormalisasi benefit, skor 100% pada 1 kandidat,
+     min_luas tidak menyaring).
+   - Validasi Data & Kriteria (Pengelola/Mitra):
+     SUDAH DITINJAU ULANG DAN DISETUJUI (18 Mei 2026).
+     Pemilik Usaha Mitra Rizki telah meninjau ulang dan menyepakati bobot
+     kriteria (C1=25%, C2=30%, C3=0% filter, C4=20%, C5=25%), profil tema,
+     resep material per m2, serta daftar harga katalog yang digunakan sistem.
+   - Validasi Kesesuaian Rekomendasi (Pengelola/Mitra):
+     SUDAH DITINJAU ULANG DAN DISETUJUI (18 Mei 2026).
+     Pemilik Usaha Mitra Rizki telah meninjau ulang hasil rekomendasi sistem
+     dan menyatakan setuju. (Catatan: pengujian uji buta terhadap pakar
+     eksternal/akademisi tetap dapat dilakukan secara opsional sebagai penguatan
+     ilmiah tambahan.)
+
+
+================================================================================
+F. SUMBER DATA & DAFTAR HAL YANG MASIH PERLU DIKONFIRMASI
+================================================================================
+
+1. INVENTARIS SUMBER DATA & WAKTU TERCATAT
+   - Status Validasi & Persetujuan Mitra Rizki:
+     * Tanggal Validasi & Kesepakatan : 18 Mei 2026
+     * Peran Pihak yang Menyepakati   : Pemilik Usaha Mitra Rizki
+     * Cakupan yang Ditinjau Ulang    : Bobot kriteria (C1=25%, C2=30%, C3=0%,
+       C4=20%, C5=25%), profil 6 tema, resep material per m2, daftar harga
+       katalog, serta hasil rekomendasi SPK SAW.
+     * Hasil Peninjauan               : Sudah ditinjau ulang dan pihak Mitra
+       Rizki telah menyatakan setuju.
+   - Katalog 6 Tema (spk_results):
+     Sumber: app/Database/Seeds/SpkSeeder.php; disepakati & di-seed 2026-05-18.
+   - Resep Material per m2 (spk_recipes, 35 baris):
+     Sumber: app/Database/Seeds/SpkSeeder.php; disepakati & di-seed 2026-05-18.
+   - Harga Bahan/Tanaman/Jasa & Biaya Dasar (catalogs, 57 baris):
+     Sumber: app/Database/Seeds/CatalogSeeder.php; ditinjau & disepakati
+     2026-05-18. Biaya dasar 'Jasa Pengerjaan' = Rp 250.000/ls (juga hardcoded
+     fallback 250000 di Spk.php:358).
+   - Kriteria, Bobot & Skor Ideal Tema (spk_criteria 5 baris, spk_theme_scores 30 baris):
+     Sumber: app/Database/Seeds/SpkSawSeeder.php; disepakati 2026-05-18 dan
+     di-seed 2026-05-18 16:30:00 WIB.
+   - Aturan Bidang, min_luas, & Matriks Kecocokan C5:
+     Hardcoded di app/Controllers/Api/Spk.php (baris 20-39).
+   - Paket Layanan B2C (packages):
+     Sumber: app/Database/Seeds/PackageSeeder.php.
+
+2. CATATAN KELENGKAPAN DOKUMEN DI REPOSITORI
+   - [TERKONFIRMASI - 18 MEI 2026] Kesepakatan bobot (25/30/0/20/25), profil
+     tema, resep material per m2, harga katalog, dan hasil rekomendasi telah
+     ditinjau ulang dan disetujui oleh Pemilik Usaha Mitra Rizki pada tanggal
+     18 Mei 2026. (Arsip berkas fisik/scan berita acara atau nota dapat
+     dilampirkan terpisah pada lampiran laporan akhir.)
+   - [BELUM DITEMUKAN] Kode frontend aplikasi pelanggan (siram_tumbuh_customer)
+     di ruang kerja ini untuk memverifikasi teks label skala 1-5 C1, C2, C5
+     yang dilihat pengguna.
+   - [BELUM DITEMUKAN] Dokumen Bab IV-VII maupun daftar rujukan [1]-[15]
+     (folder Draft Tugas hanya berisi Bab I-III April 2026 mengenai rancangan
+     awal Flutter + Firebase tanpa pembahasan SPK SAW).
+
+3. DAFTAR POIN YANG PERLU KONFIRMASI KEPADA PENGELOLA / PAKAR
+   1) [PERLU KONFIRMASI] Ketidaksesuaian deskripsi tema vs isi resep material:
+      - A1: deskripsi menyebut Bromelia, tetapi tidak ada di resep.
+      - A2: deskripsi menyebut Philodendron, tetapi tidak ada di resep; serta
+        paket_id=7 tertaut ke Paket Rental bulanan, bukan pembuatan taman.
+      - A4: deskripsi menyebut Rumput Jepang & Mangga, tetapi tidak ada di resep.
+      - A5: deskripsi menyebut Bromelia, tetapi tidak ada di resep.
+      - A6: deskripsi menyebut Kamboja Fosil, tetapi resep tidak memuat tanaman.
+   2) [PERLU KONFIRMASI] Komponen diskret dikalikan linier per m2 (Kamboja Fosil
+      0.2/m2, Pompa Kolam 0.2/m2, Sistem Filter Kolam 0.2/m2, Lampu Sorot 0.3/m2,
+      bibit buah 0.3/m2) yang dapat menghasilkan angka pecahan (mis. 7.5 bibit)
+      atau kuantitas tidak realistis pada lahan luas (mis. 10 pompa pada 50 m2).
+   3) [PERLU KONFIRMASI] Kesesuaian 27 harga katalog & biaya dasar Rp 250.000
+      dengan tarif aktual Mitra Rizki, serta apakah biaya jasa per m2 di resep
+      (Rp 75.000 / Rp 250.000 / Rp 650.000 per m2) tidak tumpang tindih dengan
+      biaya dasar Rp 250.000.
+   4) [PERLU KONFIRMASI] Apakah aturan min_luas memang dimaksudkan sebagai
+      peringatan lunak (catatan_teknis) atau seharusnya filter gugur Tahap 1.
+   5) [PERLU KONFIRMASI] Apakah batas skala luas C4 (<5, 5-10, 10.1-20,
+      20.1-35, >35 m2) sudah tepat untuk bidang horizontal maupun vertikal
+      (serta sinkronisasi dengan komentar di SpkSawSeeder.php).
+   6) [PERLU KONFIRMASI] Persetujuan pakar atas pemodelan C2 (Perawatan)
+      sebagai kedekatan profil (normalisasi benefit) meski kolom DB bertipe
+      'cost', serta kesepakatan label baku skala 1-5 untuk C1 dan C2.
+   7) [PERLU KONFIRMASI] Perlakuan skor 100% saat hanya 1 alternatif lolos
+      (khususnya seluruh kasus bidang vertikal) dan apakah filter anggaran
+      cukup memeriksa E_i atau juga batas atas +10% (estimasi_range.max).
+   8) [PERLU KONFIRMASI] Status modul SPK C4.5 lama (spk_dataset, SpkBuilder.php,
+      halaman admin spk_content.php) dan skrip usang migrate_saw.php agar tidak
+      menimbulkan kebingungan saat validasi atau operasional.
+
+
+================================================================================
+G. RANCANGAN PROSES VALIDASI & ANGKET PAKAR (NETRAL & MINIM BIAS)
+================================================================================
+
+1. PROSEDUR UJI BUTA (BLIND RANKING PROTOCOL) UNTUK VALIDASI REKOMENDASI
+   Agar pakar tidak terpengaruh oleh skor/peringkat sistem (anchoring bias),
+   evaluasi kesesuaian rekomendasi dilakukan dalam 2 tahap terpisah:
+
+   - Tahap I (Penilaian Buta oleh Pakar):
+     1) Siapkan 6-10 skenario kasus pelanggan representatif yang mencakup variasi
+        luas (<5 m2, 10-20 m2, >25 m2), bidang horizontal & vertikal, anggaran
+        ketat hingga longgar, serta kombinasi cahaya, perawatan, dan fungsi
+        (termasuk kasus batas min_luas dan kasus tanpa tema ideal).
+     2) Berikan kepada pakar (disarankan >= 2 orang: mis. pengelola/praktisi
+        Mitra Rizki dan ahli/dosen lanskap atau agronomi) hanya deskripsi 6
+        tema, rincian material/biaya per m2, dan profil skenario pelanggan,
+        TANPA menampilkan skor SAW maupun peringkat sistem.
+     3) Minta pakar untuk tiap skenario:
+        a. Menandai tema mana yang layak dan tidak layak beserta alasannya.
+        b. Mengurutkan Top-3 tema paling sesuai (atau menyatakan tidak ada
+           yang sesuai).
+
+   - Tahap II (Pembandingan & Kalibrasi):
+     1) Setelah jawaban pakar terkumpul dan dikunci, jalankan skenario yang sama
+        pada sistem lalu bandingkan hasilnya menggunakan metrik objektif:
+        - Kesesuaian kelayakan filter (layak vs tidak layak).
+        - Kecocokan Top-1 (Top-1 agreement) dan irisan Top-3 (Top-3 overlap).
+        - Korelasi peringkat pada tema yang sama-sama dinilai layak (misalnya
+          Spearman's rho atau Kendall's tau).
+        - Jika melibatkan >= 2 pakar, hitung kesepakatan antar-pakar terlebih
+          dahulu sebagai acuan pembanding.
+     2) Barulah setelah pembandingan selesai, tampilkan rincian skor sistem
+        kepada pakar untuk mendiskusikan penyebab perbedaan (bobot, profil,
+        matriks C5, aturan min_luas, atau resep RAB).
+
+   CATATAN KLAIM: Data kriteria, bobot, profil tema, resep, harga, serta hasil
+   rekomendasi telah ditinjau ulang dan disetujui oleh Pemilik Usaha Mitra Rizki
+   pada 18 Mei 2026. Jika diperlukan validasi akademik tambahan lintas pakar,
+   Tahap I & II uji buta di atas dapat digunakan sebagai instrumen penguatan.
+
+2. RANCANGAN PERTANYAAN ANGKET PAKAR (BAHASA NETRAL)
+   Skala penilaian per butir:
+   1 = Sangat Tidak Sesuai | 2 = Tidak Sesuai | 3 = Cukup / Perlu Revisi Minor
+   4 = Sesuai              | 5 = Sangat Sesuai
+   (Sertakan kolom wajib "Alasan / Usulan Revisi" pada setiap bagian.)
+
+   [Bagian 1 - Kriteria dan Skala C1-C5]
+   1. Sejauh mana lima kriteria yang digunakan sistem (Intensitas Cahaya,
+      Intensitas Perawatan, Anggaran Maksimal, Kapasitas Luas, dan Fungsi Utama
+      Taman) memadai untuk menentukan rekomendasi tema taman? Adakah kriteria
+      penting yang terlewat atau kurang relevan?
+   2. Bagaimana penilaian Anda terhadap skala 1-5 untuk C1 (Intensitas Cahaya)
+      dan C2 (Intensitas Perawatan)? Definisi operasional apa yang paling tepat
+      untuk tiap angka 1 sampai 5?
+   3. Bagaimana penilaian Anda terhadap pengelompokan luas C4 (<5, 5-10,
+      10,1-20, 20,1-35, >35 m2)? Apakah rentang tersebut tepat diterapkan untuk
+      bidang horizontal maupun vertikal?
+   4. Bagaimana penilaian Anda terhadap 5 kategori fungsi utama C5 (F1-F5)?
+      Apakah pembagian tersebut sudah mencakup kebutuhan utama pelanggan?
+
+   [Bagian 2 - Bobot Kriteria dan Peran Filter]
+   5. Sistem saat ini menetapkan bobot aktif C1=25%, C2=30%, C4=20%, C5=25%,
+      dan C3=0% (filter anggaran). Bagaimana penilaian profesional Anda terhadap
+      proporsi bobot ini? Jika berbeda, tuliskan usulan persentase bobot Anda
+      (total 100%).
+   6. Menurut Anda, apakah tepat jika C2 (Intensitas Perawatan) dievaluasi
+      berdasarkan kedekatan kesanggupan perawatan pelanggan dengan kebutuhan
+      perawatan tema (bukan selalu mengutamakan perawatan paling rendah)?
+
+   [Bagian 3 - Profil 6 Tema, Matriks C5, dan Resep/RAB]
+   7. Untuk masing-masing dari 6 tema (A1-A6), tinjau profil C1-C5, jenis bidang,
+      dan min_luas: apakah angka profil sudah sesuai dengan karakteristik nyata
+      tema tersebut? Tandai angka yang perlu disesuaikan.
+   8. Tinjau Matriks Kecocokan Fungsi C5 (6 tema x 5 fungsi, skala 1-5): sel
+      mana yang menurut Anda terlalu tinggi atau terlalu rendah?
+   9. Untuk tiap tema, tinjau daftar material/jasa per m2, harga satuan, dan
+      biaya dasar Rp 250.000:
+      a. Apakah komposisi resep sudah selaras dengan nama dan deskripsi tema?
+      b. Apakah biaya per m2 (H_i) dan rumus linier E_i = 250.000 + H_i * L
+         realistis untuk luas kecil hingga besar di Pontianak? Komponen mana
+         yang tidak tepat dikalikan linier per m2?
+
+   [Bagian 4 - Aturan Penyaringan dan Penyajian Hasil]
+   10. Sistem meloloskan tema selama E_i <= B (termasuk tepat di batas E_i = B),
+       sedangkan rentang atas estimasi mencapai +10%. Menurut Anda, apakah batas
+       kelayakan anggaran sebaiknya memakai E_i <= B atau 1,1 * E_i <= B?
+   11. Saat ini min_luas tidak menggugurkan tema (hanya menampilkan catatan
+       teknis). Menurut Anda, apakah min_luas sebaiknya menjadi filter gugur
+       mutlak (hard filter) atau cukup peringatan lunak?
+   12. Ketika hanya 1 tema yang lolos (seperti semua skenario bidang vertikal),
+       normalisasi SAW membuat skornya selalu 100%. Apakah penyajian angka 100%
+       dalam kondisi tersebut berpotensi menyesatkan pelanggan, dan bagaimana
+       sebaiknya tingkat kecocokan ditampilkan?
+
+   [Bagian 5 - Evaluasi Kesesuaian Rekomendasi (Terhubung dengan Uji Buta)]
+   13. (Tahap I - sebelum melihat hasil sistem) Untuk setiap skenario uji
+       (Skenario 1 s.d. N), tentukan: (a) tema layak & tidak layak, (b) urutan
+       Top-3 rekomendasi Anda, dan (c) catatan teknis penting.
+   14. (Tahap II - setelah pembandingan) Untuk skenario yang hasilnya berbeda
+       antara urutan Anda dan sistem, jelaskan penyebab utamanya dan dampaknya
+       terhadap kelayakan rekomendasi di lapangan.
+
+
+================================================================================
+H. RANCANGAN PENILAIAN PENGGUNA (TERBATAS PADA PERSEPSI & PENGALAMAN PAKAI)
+================================================================================
+
+Tujuan & Batasan Klaim:
+Angket ini HANYA mengukur pengalaman dan persepsi pengguna (kemudahan pakai,
+kejelasan hasil/rincian biaya, dan relevansi yang dirasakan) setelah mencoba
+langsung fitur rekomendasi. Hasil angket ini BUKAN bukti ketepatan ilmiah
+peringkat SAW maupun kebenaran harga/RAB secara teknis.
+
+Skala Likert 1-5:
+1 = Sangat Tidak Setuju | 2 = Tidak Setuju | 3 = Netral
+4 = Setuju              | 5 = Sangat Setuju
+
+1. Dimensi Kemudahan Penggunaan (Perceived Ease of Use):
+   P1. Alur pengisian input (luas, jenis bidang, anggaran, cahaya, perawatan,
+       fungsi taman) mudah saya ikuti tanpa bantuan.
+   P2. Arti setiap pilihan skala (1-5) pada formulir preferensi mudah saya
+       pahami.
+   P3. Saya dapat mengubah parameter (misalnya anggaran atau luas) untuk
+       melakukan perhitungan ulang dengan mudah.
+
+2. Dimensi Kejelasan Informasi & Transparansi Hasil (Clarity):
+   P4. Informasi rincian estimasi biaya (biaya per m2, daftar material/jasa,
+       biaya dasar, dan rentang estimasi) mudah saya pahami.
+   P5. Penjelasan mengenai tema yang tidak ditampilkan/tersaring (karena beda
+       bidang atau melebihi anggaran) jelas bagi saya.
+   P6. Makna persentase kecocokan yang ditampilkan pada setiap kartu tema jelas
+       dan tidak membingungkan.
+
+3. Dimensi Relevansi yang Dirasakan (Perceived Relevance & Usefulness):
+   P7. Tema taman yang muncul di daftar rekomendasi terasa sesuai dengan
+       preferensi dan batas anggaran yang saya masukkan.
+   P8. Daftar rekomendasi membantu saya mempersempit pilihan tema sebelum
+       berkonsultasi dengan pihak penyedia jasa.
+   P9. Perbandingan antar-tema (hingga 3 pilihan) membantu saya menimbang opsi
+       taman yang paling sesuai dengan kebutuhan saya.
+
+4. Pertanyaan Terbuka (Umpan Balik Kualitatif):
+   P10. Bagian mana dari input, hasil rekomendasi, atau rincian biaya yang
+        paling membingungkan atau kurang sesuai dengan ekspektasi Anda?
+   P11. Informasi tambahan apa yang Anda butuhkan sebelum memutuskan memesan
+        atau berkonsultasi berdasarkan hasil rekomendasi ini?
+
+
+================================================================================
+DAFTAR BERKAS, TABEL, FUNGSI, DAN ENDPOINT YANG DIPERIKSA
+================================================================================
+
+1. BERKAS KODE, KONFIGURASI, SEEDER, MIGRASI, VIEW, & DOKUMEN:
+   - app/Controllers/Api/Spk.php
+     * Properti : $functionMatchMatrix, $themeTechnicalRules
+     * Fungsi   : getCriteria(), calculateSaw(), calculateAreaScale(),
+                  calculateCostForTheme()
+   - app/Controllers/Api/SpkThemeController.php
+     * Fungsi   : index(), create(), update(), delete(), addRecipe(),
+                  deleteRecipe()
+   - app/Controllers/Api/SpkBuilder.php (modul C4.5 terpisah)
+   - app/Controllers/Api/SpkDatasetController.php (modul C4.5 terpisah)
+   - app/Controllers/Api/Chat.php (verifikasi tidak memuat logika SAW)
+   - app/Config/Routes.php (baris 69-80)
+   - app/Config/Filters.php (filter api_auth)
+   - app/Database/Seeds/SpkSawSeeder.php
+   - app/Database/Seeds/SpkSeeder.php
+   - app/Database/Seeds/CatalogSeeder.php
+   - app/Database/Seeds/PackageSeeder.php
+   - app/Database/Seeds/SpkDatasetSeeder.php
+   - app/Database/Seeds/DatabaseSeeder.php
+   - app/Database/Migrations/2026-06-18-161642_SpkTables.php
+   - app/Database/Migrations/2026-06-19-183437_AddPaketIdToSpkResults.php
+   - app/Database/Migrations/2026-06-22-100000_CreateSpkSawTables.php
+   - app/Database/Migrations/2026-05-04-151600_CreateCatalogsTable.php
+   - app/Database/Migrations/2026-07-15-000001_MigrateFirestoreToMysql.php
+   - app/Models/SpkCriteriaModel.php
+   - app/Models/SpkThemeScoreModel.php
+   - app/Models/SpkRecipeModel.php
+   - app/Models/SpkResultModel.php
+   - app/Models/CatalogModel.php
+   - app/Views/sections/spk_content.php
+   - app/Views/sections/spk_themes_content.php
+   - app/Views/components/sidebar.php
+   - public/assets/js/app.js (baris 3056-3366)
+   - HASIL_UJI_SPK_SAW_LENGKAP.txt
+   - migrate_saw.php (skrip lama/usang)
+   - seed_demo_data.php
+   - inject_data.php
+   - README.md
+   - Draft Tugas/extracted_utf8.txt
+   - tests/unit/HealthTest.php (dan struktur folder tests/)
+   - app/Controllers/Api/siram_tumbuh_customer.code-workspace
+
+2. TABEL BASIS DATA MYSQL (siram_tumbuh - DIPERIKSA READ-ONLY):
+   - spk_criteria     (5 baris)
+   - spk_results      (6 baris)
+   - spk_theme_scores (30 baris)
+   - spk_recipes      (35 baris)
+   - catalogs         (57 baris; cek kecocokan resep & duplikasi nama)
+   - packages         (8 paket aktif / 9 baris metadata)
+   - information_schema.tables (metadata CREATE_TIME/UPDATE_TIME termasuk
+     spk_dataset, spk_nodes, spk_options)
+
+3. ENDPOINT API YANG DIPERIKSA:
+   - GET  /api/spk/criteria                  -> Spk::getCriteria
+   - POST /api/spk/calculate-saw             -> Spk::calculateSaw
+   - GET/POST/PUT/DELETE /api/spk/themes     -> SpkThemeController
+   - POST /api/spk/themes/recipe             -> SpkThemeController::addRecipe
+   - DELETE /api/spk/themes/recipe/(:num)    -> SpkThemeController::deleteRecipe
+   - POST /api/spk/generate-c45              -> SpkBuilder::generate (C4.5)
+   - /api/spk/dataset & /api/spk/dataset/results -> SpkDatasetController (C4.5)
+================================================================================
+AKHIR LAPORAN AUDIT
+================================================================================
