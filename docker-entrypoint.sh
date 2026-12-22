@@ -1,14 +1,16 @@
 #!/usr/bin/env sh
 set -e
 
-PORT="${PORT:-10000}"
+PORT="${PORT:-7860}"
 
-sed -ri "s/Listen [0-9]+/Listen ${PORT}/g" /etc/apache2/ports.conf
-sed -ri "s/<VirtualHost \*:[0-9]+>/<VirtualHost *:${PORT}>/g" /etc/apache2/sites-available/000-default.conf
+echo "Listen ${PORT}" > /etc/apache2/ports.conf
+sed -r "s/<VirtualHost \*:[0-9]+>/<VirtualHost *:${PORT}>/g" /etc/apache2/sites-available/000-default.conf > /tmp/000-default.conf
+cat /tmp/000-default.conf > /etc/apache2/sites-available/000-default.conf
+rm -f /tmp/000-default.conf
 
 cat > /var/www/html/.env <<EOF
 CI_ENVIRONMENT = ${CI_ENVIRONMENT:-production}
-app.baseURL = '${APP_BASE_URL:-http://localhost:10000/}'
+app.baseURL = '${APP_BASE_URL:-http://localhost:7860/}'
 app.forceGlobalSecureRequests = false
 
 database.default.hostname = ${DB_HOST:-127.0.0.1}
@@ -50,7 +52,9 @@ if [ "${AUTO_SEED:-false}" = "true" ]; then
     php /var/www/html/spark db:seed AdaptiveRecommendationSeeder
 fi
 
-chown -R www-data:www-data /var/www/html/writable /var/www/html/public/uploads /var/www/html/.env
-chmod -R 775 /var/www/html/writable /var/www/html/public/uploads
+if [ "$(id -u)" = "0" ]; then
+    chown -R www-data:www-data /var/www/html/writable /var/www/html/public/uploads /var/www/html/.env
+fi
+chmod -R 775 /var/www/html/writable /var/www/html/public/uploads 2>/dev/null || true
 
 exec apache2-foreground

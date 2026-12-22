@@ -17,7 +17,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 ENV APACHE_DOCUMENT_ROOT=/var/www/html/public
 RUN sed -ri -e 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/sites-available/*.conf \
     && sed -ri -e 's!/var/www/!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/apache2.conf /etc/apache2/conf-available/*.conf \
-    && sed -ri -e 's/AllowOverride None/AllowOverride All/g' /etc/apache2/apache2.conf
+    && sed -ri -e 's/AllowOverride None/AllowOverride All/g' /etc/apache2/apache2.conf \
+    && echo "ServerName localhost" >> /etc/apache2/apache2.conf
 
 RUN { \
     echo 'upload_max_filesize=10M'; \
@@ -27,6 +28,10 @@ RUN { \
 
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
+RUN useradd -m -u 1000 user \
+    && sed -ri -e 's/export APACHE_RUN_USER=www-data/export APACHE_RUN_USER=user/g' \
+               -e 's/export APACHE_RUN_GROUP=www-data/export APACHE_RUN_GROUP=user/g' /etc/apache2/envvars
+
 WORKDIR /var/www/html
 
 COPY composer.json composer.lock* ./
@@ -34,13 +39,23 @@ RUN composer install --no-dev --optimize-autoloader --prefer-dist --no-interacti
 
 COPY . .
 
-RUN mkdir -p writable/cache writable/logs writable/session writable/uploads public/uploads \
-    && chown -R www-data:www-data writable public/uploads \
-    && chmod -R 775 writable public/uploads
+RUN mkdir -p writable/cache writable/logs writable/session writable/uploads \
+        public/uploads public/uploads/avatars public/uploads/thumbnails \
+        /var/run/apache2 /var/lock/apache2 /var/log/apache2 \
+    && touch /var/www/html/.env \
+    && chown -R 1000:1000 /var/www/html /etc/apache2/ports.conf /etc/apache2/sites-available/000-default.conf \
+        /var/run/apache2 /var/lock/apache2 /var/log/apache2 \
+    && chmod -R 775 /var/www/html/writable /var/www/html/public/uploads \
+    && chmod 664 /var/www/html/.env /etc/apache2/ports.conf /etc/apache2/sites-available/000-default.conf \
+    && chmod -R 777 /var/run/apache2 /var/lock/apache2 /var/log/apache2
 
 COPY docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
 RUN sed -i 's/\r$//' /usr/local/bin/docker-entrypoint.sh && chmod +x /usr/local/bin/docker-entrypoint.sh
 
-EXPOSE 10000
+ENV PORT=7860
+
+USER 1000
+
+EXPOSE 7860
 
 ENTRYPOINT ["/usr/local/bin/docker-entrypoint.sh"]
