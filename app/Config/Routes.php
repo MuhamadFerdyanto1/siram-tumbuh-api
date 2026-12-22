@@ -56,6 +56,48 @@ $routes->group('api', ['namespace' => 'App\Controllers\Api'], static function ($
     $routes->delete('spk/themes/plant/(:num)', 'SpkThemeController::deletePlant/$1');
     $routes->resource('spk/themes', ['controller' => 'SpkThemeController']);
 
+    // Adaptive Landscape Recommendation Engine (v2.0 Hybrid)
+    $routes->get('recommendations/options', 'AdaptiveRecommendationController::options');
+    $routes->get('recommendations/environmental-profile', 'AdaptiveRecommendationController::environmentalProfile');
+    $routes->post('recommendations/evaluate', 'AdaptiveRecommendationController::evaluate');
+    $routes->get('recommendations/sessions/(:segment)', 'AdaptiveRecommendationController::showSession/$1');
+
+    // Custom Landscape Requests (Customer)
+    $routes->post('custom-requests', 'CustomLandscapeRequestController::create');
+    $routes->get('custom-requests/mine', 'CustomLandscapeRequestController::mine');
+    $routes->get('custom-requests/(:num)', 'CustomLandscapeRequestController::show/$1');
+    $routes->post('custom-requests/(:num)/reply-info', 'CustomLandscapeRequestController::replyInfo/$1');
+
+    // Admin RBAC Routes — Adaptive Landscape Management (Bearer role=admin)
+    $routes->get('admin/environmental-profiles', 'AdminEnvironmentalProfileController::index');
+    $routes->post('admin/environmental-profiles', 'AdminEnvironmentalProfileController::create');
+    $routes->put('admin/environmental-profiles/(:num)', 'AdminEnvironmentalProfileController::update/$1');
+    $routes->post('admin/environmental-profiles/(:num)/verify', 'AdminEnvironmentalProfileController::verify/$1');
+    $routes->delete('admin/environmental-profiles/(:num)', 'AdminEnvironmentalProfileController::delete/$1');
+
+    $routes->get('admin/landscape-catalog', 'AdminLandscapeComponentController::catalog');
+    $routes->post('admin/themes/(:num)/thumbnail', 'AdminLandscapeComponentController::uploadThemeThumbnail/$1');
+    $routes->post('admin/landscape-styles', 'AdminLandscapeComponentController::saveStyle');
+    $routes->put('admin/landscape-styles/(:num)', 'AdminLandscapeComponentController::saveStyle/$1');
+    $routes->post('admin/landscape-styles/(:num)/thumbnail', 'AdminLandscapeComponentController::uploadStyleThumbnail/$1');
+    $routes->post('admin/landscape-functions', 'AdminLandscapeComponentController::saveFunction');
+    $routes->put('admin/landscape-functions/(:num)', 'AdminLandscapeComponentController::saveFunction/$1');
+    $routes->post('admin/landscape-components', 'AdminLandscapeComponentController::saveComponent');
+    $routes->put('admin/landscape-components/(:num)', 'AdminLandscapeComponentController::saveComponent/$1');
+    $routes->delete('admin/landscape-components/(:num)', 'AdminLandscapeComponentController::deleteComponent/$1');
+    $routes->post('admin/plant-requirements', 'AdminLandscapeComponentController::savePlant');
+    $routes->put('admin/plant-requirements/(:num)', 'AdminLandscapeComponentController::savePlant/$1');
+    $routes->put('admin/compatibility-rules/(:num)', 'AdminLandscapeComponentController::toggleRule/$1');
+
+    $routes->get('admin/recommendations', 'AdminRecommendationController::sessions');
+    $routes->get('admin/recommendations/(:segment)', 'AdminRecommendationController::showSession/$1');
+    $routes->put('admin/recommendations/(:segment)/review', 'AdminRecommendationController::reviewSession/$1');
+
+    $routes->get('admin/custom-requests', 'AdminRecommendationController::customRequests');
+    $routes->get('admin/custom-requests/(:num)', 'AdminRecommendationController::showCustomRequest/$1');
+    $routes->put('admin/custom-requests/(:num)/status', 'AdminRecommendationController::updateCustomRequestStatus/$1');
+    $routes->post('admin/custom-requests/(:num)/convert-project', 'AdminRecommendationController::convertToProject/$1');
+
     // Catalogs, Inventory, Testimonials
     $routes->post('catalogs/import', 'Catalogs::import');
     $routes->resource('catalogs');

@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1120, initial-scale=1.0" />
+  <title>Flyer Siram Tumbuh — Opsi 3: Modern Dark Emerald Showcase (Cetak A5 148×210 mm)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:ital,wght@0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
+  <style>
+    @page {
+      size: 148mm 210mm;
+      margin: 0;
+    }
+
+    @media print {
+      html {
+        zoom: 0.499438;
+      }
+    }
+
+    :root {
+      --emerald-950: #0F231B;
+      --emerald-900: #173428;
+      --emerald-800: #224B3A;
+      --sage: #8FAE91;
+      --sage-soft: #EBF3EE;
+      --sand: #DFCAA4;
+      --sand-soft: #F5EFE4;
+      --terracotta: #C65D11;
+      --terracotta-bright: #E0701E;
+      --ink: #1C2B24;
+      --ink-muted: #56655D;
+      --line: #E2E6DC;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    html, body {
+      width: 1120px;
+      height: 1589px;
+      overflow: hidden;
+      background: var(--emerald-950);
+      font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+      color: #ffffff;
+    }
+
+    h1, h2, h3, .serif { font-family: 'Lora', Georgia, Cambria, serif; }
+
+    .flyer {
+      width: 1120px;
+      height: 1589px;
+      display: flex;
+      flex-direction: column;
+      background:
+        radial-gradient(circle at 88% 18%, rgba(223, 202, 164, 0.16) 0%, rgba(223, 202, 164, 0) 36%),
+        radial-gradient(circle at 12% 65%, rgba(143, 174, 145, 0.14) 0%, rgba(143, 174, 145, 0) 40%),
+        linear-gradient(170deg, #0E221A 0%, #163327 50%, #0E221A 100%);
+      overflow: hidden;
+    }
+
+    /* 1. CRISP WHITE LOGO BAR */
+    .top-bar {
+      background: #ffffff;
+      border-bottom: 3px solid var(--terracotta);
+      padding: 18px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+      color: var(--ink);
+    }
+
+    .prodi-left { display: flex; align-items: center; gap: 14px; }
+    .logo-ubsi { height: 52px; width: auto; object-fit: contain; display: block; }
+    .prodi-text { border-left: 2px solid var(--line); padding-left: 14px; }
+    .prodi-text .univ {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #1f2b7b;
+    }
+    .prodi-text .prodi {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 1px;
+    }
+
+    .logos-right { display: flex; align-items: center; gap: 15px; }
+    .logo-kdk { height: 42px; width: auto; object-fit: contain; display: block; }
+    .logo-akreditasi { height: 52px; width: auto; object-fit: contain; display: block; }
+
+    /* MAIN STAGE */
+    .stage {
+      flex: 1;
+      padding: 28px 48px 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    /* 2. BOLD HEADER */
+    .header-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .brand-inline { display: inline-flex; align-items: center; gap: 11px; }
+    .brand-sq {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--emerald-800), #2E644E);
+      border: 1.5px solid rgba(223, 202, 164, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-inline .b1 {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 23px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.05;
+    }
+
+    .brand-inline .b2 {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--sand);
+    }
+
+    .badge-glow {
+      background: linear-gradient(135deg, var(--terracotta) 0%, var(--terracotta-bright) 100%);
+      color: #ffffff;
+      padding: 9px 20px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      box-shadow: 0 6px 20px rgba(198, 93, 17, 0.45);
+    }
+
+    .hero-h1 {
+      font-size: 39px;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+      color: #ffffff;
+      margin-bottom: 11px;
+    }
+
+    .hero-h1 span { color: var(--sand); font-style: italic; }
+
+    .hero-sub {
+      font-size: 15.5px;
+      line-height: 1.48;
+      color: #C9DBD1;
+      max-width: 990px;
+    }
+
+    /* 3. VISUAL SHOWCASE STAGE */
+    .visual-stage {
+      position: relative;
+      border-radius: 22px;
+      padding: 18px;
+      overflow: hidden;
+      border: 1.5px solid rgba(223, 202, 164, 0.34);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.34);
+    }
+
+    .vs-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.3;
+      z-index: 0;
+    }
+
+    .vs-tint {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(14, 34, 26, 0.78) 0%, rgba(23, 52, 40, 0.62) 100%);
+      z-index: 1;
+    }
+
+    .vs-inner {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .ui-frame {
+      background: #ffffff;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+    }
+
+    .ui-bar {
+      background: #F1F4EE;
+      padding: 7px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .dots { display: flex; gap: 4.5px; }
+    .dots span { width: 8px; height: 8px; border-radius: 50%; }
+    .ui-lbl { font-size: 11px; font-weight: 800; color: var(--emerald-800); }
+
+    .ui-img { height: 248px; overflow: hidden; }
+    .ui-img img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+
+    .vs-pills {
+      position: relative;
+      z-index: 2;
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 11px;
+    }
+
+    .vp {
+      background: rgba(15, 35, 27, 0.85);
+      border: 1px solid rgba(223, 202, 164, 0.35);
+      border-radius: 11px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+
+    .vp strong {
+      display: block;
+      font-family: 'Lora', Georgia, serif;
+      font-size: 20px;
+      color: var(--sand);
+      line-height: 1.1;
+    }
+
+    .vp span { font-size: 11.5px; font-weight: 600; color: #DCE9E1; }
+
+    /* 4. HIGH-CONTRAST WHITE PANEL */
+    .white-panel {
+      background: #ffffff;
+      color: var(--ink);
+      border-radius: 22px;
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.22);
+    }
+
+    .wp-top-grid {
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 24px;
+    }
+
+    .wp-title {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--emerald-900);
+      margin-bottom: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .wp-title small {
+      font-family: 'Inter', 'Segoe UI', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--terracotta);
+      background: #FEF3E7;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .feat-list { display: flex; flex-direction: column; gap: 11px; }
+    .fl-item { display: flex; align-items: flex-start; gap: 11px; }
+    .fl-dot {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--sage-soft);
+      color: var(--emerald-800);
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .fl-item strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .fl-item span {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      line-height: 1.38;
+    }
+
+    .saw-chart-box {
+      background: var(--sand-soft);
+      border: 1.5px solid #E5D8BF;
+      border-radius: 15px;
+      padding: 15px 17px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .sc-head {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--emerald-900);
+      margin-bottom: 2px;
+    }
+
+    .sc-sub {
+      font-size: 11.2px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-bottom: 12px;
+    }
+
+    .bar-row { margin-bottom: 10px; }
+    .bar-row:last-child { margin-bottom: 0; }
+    .bar-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .bar-track {
+      height: 10px;
+      background: rgba(34, 75, 58, 0.14);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill { height: 100%; border-radius: 999px; background: var(--emerald-800); }
+    .bar-fill.t { background: var(--terracotta); }
+
+    .sc-foot {
+      margin-top: 11px;
+      padding-top: 8px;
+      border-top: 1px dashed #D6C4A4;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--emerald-900);
+    }
+
+    /* 7 TEMA BAR INSIDE WHITE PANEL */
+    .themes-bar {
+      padding-top: 12px;
+      border-top: 1.5px solid var(--line);
+    }
+
+    .themes-bar .tb-lbl {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--emerald-800);
+      margin-bottom: 8px;
+    }
+
+    .t-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+    .t-chip {
+      background: #F7F8F4;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 11.8px;
+      font-weight: 700;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .t-chip b {
+      color: var(--emerald-800);
+      background: var(--sage-soft);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 10.5px;
+    }
+    .t-chip.hi { background: var(--sage-soft); border-color: #C7D9CE; }
+
+    /* 5. BOTTOM ACTION BAR + AUTHOR + QR */
+    .bottom-cta {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1.5px solid rgba(223, 202, 164, 0.44);
+      border-radius: 20px;
+      padding: 18px 22px 18px 26px;
+      display: grid;
+      grid-template-columns: 1fr 154px;
+      gap: 22px;
+      align-items: center;
+    }
+
+    .cta-tag {
+      display: inline-block;
+      background: var(--terracotta);
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .bottom-cta h2 {
+      font-size: 25px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.18;
+      margin-bottom: 7px;
+    }
+
+    .bottom-cta .cta-desc {
+      font-size: 13.5px;
+      color: #C4D9CD;
+      line-height: 1.42;
+      margin-bottom: 10px;
+    }
+
+    .author-info {
+      font-size: 12.8px;
+      color: #CBE0D4;
+      line-height: 1.48;
+      padding-top: 9px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .author-info strong { color: var(--sand); }
+
+    .qr-white-box {
+      background: #ffffff;
+      border-radius: 15px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .qr-svg { width: 134px; height: 134px; margin: 0 auto 5px; }
+    .qr-svg svg { width: 100%; height: 100%; display: block; }
+    .qr-lbl {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--emerald-900);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+  </style>
+</head>
+<body>
+  <div class="flyer">
+    <!-- 1. HEADER RESMI 3 LOGO UBSI -->
+    <div class="top-bar">
+      <div class="prodi-left">
+        <img class="logo-ubsi" src="../../../banners/x-banner-customer-web/logos/logo-ubsi.png" alt="Logo UBSI" />
+        <div class="prodi-text">
+          <div class="univ">Universitas Bina Sarana Informatika</div>
+          <div class="prodi">Program Studi Sistem Informasi</div>
+        </div>
+      </div>
+      <div class="logos-right">
+        <img class="logo-kdk" src="../../../banners/x-banner-customer-web/logos/logo-kdk.png" alt="Kampus Digital Kreatif" />
+        <img class="logo-akreditasi" src="../../../banners/x-banner-customer-web/logos/logo-akreditasi.png" alt="Akreditasi Unggul" />
+      </div>
+    </div>
+
+    <div class="stage">
+      <!-- 2. HERO TITLE -->
+      <header>
+        <div class="header-meta">
+          <div class="brand-inline">
+            <div class="brand-sq">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#DFCAA4" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21V9m0 0C12 5 8 3 4 4c0 4 2 8 8 5zm0 0c0-4 4-6 8-5 0 4-2 8-8 5z"/></svg>
+            </div>
+            <div>
+              <div class="b1">Siram Tumbuh</div>
+              <div class="b2">Mitra Rizki &middot; Pontianak</div>
+            </div>
+          </div>
+          <div class="badge-glow">Pameran Karya &middot; Web Customer</div>
+        </div>
+
+        <h1 class="hero-h1">
+          Website Pemesanan Jasa Lanskap &amp; <span>Rekomendasi Taman Tropis</span> Berbasis SPK SAW
+        </h1>
+        <p class="hero-sub">
+          Digitalisasi layanan lanskap adaptif lahan gambut Pontianak — dilengkapi simulasi SPK SAW 2-Tahap transparan, estimasi RAB PDF otomatis, booking survei, persetujuan desain 2D berversi, hingga pantau progres proyek secara real-time.
+        </p>
+      </header>
+
+      <!-- 3. VISUAL SHOWCASE STAGE -->
+      <section class="visual-stage">
+        <img class="vs-bg" src="../../../banners/x-banner-customer-web/hero-garden.jpg" alt="Taman Tropis" />
+        <div class="vs-tint"></div>
+
+        <div class="vs-inner">
+          <div class="ui-frame">
+            <div class="ui-bar">
+              <div class="dots"><span style="background:#ef4444"></span><span style="background:#f59e0b"></span><span style="background:#10b981"></span></div>
+              <span class="ui-lbl">Beranda &amp; Katalog 7 Tema</span>
+            </div>
+            <div class="ui-img">
+              <img src="../../../banners/x-banner-customer-web/screenshots/shot-home.png" alt="Beranda Siram Tumbuh" />
+            </div>
+          </div>
+
+          <div class="ui-frame">
+            <div class="ui-bar">
+              <div class="dots"><span style="background:#ef4444"></span><span style="background:#f59e0b"></span><span style="background:#10b981"></span></div>
+              <span class="ui-lbl">Wizard Simulasi SPK SAW</span>
+            </div>
+            <div class="ui-img">
+              <img src="../../../banners/x-banner-customer-web/screenshots/shot-spk.png" alt="Simulasi SPK SAW" />
+            </div>
+          </div>
+        </div>
+
+        <div class="vs-pills">
+          <div class="vp"><strong>7 Tema</strong><span>Tropis T01–T07</span></div>
+          <div class="vp"><strong>42 Spesies</strong><span>Adaptif Gambut</span></div>
+          <div class="vp"><strong>Auto RAB</strong><span>Ekspor PDF A4</span></div>
+          <div class="vp"><strong>Real-Time</strong><span>Desain 2D &amp; Progres</span></div>
+        </div>
+      </section>
+
+      <!-- 4. WHITE PANEL: FITUR + DATA SPK SAW + 7 TEMA -->
+      <section class="white-panel">
+        <div class="wp-top-grid">
+          <div>
+            <div class="wp-title">
+              Keunggulan &amp; Fitur Utama
+              <small>Laravel 12 &middot; Tailwind v4</small>
+            </div>
+            <div class="feat-list">
+              <div class="fl-item">
+                <div class="fl-dot">01</div>
+                <div>
+                  <strong>Katalog 7 Tema Tropis &amp; 42 Tanaman Adaptif</strong>
+                  <span>Syarat cahaya, ketahanan gambut Pontianak, 8 paket layanan, wishlist &amp; bandingkan 3 tema.</span>
+                </div>
+              </div>
+              <div class="fl-item">
+                <div class="fl-dot">02</div>
+                <div>
+                  <strong>SPK SAW 2-Tahap Transparan + Auto RAB PDF</strong>
+                  <span>Filter bidang &amp; anggaran, tampilkan matriks X<sub>ij</sub>, normalisasi R<sub>ij</sub>, skor V<sub>i</sub> &amp; unduh RAB A4.</span>
+                </div>
+              </div>
+              <div class="fl-item">
+                <div class="fl-dot">03</div>
+                <div>
+                  <strong>Booking Survei &amp; Persetujuan Desain 2D Berversi</strong>
+                  <span>Otomatis terisi dari SPK, unggah foto lokasi, tinjau revisi versi desain 2D secara digital.</span>
+                </div>
+              </div>
+              <div class="fl-item">
+                <div class="fl-dot">04</div>
+                <div>
+                  <strong>Progres Harian Real-Time, Midtrans &amp; Live Chat</strong>
+                  <span>Galeri foto pengerjaan, pembayaran Midtrans Snap / transfer, Invoice PDF &amp; chat admin.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="saw-chart-box">
+            <div>
+              <div class="sc-head">Bobot Kriteria SPK SAW</div>
+              <div class="sc-sub">Tahap 2 Pemeringkatan Tervalidasi</div>
+
+              <div class="bar-row">
+                <div class="bar-meta"><span>C2 &middot; Perawatan</span><span>30%</span></div>
+                <div class="bar-track"><div class="bar-fill t" style="width: 100%;"></div></div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-meta"><span>C1 &middot; Intensitas Cahaya</span><span>25%</span></div>
+                <div class="bar-track"><div class="bar-fill" style="width: 83%;"></div></div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-meta"><span>C5 &middot; Fungsi Taman</span><span>25%</span></div>
+                <div class="bar-track"><div class="bar-fill t" style="width: 83%;"></div></div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-meta"><span>C4 &middot; Skala Luas Lahan</span><span>20%</span></div>
+                <div class="bar-track"><div class="bar-fill" style="width: 67%;"></div></div>
+              </div>
+            </div>
+            <div class="sc-foot">Ref. Perwali Pontianak No. 27/2025</div>
+          </div>
+        </div>
+
+        <div class="themes-bar">
+          <div class="tb-lbl">7 Konsep Tema Taman Tropis Pontianak (T01–T07)</div>
+          <div class="t-chips">
+            <span class="t-chip"><b>T01</b> Tropical Color</span>
+            <span class="t-chip"><b>T02</b> Tropical Shade Retreat</span>
+            <span class="t-chip"><b>T03</b> Edible Tropical</span>
+            <span class="t-chip"><b>T04</b> Tropical Water</span>
+            <span class="t-chip"><b>T05</b> Tropical Vertical</span>
+            <span class="t-chip hi"><b>T06</b> Peatland Adaptive (Gambut)</span>
+            <span class="t-chip"><b>T07</b> Tropical Pollinator</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. FOOTER CTA + AUTHOR + QR -->
+      <footer class="bottom-cta">
+        <div>
+          <span class="cta-tag">Coba Demo Web Customer di Booth!</span>
+          <h2>Scan QR untuk Simulasi Taman Tropis &amp; Cek RAB</h2>
+          <p class="cta-desc">Pindai QR Code di samping untuk langsung mengakses Website Pelanggan Siram Tumbuh, uji rekomendasi SPK SAW, dan unduh estimasi RAB PDF.</p>
+          <div class="author-info">
+            Penyusun: <strong>Muhamad Ferdyanto</strong> (NIM 19221608 &middot; Prodi Sistem Informasi S1 UBSI)<br />
+            Mitra Usaha: <strong>Mitra Rizki</strong> — Jl. Parit Demang, Pontianak Selatan
+          </div>
+        </div>
+
+        <div class="qr-white-box">
+          <div class="qr-svg">
+            <svg viewBox="0 0 6.6 6.6" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="QR Code Demo Siram Tumbuh"><rect width="6.6" height="6.6" fill="#ffffff"/><path d="M0.4,0.4H0.6V0.6H0.4zM0.6,0.4H0.8V0.6H0.6zM0.8,0.4H1V0.6H0.8zM1,0.4H1.2V0.6H1zM1.2,0.4H1.4V0.6H1.2zM1.4,0.4H1.6V0.6H1.4zM1.6,0.4H1.8V0.6H1.6zM2.8,0.4H3V0.6H2.8zM3.2,0.4H3.4V0.6H3.2zM3.6,0.4H3.8V0.6H3.6zM4,0.4H4.2V0.6H4zM4.2,0.4H4.4V0.6H4.2zM4.4,0.4H4.6V0.6H4.4zM4.8,0.4H5V0.6H4.8zM5,0.4H5.2V0.6H5zM5.2,0.4H5.4V0.6H5.2zM5.4,0.4H5.6V0.6H5.4zM5.6,0.4H5.8V0.6H5.6zM5.8,0.4H6V0.6H5.8zM6,0.4H6.2V0.6H6zM0.4,0.6H0.6V0.8H0.4zM1.6,0.6H1.8V0.8H1.6zM2.2,0.6H2.4V0.8H2.2zM2.4,0.6H2.6V0.8H2.4zM2.6,0.6H2.8V0.8H2.6zM2.8,0.6H3V0.8H2.8zM3,0.6H3.2V0.8H3zM3.4,0.6H3.6V0.8H3.4zM4,0.6H4.2V0.8H4zM4.8,0.6H5V0.8H4.8zM6,0.6H6.2V0.8H6zM0.4,0.8H0.6V1H0.4zM0.8,0.8H1V1H0.8zM1,0.8H1.2V1H1zM1.2,0.8H1.4V1H1.2zM1.6,0.8H1.8V1H1.6zM2,0.8H2.2V1H2zM2.4,0.8H2.6V1H2.4zM2.6,0.8H2.8V1H2.6zM2.8,0.8H3V1H2.8zM3.2,0.8H3.4V1H3.2zM3.4,0.8H3.6V1H3.4zM3.6,0.8H3.8V1H3.6zM4.2,0.8H4.4V1H4.2zM4.4,0.8H4.6V1H4.4zM4.8,0.8H5V1H4.8zM5.2,0.8H5.4V1H5.2zM5.4,0.8H5.6V1H5.4zM5.6,0.8H5.8V1H5.6zM6,0.8H6.2V1H6zM0.4,1H0.6V1.2H0.4zM0.8,1H1V1.2H0.8zM1,1H1.2V1.2H1zM1.2,1H1.4V1.2H1.2zM1.6,1H1.8V1.2H1.6zM2,1H2.2V1.2H2zM2.2,1H2.4V1.2H2.2zM2.6,1H2.8V1.2H2.6zM2.8,1H3V1.2H2.8zM3,1H3.2V1.2H3zM3.8,1H4V1.2H3.8zM4.2,1H4.4V1.2H4.2zM4.8,1H5V1.2H4.8zM5.2,1H5.4V1.2H5.2zM5.4,1H5.6V1.2H5.4zM5.6,1H5.8V1.2H5.6zM6,1H6.2V1.2H6zM0.4,1.2H0.6V1.4H0.4zM0.8,1.2H1V1.4H0.8zM1,1.2H1.2V1.4H1zM1.2,1.2H1.4V1.4H1.2zM1.6,1.2H1.8V1.4H1.6zM2,1.2H2.2V1.4H2zM2.2,1.2H2.4V1.4H2.2zM2.4,1.2H2.6V1.4H2.4zM2.6,1.2H2.8V1.4H2.6zM2.8,1.2H3V1.4H2.8zM3,1.2H3.2V1.4H3zM3.6,1.2H3.8V1.4H3.6zM4.2,1.2H4.4V1.4H4.2zM4.8,1.2H5V1.4H4.8zM5.2,1.2H5.4V1.4H5.2zM5.4,1.2H5.6V1.4H5.4zM5.6,1.2H5.8V1.4H5.6zM6,1.2H6.2V1.4H6zM0.4,1.4H0.6V1.6H0.4zM1.6,1.4H1.8V1.6H1.6zM2,1.4H2.2V1.6H2zM2.2,1.4H2.4V1.6H2.2zM2.6,1.4H2.8V1.6H2.6zM2.8,1.4H3V1.6H2.8zM3,1.4H3.2V1.6H3zM3.2,1.4H3.4V1.6H3.2zM3.4,1.4H3.6V1.6H3.4zM3.6,1.4H3.8V1.6H3.6zM3.8,1.4H4V1.6H3.8zM4,1.4H4.2V1.6H4zM4.8,1.4H5V1.6H4.8zM6,1.4H6.2V1.6H6zM0.4,1.6H0.6V1.8H0.4zM0.6,1.6H0.8V1.8H0.6zM0.8,1.6H1V1.8H0.8zM1,1.6H1.2V1.8H1zM1.2,1.6H1.4V1.8H1.2zM1.4,1.6H1.6V1.8H1.4zM1.6,1.6H1.8V1.8H1.6zM2,1.6H2.2V1.8H2zM2.4,1.6H2.6V1.8H2.4zM2.8,1.6H3V1.8H2.8zM3.2,1.6H3.4V1.8H3.2zM3.6,1.6H3.8V1.8H3.6zM4,1.6H4.2V1.8H4zM4.4,1.6H4.6V1.8H4.4zM4.8,1.6H5V1.8H4.8zM5,1.6H5.2V1.8H5zM5.2,1.6H5.4V1.8H5.2zM5.4,1.6H5.6V1.8H5.4zM5.6,1.6H5.8V1.8H5.6zM5.8,1.6H6V1.8H5.8zM6,1.6H6.2V1.8H6zM2,1.8H2.2V2H2zM2.2,1.8H2.4V2H2.2zM2.4,1.8H2.6V2H2.4zM2.6,1.8H2.8V2H2.6zM3.4,1.8H3.6V2H3.4zM3.6,1.8H3.8V2H3.6zM0.4,2H0.6V2.2H0.4zM0.8,2H1V2.2H0.8zM1,2H1.2V2.2H1zM1.2,2H1.4V2.2H1.2zM1.4,2H1.6V2.2H1.4zM1.6,2H1.8V2.2H1.6zM2.2,2H2.4V2.2H2.2zM2.4,2H2.6V2.2H2.4zM2.6,2H2.8V2.2H2.6zM2.8,2H3V2.2H2.8zM3,2H3.2V2.2H3zM3.2,2H3.4V2.2H3.2zM3.4,2H3.6V2.2H3.4zM3.8,2H4V2.2H3.8zM4.4,2H4.6V2.2H4.4zM4.8,2H5V2.2H4.8zM5,2H5.2V2.2H5zM5.2,2H5.4V2.2H5.2zM5.4,2H5.6V2.2H5.4zM5.6,2H5.8V2.2H5.6zM0.4,2.2H0.6V2.4H0.4zM0.8,2.2H1V2.4H0.8zM1,2.2H1.2V2.4H1zM1.2,2.2H1.4V2.4H1.2zM1.4,2.2H1.6V2.4H1.4zM2,2.2H2.2V2.4H2zM2.2,2.2H2.4V2.4H2.2zM2.4,2.2H2.6V2.4H2.4zM2.8,2.2H3V2.4H2.8zM3,2.2H3.2V2.4H3zM3.6,2.2H3.8V2.4H3.6zM4.2,2.2H4.4V2.4H4.2zM4.6,2.2H4.8V2.4H4.6zM4.8,2.2H5V2.4H4.8zM5,2.2H5.2V2.4H5zM5.2,2.2H5.4V2.4H5.2zM6,2.2H6.2V2.4H6zM0.6,2.4H0.8V2.6H0.6zM0.8,2.4H1V2.6H0.8zM1.2,2.4H1.4V2.6H1.2zM1.4,2.4H1.6V2.6H1.4zM1.6,2.4H1.8V2.6H1.6zM2,2.4H2.2V2.6H2zM2.4,2.4H2.6V2.6H2.4zM3.2,2.4H3.4V2.6H3.2zM3.4,2.4H3.6V2.6H3.4zM3.8,2.4H4V2.6H3.8zM4,2.4H4.2V2.6H4zM5,2.4H5.2V2.6H5zM5.2,2.4H5.4V2.6H5.2zM0.6,2.6H0.8V2.8H0.6zM1,2.6H1.2V2.8H1zM1.4,2.6H1.6V2.8H1.4zM1.8,2.6H2V2.8H1.8zM2,2.6H2.2V2.8H2zM3.2,2.6H3.4V2.8H3.2zM3.6,2.6H3.8V2.8H3.6zM4.6,2.6H4.8V2.8H4.6zM4.8,2.6H5V2.8H4.8zM5,2.6H5.2V2.8H5zM5.2,2.6H5.4V2.8H5.2zM5.4,2.6H5.6V2.8H5.4zM5.8,2.6H6V2.8H5.8zM0.6,2.8H0.8V3H0.6zM1.2,2.8H1.4V3H1.2zM1.6,2.8H1.8V3H1.6zM1.8,2.8H2V3H1.8zM2,2.8H2.2V3H2zM2.4,2.8H2.6V3H2.4zM3,2.8H3.2V3H3zM3.2,2.8H3.4V3H3.2zM3.8,2.8H4V3H3.8zM4.4,2.8H4.6V3H4.4zM5,2.8H5.2V3H5zM5.4,2.8H5.6V3H5.4zM5.6,2.8H5.8V3H5.6zM0.6,3H0.8V3.2H0.6zM0.8,3H1V3.2H0.8zM1,3H1.2V3.2H1zM1.2,3H1.4V3.2H1.2zM1.4,3H1.6V3.2H1.4zM2.6,3H2.8V3.2H2.6zM2.8,3H3V3.2H2.8zM3.2,3H3.4V3.2H3.2zM3.6,3H3.8V3.2H3.6zM4,3H4.2V3.2H4zM4.2,3H4.4V3.2H4.2zM4.8,3H5V3.2H4.8zM5.2,3H5.4V3.2H5.2zM6,3H6.2V3.2H6zM0.4,3.2H0.6V3.4H0.4zM0.6,3.2H0.8V3.4H0.6zM1.2,3.2H1.4V3.4H1.2zM1.4,3.2H1.6V3.4H1.4zM1.6,3.2H1.8V3.4H1.6zM1.8,3.2H2V3.4H1.8zM2,3.2H2.2V3.4H2zM2.2,3.2H2.4V3.4H2.2zM2.6,3.2H2.8V3.4H2.6zM3,3.2H3.2V3.4H3zM3.4,3.2H3.6V3.4H3.4zM4.6,3.2H4.8V3.4H4.6zM5.2,3.2H5.4V3.4H5.2zM5.4,3.2H5.6V3.4H5.4zM5.6,3.2H5.8V3.4H5.6zM1,3.4H1.2V3.6H1zM1.4,3.4H1.6V3.6H1.4zM2,3.4H2.2V3.6H2zM2.2,3.4H2.4V3.6H2.2zM2.6,3.4H2.8V3.6H2.6zM3.2,3.4H3.4V3.6H3.2zM3.6,3.4H3.8V3.6H3.6zM4.6,3.4H4.8V3.6H4.6zM4.8,3.4H5V3.6H4.8zM5,3.4H5.2V3.6H5zM5.2,3.4H5.4V3.6H5.2zM5.8,3.4H6V3.6H5.8zM0.4,3.6H0.6V3.8H0.4zM0.8,3.6H1V3.8H0.8zM1.4,3.6H1.6V3.8H1.4zM1.6,3.6H1.8V3.8H1.6zM1.8,3.6H2V3.8H1.8zM2,3.6H2.2V3.8H2zM2.2,3.6H2.4V3.8H2.2zM3,3.6H3.2V3.8H3zM3.8,3.6H4V3.8H3.8zM4,3.6H4.2V3.8H4zM4.4,3.6H4.6V3.8H4.4zM5,3.6H5.2V3.8H5zM5.4,3.6H5.6V3.8H5.4zM5.6,3.6H5.8V3.8H5.6zM0.4,3.8H0.6V4H0.4zM0.8,3.8H1V4H0.8zM1.4,3.8H1.6V4H1.4zM1.8,3.8H2V4H1.8zM2.4,3.8H2.6V4H2.4zM2.8,3.8H3V4H2.8zM3,3.8H3.2V4H3zM3.6,3.8H3.8V4H3.6zM3.8,3.8H4V4H3.8zM4,3.8H4.2V4H4zM4.2,3.8H4.4V4H4.2zM4.8,3.8H5V4H4.8zM5.2,3.8H5.4V4H5.2zM5.6,3.8H5.8V4H5.6zM6,3.8H6.2V4H6zM0.4,4H0.6V4.2H0.4zM1,4H1.2V4.2H1zM1.4,4H1.6V4.2H1.4zM1.6,4H1.8V4.2H1.6zM1.8,4H2V4.2H1.8zM2,4H2.2V4.2H2zM2.4,4H2.6V4.2H2.4zM2.6,4H2.8V4.2H2.6zM3,4H3.2V4.2H3zM3.2,4H3.4V4.2H3.2zM3.4,4H3.6V4.2H3.4zM3.6,4H3.8V4.2H3.6zM3.8,4H4V4.2H3.8zM5.2,4H5.4V4.2H5.2zM5.6,4H5.8V4.2H5.6zM0.4,4.2H0.6V4.4H0.4zM1.2,4.2H1.4V4.4H1.2zM1.4,4.2H1.6V4.4H1.4zM2.2,4.2H2.4V4.4H2.2zM2.6,4.2H2.8V4.4H2.6zM2.8,4.2H3V4.4H2.8zM3.2,4.2H3.4V4.4H3.2zM3.4,4.2H3.6V4.4H3.4zM3.6,4.2H3.8V4.4H3.6zM4,4.2H4.2V4.4H4zM4.6,4.2H4.8V4.4H4.6zM5.8,4.2H6V4.4H5.8zM0.4,4.4H0.6V4.6H0.4zM0.8,4.4H1V4.6H0.8zM1,4.4H1.2V4.6H1zM1.2,4.4H1.4V4.6H1.2zM1.4,4.4H1.6V4.6H1.4zM1.6,4.4H1.8V4.6H1.6zM1.8,4.4H2V4.6H1.8zM2,4.4H2.2V4.6H2zM2.2,4.4H2.4V4.6H2.2zM2.4,4.4H2.6V4.6H2.4zM2.8,4.4H3V4.6H2.8zM3.4,4.4H3.6V4.6H3.4zM3.6,4.4H3.8V4.6H3.6zM3.8,4.4H4V4.6H3.8zM4.2,4.4H4.4V4.6H4.2zM4.4,4.4H4.6V4.6H4.4zM4.6,4.4H4.8V4.6H4.6zM4.8,4.4H5V4.6H4.8zM5,4.4H5.2V4.6H5zM5.2,4.4H5.4V4.6H5.2zM5.6,4.4H5.8V4.6H5.6zM5.8,4.4H6V4.6H5.8zM6,4.4H6.2V4.6H6zM2,4.6H2.2V4.8H2zM2.4,4.6H2.6V4.8H2.4zM2.6,4.6H2.8V4.8H2.6zM2.8,4.6H3V4.8H2.8zM3,4.6H3.2V4.8H3zM3.6,4.6H3.8V4.8H3.6zM4,4.6H4.2V4.8H4zM4.2,4.6H4.4V4.8H4.2zM4.4,4.6H4.6V4.8H4.4zM5.2,4.6H5.4V4.8H5.2zM5.4,4.6H5.6V4.8H5.4zM5.6,4.6H5.8V4.8H5.6zM5.8,4.6H6V4.8H5.8zM6,4.6H6.2V4.8H6zM0.4,4.8H0.6V5H0.4zM0.6,4.8H0.8V5H0.6zM0.8,4.8H1V5H0.8zM1,4.8H1.2V5H1zM1.2,4.8H1.4V5H1.2zM1.4,4.8H1.6V5H1.4zM1.6,4.8H1.8V5H1.6zM2.8,4.8H3V5H2.8zM3,4.8H3.2V5H3zM3.2,4.8H3.4V5H3.2zM3.4,4.8H3.6V5H3.4zM4.2,4.8H4.4V5H4.2zM4.4,4.8H4.6V5H4.4zM4.8,4.8H5V5H4.8zM5.2,4.8H5.4V5H5.2zM5.4,4.8H5.6V5H5.4zM5.6,4.8H5.8V5H5.6zM0.4,5H0.6V5.2H0.4zM1.6,5H1.8V5.2H1.6zM2,5H2.2V5.2H2zM2.4,5H2.6V5.2H2.4zM3,5H3.2V5.2H3zM3.4,5H3.6V5.2H3.4zM3.6,5H3.8V5.2H3.6zM4,5H4.2V5.2H4zM4.4,5H4.6V5.2H4.4zM5.2,5H5.4V5.2H5.2zM0.4,5.2H0.6V5.4H0.4zM0.8,5.2H1V5.4H0.8zM1,5.2H1.2V5.4H1zM1.2,5.2H1.4V5.4H1.2zM1.6,5.2H1.8V5.4H1.6zM2,5.2H2.2V5.4H2zM2.2,5.2H2.4V5.4H2.2zM2.4,5.2H2.6V5.4H2.4zM3.2,5.2H3.4V5.4H3.2zM3.4,5.2H3.6V5.4H3.4zM3.6,5.2H3.8V5.4H3.6zM3.8,5.2H4V5.4H3.8zM4.4,5.2H4.6V5.4H4.4zM4.6,5.2H4.8V5.4H4.6zM4.8,5.2H5V5.4H4.8zM5,5.2H5.2V5.4H5zM5.2,5.2H5.4V5.4H5.2zM5.6,5.2H5.8V5.4H5.6zM5.8,5.2H6V5.4H5.8zM6,5.2H6.2V5.4H6zM0.4,5.4H0.6V5.6H0.4zM0.8,5.4H1V5.6H0.8zM1,5.4H1.2V5.6H1zM1.2,5.4H1.4V5.6H1.2zM1.6,5.4H1.8V5.6H1.6zM2,5.4H2.2V5.6H2zM2.2,5.4H2.4V5.6H2.2zM2.4,5.4H2.6V5.6H2.4zM3,5.4H3.2V5.6H3zM3.6,5.4H3.8V5.6H3.6zM4,5.4H4.2V5.6H4zM4.2,5.4H4.4V5.6H4.2zM5,5.4H5.2V5.6H5zM5.4,5.4H5.6V5.6H5.4zM5.6,5.4H5.8V5.6H5.6zM5.8,5.4H6V5.6H5.8zM6,5.4H6.2V5.6H6zM0.4,5.6H0.6V5.8H0.4zM0.8,5.6H1V5.8H0.8zM1,5.6H1.2V5.8H1zM1.2,5.6H1.4V5.8H1.2zM1.6,5.6H1.8V5.8H1.6zM2,5.6H2.2V5.8H2zM2.2,5.6H2.4V5.8H2.2zM2.6,5.6H2.8V5.8H2.6zM2.8,5.6H3V5.8H2.8zM3,5.6H3.2V5.8H3zM3.2,5.6H3.4V5.8H3.2zM3.4,5.6H3.6V5.8H3.4zM4.2,5.6H4.4V5.8H4.2zM4.4,5.6H4.6V5.8H4.4zM4.8,5.6H5V5.8H4.8zM5.2,5.6H5.4V5.8H5.2zM5.4,5.6H5.6V5.8H5.4zM5.6,5.6H5.8V5.8H5.6zM5.8,5.6H6V5.8H5.8zM0.4,5.8H0.6V6H0.4zM1.6,5.8H1.8V6H1.6zM2.2,5.8H2.4V6H2.2zM2.4,5.8H2.6V6H2.4zM2.6,5.8H2.8V6H2.6zM2.8,5.8H3V6H2.8zM3,5.8H3.2V6H3zM3.2,5.8H3.4V6H3.2zM3.6,5.8H3.8V6H3.6zM4.4,5.8H4.6V6H4.4zM4.6,5.8H4.8V6H4.6zM5.4,5.8H5.6V6H5.4zM5.8,5.8H6V6H5.8zM0.4,6H0.6V6.2H0.4zM0.6,6H0.8V6.2H0.6zM0.8,6H1V6.2H0.8zM1,6H1.2V6.2H1zM1.2,6H1.4V6.2H1.2zM1.4,6H1.6V6.2H1.4zM1.6,6H1.8V6.2H1.6zM2,6H2.2V6.2H2zM2.2,6H2.4V6.2H2.2zM2.4,6H2.6V6.2H2.4zM3,6H3.2V6.2H3zM3.4,6H3.6V6.2H3.4zM3.6,6H3.8V6.2H3.6zM3.8,6H4V6.2H3.8zM4.6,6H4.8V6.2H4.6zM5.2,6H5.4V6.2H5.2zM5.6,6H5.8V6.2H5.6z" fill="#000000"/></svg>
+          </div>
+          <div class="qr-lbl">Scan Demo Web</div>
+        </div>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>

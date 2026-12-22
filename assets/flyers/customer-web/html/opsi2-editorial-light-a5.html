@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1120, initial-scale=1.0" />
+  <title>Flyer Siram Tumbuh — Opsi 2: Editorial Light Botanical (Cetak A5 148×210 mm)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:ital,wght@0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
+  <style>
+    @page {
+      size: 148mm 210mm;
+      margin: 0;
+    }
+
+    @media print {
+      html {
+        zoom: 0.499438;
+      }
+    }
+
+    :root {
+      --forest: #244B3A;
+      --forest-dark: #183428;
+      --sage: #8FAE91;
+      --sage-dark: #3E6250;
+      --sage-soft: #E9F1EC;
+      --sage-border: #C9DACF;
+      --sand: #D9C5A1;
+      --sand-soft: #F3EDE2;
+      --sand-border: #DFD1B6;
+      --terracotta: #B45309;
+      --terracotta-soft: #FEF3E7;
+      --canvas: #F8F7F2;
+      --surface: #FFFFFF;
+      --ink: #1F2E27;
+      --ink-muted: #56655D;
+      --line: #E3E5DC;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    html, body {
+      width: 1120px;
+      height: 1589px;
+      overflow: hidden;
+      background: var(--canvas);
+      font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+      color: var(--ink);
+    }
+
+    h1, h2, h3, .serif { font-family: 'Lora', Georgia, Cambria, serif; }
+
+    .flyer {
+      width: 1120px;
+      height: 1589px;
+      display: flex;
+      flex-direction: column;
+      background: var(--canvas);
+      overflow: hidden;
+    }
+
+    .accent-rule {
+      height: 9px;
+      background: linear-gradient(90deg, var(--forest) 0%, var(--sage) 55%, var(--terracotta) 100%);
+      flex-shrink: 0;
+    }
+
+    /* 1. OFFICIAL LOGO HEADER */
+    .top-bar {
+      background: #ffffff;
+      border-bottom: 1.5px solid var(--line);
+      padding: 18px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .prodi-left { display: flex; align-items: center; gap: 14px; }
+    .logo-ubsi { height: 52px; width: auto; object-fit: contain; display: block; }
+    .prodi-text { border-left: 2px solid var(--line); padding-left: 14px; }
+    .prodi-text .univ {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #1f2b7b;
+    }
+    .prodi-text .prodi {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 1px;
+    }
+
+    .logos-right { display: flex; align-items: center; gap: 15px; }
+    .logo-kdk { height: 42px; width: auto; object-fit: contain; display: block; }
+    .logo-akreditasi { height: 52px; width: auto; object-fit: contain; display: block; }
+
+    /* MAIN EDITORIAL BODY */
+    .body-wrap {
+      flex: 1;
+      padding: 28px 48px 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    /* 2. SPLIT MAGAZINE HERO */
+    .split-hero {
+      display: grid;
+      grid-template-columns: 1.26fr 0.74fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .tag-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .brand-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--forest);
+      color: #ffffff;
+      padding: 7px 15px 7px 9px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .brand-tag .dot-leaf {
+      width: 23px;
+      height: 23px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pameran-pill {
+      background: var(--terracotta-soft);
+      border: 1px solid #F0CFA9;
+      color: var(--terracotta);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 7px 14px;
+      border-radius: 999px;
+    }
+
+    .hero-copy h1 {
+      font-size: 35px;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--forest-dark);
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .hero-copy h1 em { font-style: italic; color: var(--terracotta); }
+
+    .hero-copy p {
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--ink-muted);
+      margin-bottom: 16px;
+    }
+
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 11px;
+    }
+
+    .kpi-box {
+      background: #ffffff;
+      border: 1.5px solid var(--sand-border);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .kpi-box strong {
+      display: block;
+      font-family: 'Lora', Georgia, serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--forest);
+      line-height: 1.1;
+    }
+
+    .kpi-box span {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .hero-photo {
+      position: relative;
+      border-radius: 24px 24px 24px 8px;
+      overflow: hidden;
+      border: 2px solid var(--sand-border);
+      box-shadow: 0 14px 28px rgba(36, 75, 58, 0.12);
+      min-height: 365px;
+    }
+
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .photo-badge {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 16px;
+      background: rgba(24, 52, 40, 0.92);
+      border: 1px solid rgba(217, 197, 161, 0.5);
+      border-radius: 13px;
+      padding: 11px 15px;
+      color: #ffffff;
+    }
+
+    .photo-badge .pb-k {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--sand);
+    }
+
+    .photo-badge .pb-v {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 15px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    /* 3. UI SHOWCASE STRIP */
+    .ui-band {
+      background: #ffffff;
+      border: 1.5px solid var(--line);
+      border-radius: 18px;
+      padding: 17px 20px;
+      box-shadow: 0 6px 18px rgba(36, 75, 58, 0.05);
+    }
+
+    .band-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 13px;
+    }
+
+    .band-head h2 {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--forest-dark);
+    }
+
+    .band-head .chip {
+      background: var(--sage-soft);
+      border: 1px solid var(--sage-border);
+      color: var(--forest);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 13px;
+      border-radius: 999px;
+    }
+
+    .shots-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .shot-card {
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--canvas);
+    }
+
+    .shot-top {
+      background: #EEF1EA;
+      padding: 7px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--sage-dark);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .dots { display: flex; gap: 4px; }
+    .dots span { width: 7.5px; height: 7.5px; border-radius: 50%; }
+
+    .shot-img { height: 222px; overflow: hidden; }
+    .shot-img img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+
+    /* 4. 3-STEP JOURNEY + SAW + 7 TEMA */
+    .journey-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .j-card {
+      background: #ffffff;
+      border: 1.5px solid var(--line);
+      border-top: 4px solid var(--forest);
+      border-radius: 15px;
+      padding: 15px 16px;
+    }
+
+    .j-card.accent { border-top-color: var(--terracotta); }
+    .j-card.sage { border-top-color: var(--sage-dark); }
+
+    .j-num {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 5px;
+    }
+
+    .j-card h3 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 5px;
+    }
+
+    .j-card p {
+      font-size: 13px;
+      line-height: 1.44;
+      color: var(--ink-muted);
+    }
+
+    .saw-bar {
+      background: var(--sage-soft);
+      border: 1.5px solid var(--sage-border);
+      border-radius: 14px;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .saw-label {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--forest-dark);
+    }
+
+    .saw-label span {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-top: 1px;
+    }
+
+    .saw-pills { display: flex; gap: 9px; }
+    .sp {
+      background: #ffffff;
+      border: 1px solid var(--sage-border);
+      border-radius: 10px;
+      padding: 7px 13px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .sp b { color: var(--forest); font-size: 14.5px; margin-right: 4px; }
+    .sp.t b { color: var(--terracotta); }
+
+    .themes-line {
+      background: #ffffff;
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 13px 18px;
+    }
+
+    .themes-line .tl-title {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--forest-dark);
+      margin-bottom: 9px;
+    }
+
+    .t-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+    .t-chip {
+      background: var(--canvas);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .t-chip b {
+      color: var(--forest);
+      background: var(--sage-soft);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 10.5px;
+    }
+    .t-chip.hi { background: var(--sage-soft); border-color: var(--sage-border); }
+
+    /* 5. BOTTOM EDITORIAL FOOTER CARD */
+    .bottom-card {
+      background: var(--sand-soft);
+      border: 1.5px solid var(--sand-border);
+      border-left: 8px solid var(--forest);
+      border-radius: 18px;
+      padding: 18px 22px 18px 26px;
+      display: grid;
+      grid-template-columns: 1fr 154px;
+      gap: 22px;
+      align-items: center;
+    }
+
+    .bc-cta {
+      display: inline-block;
+      background: var(--forest);
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .bottom-card h2 {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--forest-dark);
+      margin-bottom: 7px;
+      line-height: 1.18;
+    }
+
+    .bottom-card .bc-desc {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      line-height: 1.42;
+      margin-bottom: 10px;
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 16px;
+      font-size: 13px;
+      color: var(--ink-muted);
+      padding-top: 8px;
+      border-top: 1px dashed var(--sand-border);
+    }
+
+    .meta-strip strong { color: var(--ink); font-weight: 700; }
+
+    .qr-card {
+      background: var(--forest-dark);
+      border-radius: 15px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .qr-white {
+      background: #ffffff;
+      border-radius: 10px;
+      width: 134px;
+      height: 134px;
+      margin: 0 auto 6px;
+      padding: 3px;
+    }
+
+    .qr-white svg { width: 100%; height: 100%; display: block; }
+    .qr-cap {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--sand);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+  <div class="flyer">
+    <div class="accent-rule"></div>
+
+    <!-- 1. HEADER RESMI 3 LOGO UBSI -->
+    <div class="top-bar">
+      <div class="prodi-left">
+        <img class="logo-ubsi" src="../../../banners/x-banner-customer-web/logos/logo-ubsi.png" alt="Logo UBSI" />
+        <div class="prodi-text">
+          <div class="univ">Universitas Bina Sarana Informatika</div>
+          <div class="prodi">Program Studi Sistem Informasi</div>
+        </div>
+      </div>
+      <div class="logos-right">
+        <img class="logo-kdk" src="../../../banners/x-banner-customer-web/logos/logo-kdk.png" alt="Kampus Digital Kreatif" />
+        <img class="logo-akreditasi" src="../../../banners/x-banner-customer-web/logos/logo-akreditasi.png" alt="Akreditasi Unggul" />
+      </div>
+    </div>
+
+    <div class="body-wrap">
+      <!-- 2. SPLIT MAGAZINE HERO -->
+      <section class="split-hero">
+        <div class="hero-copy">
+          <div>
+            <div class="tag-row">
+              <span class="brand-tag">
+                <span class="dot-leaf">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21V9m0 0C12 5 8 3 4 4c0 4 2 8 8 5zm0 0c0-4 4-6 8-5 0 4-2 8-8 5z"/></svg>
+                </span>
+                Siram Tumbuh &middot; Mitra Rizki
+              </span>
+              <span class="pameran-pill">Pameran Karya &middot; Web Customer</span>
+            </div>
+
+            <h1>Website Pemesanan Jasa Lanskap &amp; <em>Rekomendasi Taman Tropis</em> Berbasis SPK SAW</h1>
+            <p>Platform web pelanggan Mitra Rizki Pontianak yang membantu calon klien memilih konsep taman tropis adaptif tanah gambut melalui simulasi SPK SAW 2-Tahap transparan, estimasi RAB PDF otomatis, booking survei, hingga pantau progres real-time.</p>
+          </div>
+
+          <div class="kpi-row">
+            <div class="kpi-box">
+              <strong>7 Tema</strong>
+              <span>Tropis T01–T07</span>
+            </div>
+            <div class="kpi-box">
+              <strong>42 Spesies</strong>
+              <span>Adaptif Gambut</span>
+            </div>
+            <div class="kpi-box">
+              <strong>Auto RAB</strong>
+              <span>SPK SAW &amp; PDF A4</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-photo">
+          <img src="../../../banners/x-banner-customer-web/hero-garden.jpg" alt="Taman Tropis Siram Tumbuh" />
+          <div class="photo-badge">
+            <div class="pb-k">Arsitektur Lanskap Tropis</div>
+            <div class="pb-v">Adaptif Lahan Gambut Pontianak</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. ANTARMUKA PRODUK ASLI -->
+      <section class="ui-band">
+        <div class="band-head">
+          <h2>Antarmuka Asli Web Pelanggan Siram Tumbuh</h2>
+          <span class="chip">Laravel 12 &middot; Blade &middot; Tailwind v4</span>
+        </div>
+        <div class="shots-2">
+          <div class="shot-card">
+            <div class="shot-top">
+              <div class="dots"><span style="background:#ef4444"></span><span style="background:#f59e0b"></span><span style="background:#10b981"></span></div>
+              <span>Beranda &amp; Katalog 7 Tema Tropis</span>
+            </div>
+            <div class="shot-img">
+              <img src="../../../banners/x-banner-customer-web/screenshots/shot-home.png" alt="Beranda Web Customer" />
+            </div>
+          </div>
+
+          <div class="shot-card">
+            <div class="shot-top">
+              <div class="dots"><span style="background:#ef4444"></span><span style="background:#f59e0b"></span><span style="background:#10b981"></span></div>
+              <span>Wizard Simulasi SPK SAW 4 Langkah</span>
+            </div>
+            <div class="shot-img">
+              <img src="../../../banners/x-banner-customer-web/screenshots/shot-spk.png" alt="Simulasi SPK SAW" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. ALUR FITUR UTAMA + BOBOT SPK + 7 TEMA -->
+      <section style="display:flex; flex-direction:column; gap:14px;">
+        <div class="journey-grid">
+          <div class="j-card">
+            <div class="j-num">Langkah 01</div>
+            <h3>Simulasi SPK SAW 2-Tahap</h3>
+            <p>Filter orientasi bidang &amp; anggaran maksimal, tampilkan matriks X<sub>ij</sub>, normalisasi R<sub>ij</sub>, skor V<sub>i</sub> &amp; bandingkan hingga 3 tema.</p>
+          </div>
+          <div class="j-card accent">
+            <div class="j-num">Langkah 02</div>
+            <h3>Auto RAB PDF &amp; Booking</h3>
+            <p>Unduh estimasi RAB PDF A4 otomatis, booking survei terisi dari SPK, unggah foto lokasi, serta review &amp; setujui desain 2D berversi.</p>
+          </div>
+          <div class="j-card sage">
+            <div class="j-num">Langkah 03</div>
+            <h3>Progres Live &amp; Midtrans</h3>
+            <p>Pantau galeri progres harian secara real-time, pembayaran Midtrans Snap / transfer manual, unduh Invoice PDF &amp; live chat admin.</p>
+          </div>
+        </div>
+
+        <div class="saw-bar">
+          <div class="saw-label">
+            Bobot Kriteria SPK SAW
+            <span>Ref. Perwali Pontianak No. 27/2025</span>
+          </div>
+          <div class="saw-pills">
+            <span class="sp"><b>25%</b>C1 Cahaya</span>
+            <span class="sp t"><b>30%</b>C2 Perawatan</span>
+            <span class="sp"><b>20%</b>C4 Luas</span>
+            <span class="sp t"><b>25%</b>C5 Fungsi</span>
+          </div>
+        </div>
+
+        <div class="themes-line">
+          <div class="tl-title">7 Konsep Tema Taman Tropis Pontianak (T01–T07)</div>
+          <div class="t-chips">
+            <span class="t-chip"><b>T01</b> Tropical Color</span>
+            <span class="t-chip"><b>T02</b> Tropical Shade Retreat</span>
+            <span class="t-chip"><b>T03</b> Edible Tropical</span>
+            <span class="t-chip"><b>T04</b> Tropical Water</span>
+            <span class="t-chip"><b>T05</b> Tropical Vertical</span>
+            <span class="t-chip hi"><b>T06</b> Peatland Adaptive (Gambut)</span>
+            <span class="t-chip"><b>T07</b> Tropical Pollinator</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. FOOTER PENYUSUN & QR -->
+      <footer class="bottom-card">
+        <div>
+          <span class="bc-cta">Coba Demo Web &amp; Simulasi SPK di Booth!</span>
+          <h2>Pindai QR untuk Mencoba Siram Tumbuh Sekarang</h2>
+          <p class="bc-desc">Akses langsung demo Website Pelanggan Siram Tumbuh, uji rekomendasi SPK SAW untuk lahan Anda, dan unduh dokumen estimasi RAB PDF.</p>
+          <div class="meta-strip">
+            <span>Penyusun: <strong>Muhamad Ferdyanto</strong> (NIM 19221608 &middot; SI S1 UBSI)</span>
+            <span>Mitra Usaha: <strong>Mitra Rizki</strong> — Jl. Parit Demang, Pontianak Selatan</span>
+          </div>
+        </div>
+
+        <div class="qr-card">
+          <div class="qr-white">
+            <svg viewBox="0 0 6.6 6.6" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="QR Code Demo Siram Tumbuh"><rect width="6.6" height="6.6" fill="#ffffff"/><path d="M0.4,0.4H0.6V0.6H0.4zM0.6,0.4H0.8V0.6H0.6zM0.8,0.4H1V0.6H0.8zM1,0.4H1.2V0.6H1zM1.2,0.4H1.4V0.6H1.2zM1.4,0.4H1.6V0.6H1.4zM1.6,0.4H1.8V0.6H1.6zM2.8,0.4H3V0.6H2.8zM3.2,0.4H3.4V0.6H3.2zM3.6,0.4H3.8V0.6H3.6zM4,0.4H4.2V0.6H4zM4.2,0.4H4.4V0.6H4.2zM4.4,0.4H4.6V0.6H4.4zM4.8,0.4H5V0.6H4.8zM5,0.4H5.2V0.6H5zM5.2,0.4H5.4V0.6H5.2zM5.4,0.4H5.6V0.6H5.4zM5.6,0.4H5.8V0.6H5.6zM5.8,0.4H6V0.6H5.8zM6,0.4H6.2V0.6H6zM0.4,0.6H0.6V0.8H0.4zM1.6,0.6H1.8V0.8H1.6zM2.2,0.6H2.4V0.8H2.2zM2.4,0.6H2.6V0.8H2.4zM2.6,0.6H2.8V0.8H2.6zM2.8,0.6H3V0.8H2.8zM3,0.6H3.2V0.8H3zM3.4,0.6H3.6V0.8H3.4zM4,0.6H4.2V0.8H4zM4.8,0.6H5V0.8H4.8zM6,0.6H6.2V0.8H6zM0.4,0.8H0.6V1H0.4zM0.8,0.8H1V1H0.8zM1,0.8H1.2V1H1zM1.2,0.8H1.4V1H1.2zM1.6,0.8H1.8V1H1.6zM2,0.8H2.2V1H2zM2.4,0.8H2.6V1H2.4zM2.6,0.8H2.8V1H2.6zM2.8,0.8H3V1H2.8zM3.2,0.8H3.4V1H3.2zM3.4,0.8H3.6V1H3.4zM3.6,0.8H3.8V1H3.6zM4.2,0.8H4.4V1H4.2zM4.4,0.8H4.6V1H4.4zM4.8,0.8H5V1H4.8zM5.2,0.8H5.4V1H5.2zM5.4,0.8H5.6V1H5.4zM5.6,0.8H5.8V1H5.6zM6,0.8H6.2V1H6zM0.4,1H0.6V1.2H0.4zM0.8,1H1V1.2H0.8zM1,1H1.2V1.2H1zM1.2,1H1.4V1.2H1.2zM1.6,1H1.8V1.2H1.6zM2,1H2.2V1.2H2zM2.2,1H2.4V1.2H2.2zM2.6,1H2.8V1.2H2.6zM2.8,1H3V1.2H2.8zM3,1H3.2V1.2H3zM3.8,1H4V1.2H3.8zM4.2,1H4.4V1.2H4.2zM4.8,1H5V1.2H4.8zM5.2,1H5.4V1.2H5.2zM5.4,1H5.6V1.2H5.4zM5.6,1H5.8V1.2H5.6zM6,1H6.2V1.2H6zM0.4,1.2H0.6V1.4H0.4zM0.8,1.2H1V1.4H0.8zM1,1.2H1.2V1.4H1zM1.2,1.2H1.4V1.4H1.2zM1.6,1.2H1.8V1.4H1.6zM2,1.2H2.2V1.4H2zM2.2,1.2H2.4V1.4H2.2zM2.4,1.2H2.6V1.4H2.4zM2.6,1.2H2.8V1.4H2.6zM2.8,1.2H3V1.4H2.8zM3,1.2H3.2V1.4H3zM3.6,1.2H3.8V1.4H3.6zM4.2,1.2H4.4V1.4H4.2zM4.8,1.2H5V1.4H4.8zM5.2,1.2H5.4V1.4H5.2zM5.4,1.2H5.6V1.4H5.4zM5.6,1.2H5.8V1.4H5.6zM6,1.2H6.2V1.4H6zM0.4,1.4H0.6V1.6H0.4zM1.6,1.4H1.8V1.6H1.6zM2,1.4H2.2V1.6H2zM2.2,1.4H2.4V1.6H2.2zM2.6,1.4H2.8V1.6H2.6zM2.8,1.4H3V1.6H2.8zM3,1.4H3.2V1.6H3zM3.2,1.4H3.4V1.6H3.2zM3.4,1.4H3.6V1.6H3.4zM3.6,1.4H3.8V1.6H3.6zM3.8,1.4H4V1.6H3.8zM4,1.4H4.2V1.6H4zM4.8,1.4H5V1.6H4.8zM6,1.4H6.2V1.6H6zM0.4,1.6H0.6V1.8H0.4zM0.6,1.6H0.8V1.8H0.6zM0.8,1.6H1V1.8H0.8zM1,1.6H1.2V1.8H1zM1.2,1.6H1.4V1.8H1.2zM1.4,1.6H1.6V1.8H1.4zM1.6,1.6H1.8V1.8H1.6zM2,1.6H2.2V1.8H2zM2.4,1.6H2.6V1.8H2.4zM2.8,1.6H3V1.8H2.8zM3.2,1.6H3.4V1.8H3.2zM3.6,1.6H3.8V1.8H3.6zM4,1.6H4.2V1.8H4zM4.4,1.6H4.6V1.8H4.4zM4.8,1.6H5V1.8H4.8zM5,1.6H5.2V1.8H5zM5.2,1.6H5.4V1.8H5.2zM5.4,1.6H5.6V1.8H5.4zM5.6,1.6H5.8V1.8H5.6zM5.8,1.6H6V1.8H5.8zM6,1.6H6.2V1.8H6zM2,1.8H2.2V2H2zM2.2,1.8H2.4V2H2.2zM2.4,1.8H2.6V2H2.4zM2.6,1.8H2.8V2H2.6zM3.4,1.8H3.6V2H3.4zM3.6,1.8H3.8V2H3.6zM0.4,2H0.6V2.2H0.4zM0.8,2H1V2.2H0.8zM1,2H1.2V2.2H1zM1.2,2H1.4V2.2H1.2zM1.4,2H1.6V2.2H1.4zM1.6,2H1.8V2.2H1.6zM2.2,2H2.4V2.2H2.2zM2.4,2H2.6V2.2H2.4zM2.6,2H2.8V2.2H2.6zM2.8,2H3V2.2H2.8zM3,2H3.2V2.2H3zM3.2,2H3.4V2.2H3.2zM3.4,2H3.6V2.2H3.4zM3.8,2H4V2.2H3.8zM4.4,2H4.6V2.2H4.4zM4.8,2H5V2.2H4.8zM5,2H5.2V2.2H5zM5.2,2H5.4V2.2H5.2zM5.4,2H5.6V2.2H5.4zM5.6,2H5.8V2.2H5.6zM0.4,2.2H0.6V2.4H0.4zM0.8,2.2H1V2.4H0.8zM1,2.2H1.2V2.4H1zM1.2,2.2H1.4V2.4H1.2zM1.4,2.2H1.6V2.4H1.4zM2,2.2H2.2V2.4H2zM2.2,2.2H2.4V2.4H2.2zM2.4,2.2H2.6V2.4H2.4zM2.8,2.2H3V2.4H2.8zM3,2.2H3.2V2.4H3zM3.6,2.2H3.8V2.4H3.6zM4.2,2.2H4.4V2.4H4.2zM4.6,2.2H4.8V2.4H4.6zM4.8,2.2H5V2.4H4.8zM5,2.2H5.2V2.4H5zM5.2,2.2H5.4V2.4H5.2zM6,2.2H6.2V2.4H6zM0.6,2.4H0.8V2.6H0.6zM0.8,2.4H1V2.6H0.8zM1.2,2.4H1.4V2.6H1.2zM1.4,2.4H1.6V2.6H1.4zM1.6,2.4H1.8V2.6H1.6zM2,2.4H2.2V2.6H2zM2.4,2.4H2.6V2.6H2.4zM3.2,2.4H3.4V2.6H3.2zM3.4,2.4H3.6V2.6H3.4zM3.8,2.4H4V2.6H3.8zM4,2.4H4.2V2.6H4zM5,2.4H5.2V2.6H5zM5.2,2.4H5.4V2.6H5.2zM0.6,2.6H0.8V2.8H0.6zM1,2.6H1.2V2.8H1zM1.4,2.6H1.6V2.8H1.4zM1.8,2.6H2V2.8H1.8zM2,2.6H2.2V2.8H2zM3.2,2.6H3.4V2.8H3.2zM3.6,2.6H3.8V2.8H3.6zM4.6,2.6H4.8V2.8H4.6zM4.8,2.6H5V2.8H4.8zM5,2.6H5.2V2.8H5zM5.2,2.6H5.4V2.8H5.2zM5.4,2.6H5.6V2.8H5.4zM5.8,2.6H6V2.8H5.8zM0.6,2.8H0.8V3H0.6zM1.2,2.8H1.4V3H1.2zM1.6,2.8H1.8V3H1.6zM1.8,2.8H2V3H1.8zM2,2.8H2.2V3H2zM2.4,2.8H2.6V3H2.4zM3,2.8H3.2V3H3zM3.2,2.8H3.4V3H3.2zM3.8,2.8H4V3H3.8zM4.4,2.8H4.6V3H4.4zM5,2.8H5.2V3H5zM5.4,2.8H5.6V3H5.4zM5.6,2.8H5.8V3H5.6zM0.6,3H0.8V3.2H0.6zM0.8,3H1V3.2H0.8zM1,3H1.2V3.2H1zM1.2,3H1.4V3.2H1.2zM1.4,3H1.6V3.2H1.4zM2.6,3H2.8V3.2H2.6zM2.8,3H3V3.2H2.8zM3.2,3H3.4V3.2H3.2zM3.6,3H3.8V3.2H3.6zM4,3H4.2V3.2H4zM4.2,3H4.4V3.2H4.2zM4.8,3H5V3.2H4.8zM5.2,3H5.4V3.2H5.2zM6,3H6.2V3.2H6zM0.4,3.2H0.6V3.4H0.4zM0.6,3.2H0.8V3.4H0.6zM1.2,3.2H1.4V3.4H1.2zM1.4,3.2H1.6V3.4H1.4zM1.6,3.2H1.8V3.4H1.6zM1.8,3.2H2V3.4H1.8zM2,3.2H2.2V3.4H2zM2.2,3.2H2.4V3.4H2.2zM2.6,3.2H2.8V3.4H2.6zM3,3.2H3.2V3.4H3zM3.4,3.2H3.6V3.4H3.4zM4.6,3.2H4.8V3.4H4.6zM5.2,3.2H5.4V3.4H5.2zM5.4,3.2H5.6V3.4H5.4zM5.6,3.2H5.8V3.4H5.6zM1,3.4H1.2V3.6H1zM1.4,3.4H1.6V3.6H1.4zM2,3.4H2.2V3.6H2zM2.2,3.4H2.4V3.6H2.2zM2.6,3.4H2.8V3.6H2.6zM3.2,3.4H3.4V3.6H3.2zM3.6,3.4H3.8V3.6H3.6zM4.6,3.4H4.8V3.6H4.6zM4.8,3.4H5V3.6H4.8zM5,3.4H5.2V3.6H5zM5.2,3.4H5.4V3.6H5.2zM5.8,3.4H6V3.6H5.8zM0.4,3.6H0.6V3.8H0.4zM0.8,3.6H1V3.8H0.8zM1.4,3.6H1.6V3.8H1.4zM1.6,3.6H1.8V3.8H1.6zM1.8,3.6H2V3.8H1.8zM2,3.6H2.2V3.8H2zM2.2,3.6H2.4V3.8H2.2zM3,3.6H3.2V3.8H3zM3.8,3.6H4V3.8H3.8zM4,3.6H4.2V3.8H4zM4.4,3.6H4.6V3.8H4.4zM5,3.6H5.2V3.8H5zM5.4,3.6H5.6V3.8H5.4zM5.6,3.6H5.8V3.8H5.6zM0.4,3.8H0.6V4H0.4zM0.8,3.8H1V4H0.8zM1.4,3.8H1.6V4H1.4zM1.8,3.8H2V4H1.8zM2.4,3.8H2.6V4H2.4zM2.8,3.8H3V4H2.8zM3,3.8H3.2V4H3zM3.6,3.8H3.8V4H3.6zM3.8,3.8H4V4H3.8zM4,3.8H4.2V4H4zM4.2,3.8H4.4V4H4.2zM4.8,3.8H5V4H4.8zM5.2,3.8H5.4V4H5.2zM5.6,3.8H5.8V4H5.6zM6,3.8H6.2V4H6zM0.4,4H0.6V4.2H0.4zM1,4H1.2V4.2H1zM1.4,4H1.6V4.2H1.4zM1.6,4H1.8V4.2H1.6zM1.8,4H2V4.2H1.8zM2,4H2.2V4.2H2zM2.4,4H2.6V4.2H2.4zM2.6,4H2.8V4.2H2.6zM3,4H3.2V4.2H3zM3.2,4H3.4V4.2H3.2zM3.4,4H3.6V4.2H3.4zM3.6,4H3.8V4.2H3.6zM3.8,4H4V4.2H3.8zM5.2,4H5.4V4.2H5.2zM5.6,4H5.8V4.2H5.6zM0.4,4.2H0.6V4.4H0.4zM1.2,4.2H1.4V4.4H1.2zM1.4,4.2H1.6V4.4H1.4zM2.2,4.2H2.4V4.4H2.2zM2.6,4.2H2.8V4.4H2.6zM2.8,4.2H3V4.4H2.8zM3.2,4.2H3.4V4.4H3.2zM3.4,4.2H3.6V4.4H3.4zM3.6,4.2H3.8V4.4H3.6zM4,4.2H4.2V4.4H4zM4.6,4.2H4.8V4.4H4.6zM5.8,4.2H6V4.4H5.8zM0.4,4.4H0.6V4.6H0.4zM0.8,4.4H1V4.6H0.8zM1,4.4H1.2V4.6H1zM1.2,4.4H1.4V4.6H1.2zM1.4,4.4H1.6V4.6H1.4zM1.6,4.4H1.8V4.6H1.6zM1.8,4.4H2V4.6H1.8zM2,4.4H2.2V4.6H2zM2.2,4.4H2.4V4.6H2.2zM2.4,4.4H2.6V4.6H2.4zM2.8,4.4H3V4.6H2.8zM3.4,4.4H3.6V4.6H3.4zM3.6,4.4H3.8V4.6H3.6zM3.8,4.4H4V4.6H3.8zM4.2,4.4H4.4V4.6H4.2zM4.4,4.4H4.6V4.6H4.4zM4.6,4.4H4.8V4.6H4.6zM4.8,4.4H5V4.6H4.8zM5,4.4H5.2V4.6H5zM5.2,4.4H5.4V4.6H5.2zM5.6,4.4H5.8V4.6H5.6zM5.8,4.4H6V4.6H5.8zM6,4.4H6.2V4.6H6zM2,4.6H2.2V4.8H2zM2.4,4.6H2.6V4.8H2.4zM2.6,4.6H2.8V4.8H2.6zM2.8,4.6H3V4.8H2.8zM3,4.6H3.2V4.8H3zM3.6,4.6H3.8V4.8H3.6zM4,4.6H4.2V4.8H4zM4.2,4.6H4.4V4.8H4.2zM4.4,4.6H4.6V4.8H4.4zM5.2,4.6H5.4V4.8H5.2zM5.4,4.6H5.6V4.8H5.4zM5.6,4.6H5.8V4.8H5.6zM5.8,4.6H6V4.8H5.8zM6,4.6H6.2V4.8H6zM0.4,4.8H0.6V5H0.4zM0.6,4.8H0.8V5H0.6zM0.8,4.8H1V5H0.8zM1,4.8H1.2V5H1zM1.2,4.8H1.4V5H1.2zM1.4,4.8H1.6V5H1.4zM1.6,4.8H1.8V5H1.6zM2.8,4.8H3V5H2.8zM3,4.8H3.2V5H3zM3.2,4.8H3.4V5H3.2zM3.4,4.8H3.6V5H3.4zM4.2,4.8H4.4V5H4.2zM4.4,4.8H4.6V5H4.4zM4.8,4.8H5V5H4.8zM5.2,4.8H5.4V5H5.2zM5.4,4.8H5.6V5H5.4zM5.6,4.8H5.8V5H5.6zM0.4,5H0.6V5.2H0.4zM1.6,5H1.8V5.2H1.6zM2,5H2.2V5.2H2zM2.4,5H2.6V5.2H2.4zM3,5H3.2V5.2H3zM3.4,5H3.6V5.2H3.4zM3.6,5H3.8V5.2H3.6zM4,5H4.2V5.2H4zM4.4,5H4.6V5.2H4.4zM5.2,5H5.4V5.2H5.2zM0.4,5.2H0.6V5.4H0.4zM0.8,5.2H1V5.4H0.8zM1,5.2H1.2V5.4H1zM1.2,5.2H1.4V5.4H1.2zM1.6,5.2H1.8V5.4H1.6zM2,5.2H2.2V5.4H2zM2.2,5.2H2.4V5.4H2.2zM2.4,5.2H2.6V5.4H2.4zM3.2,5.2H3.4V5.4H3.2zM3.4,5.2H3.6V5.4H3.4zM3.6,5.2H3.8V5.4H3.6zM3.8,5.2H4V5.4H3.8zM4.4,5.2H4.6V5.4H4.4zM4.6,5.2H4.8V5.4H4.6zM4.8,5.2H5V5.4H4.8zM5,5.2H5.2V5.4H5zM5.2,5.2H5.4V5.4H5.2zM5.6,5.2H5.8V5.4H5.6zM5.8,5.2H6V5.4H5.8zM6,5.2H6.2V5.4H6zM0.4,5.4H0.6V5.6H0.4zM0.8,5.4H1V5.6H0.8zM1,5.4H1.2V5.6H1zM1.2,5.4H1.4V5.6H1.2zM1.6,5.4H1.8V5.6H1.6zM2,5.4H2.2V5.6H2zM2.2,5.4H2.4V5.6H2.2zM2.4,5.4H2.6V5.6H2.4zM3,5.4H3.2V5.6H3zM3.6,5.4H3.8V5.6H3.6zM4,5.4H4.2V5.6H4zM4.2,5.4H4.4V5.6H4.2zM5,5.4H5.2V5.6H5zM5.4,5.4H5.6V5.6H5.4zM5.6,5.4H5.8V5.6H5.6zM5.8,5.4H6V5.6H5.8zM6,5.4H6.2V5.6H6zM0.4,5.6H0.6V5.8H0.4zM0.8,5.6H1V5.8H0.8zM1,5.6H1.2V5.8H1zM1.2,5.6H1.4V5.8H1.2zM1.6,5.6H1.8V5.8H1.6zM2,5.6H2.2V5.8H2zM2.2,5.6H2.4V5.8H2.2zM2.6,5.6H2.8V5.8H2.6zM2.8,5.6H3V5.8H2.8zM3,5.6H3.2V5.8H3zM3.2,5.6H3.4V5.8H3.2zM3.4,5.6H3.6V5.8H3.4zM4.2,5.6H4.4V5.8H4.2zM4.4,5.6H4.6V5.8H4.4zM4.8,5.6H5V5.8H4.8zM5.2,5.6H5.4V5.8H5.2zM5.4,5.6H5.6V5.8H5.4zM5.6,5.6H5.8V5.8H5.6zM5.8,5.6H6V5.8H5.8zM0.4,5.8H0.6V6H0.4zM1.6,5.8H1.8V6H1.6zM2.2,5.8H2.4V6H2.2zM2.4,5.8H2.6V6H2.4zM2.6,5.8H2.8V6H2.6zM2.8,5.8H3V6H2.8zM3,5.8H3.2V6H3zM3.2,5.8H3.4V6H3.2zM3.6,5.8H3.8V6H3.6zM4.4,5.8H4.6V6H4.4zM4.6,5.8H4.8V6H4.6zM5.4,5.8H5.6V6H5.4zM5.8,5.8H6V6H5.8zM0.4,6H0.6V6.2H0.4zM0.6,6H0.8V6.2H0.6zM0.8,6H1V6.2H0.8zM1,6H1.2V6.2H1zM1.2,6H1.4V6.2H1.2zM1.4,6H1.6V6.2H1.4zM1.6,6H1.8V6.2H1.6zM2,6H2.2V6.2H2zM2.2,6H2.4V6.2H2.2zM2.4,6H2.6V6.2H2.4zM3,6H3.2V6.2H3zM3.4,6H3.6V6.2H3.4zM3.6,6H3.8V6.2H3.6zM3.8,6H4V6.2H3.8zM4.6,6H4.8V6.2H4.6zM5.2,6H5.4V6.2H5.2zM5.6,6H5.8V6.2H5.6z" fill="#000000"/></svg>
+          </div>
+          <div class="qr-cap">Scan Demo Web</div>
+        </div>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>

@@ -87,8 +87,8 @@
                         </li>
                         <li class="submenu-item">
                             <a href="javascript:void(0)" id="nav-artikel" class="d-flex align-items-center gap-2">
-                                <i class="bi bi-instagram"></i>
-                                <span>Testimoni IG</span>
+                                <i class="bi bi-camera-reels"></i>
+                                <span>Portofolio IG/TikTok</span>
                             </a>
                         </li>
                     </ul>
@@ -119,6 +119,30 @@
                             <a href="javascript:void(0)" id="nav-spk-themes" class="d-flex align-items-center gap-2">
                                 <i class="bi bi-journal-richtext"></i>
                                 <span>Katalog Tema SPK</span>
+                            </a>
+                        </li>
+                        <li class="submenu-item">
+                            <a href="javascript:void(0)" id="nav-env-profiles" class="d-flex align-items-center gap-2">
+                                <i class="bi bi-geo-alt-fill"></i>
+                                <span>Profil Lingkungan</span>
+                            </a>
+                        </li>
+                        <li class="submenu-item">
+                            <a href="javascript:void(0)" id="nav-landscape-components" class="d-flex align-items-center gap-2">
+                                <i class="bi bi-layers-fill"></i>
+                                <span>Komponen Adaptif</span>
+                            </a>
+                        </li>
+                        <li class="submenu-item">
+                            <a href="javascript:void(0)" id="nav-recommendation-history" class="d-flex align-items-center gap-2">
+                                <i class="bi bi-clock-history"></i>
+                                <span>Riwayat Rekomendasi</span>
+                            </a>
+                        </li>
+                        <li class="submenu-item">
+                            <a href="javascript:void(0)" id="nav-custom-requests" class="d-flex align-items-center gap-2">
+                                <i class="bi bi-envelope-paper-fill"></i>
+                                <span>Permintaan Khusus</span>
                             </a>
                         </li>
                     </ul>

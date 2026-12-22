@@ -200,5 +200,19 @@ class Database extends Config
         if (ENVIRONMENT === 'testing') {
             $this->defaultGroup = 'tests';
         }
+
+        if (filter_var(env('DB_SSL', false), FILTER_VALIDATE_BOOLEAN)) {
+            $sslCa     = (string) (env('DB_SSL_CA') ?: '/etc/ssl/certs/ca-certificates.crt');
+            $sslVerify = filter_var(env('DB_SSL_VERIFY', false), FILTER_VALIDATE_BOOLEAN);
+            $encrypt   = ['ssl_verify' => $sslVerify];
+
+            if ($sslCa !== '' && is_file($sslCa)) {
+                $encrypt['ssl_ca'] = $sslCa;
+            } else {
+                $encrypt['ssl_capath'] = '/etc/ssl/certs';
+            }
+
+            $this->default['encrypt'] = $encrypt;
+        }
     }
 }

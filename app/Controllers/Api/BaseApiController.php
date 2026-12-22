@@ -83,4 +83,17 @@ class BaseApiController extends ResourceController
 
         return $user;
     }
+
+    /**
+     * Memastikan pemanggil adalah Admin terautentikasi (Bearer Token + role=admin).
+     * Mengembalikan array user jika sah, atau null jika ditolak.
+     */
+    protected function requireAdminUser(): ?array
+    {
+        $user = $this->resolveAuthenticatedUser();
+        if (!$user || ($user['role'] ?? '') !== 'admin') {
+            return null;
+        }
+        return $user;
+    }
 }

@@ -110,6 +110,9 @@ class Spk extends BaseApiController
                     'estimated_rab_max' => $est['estimated_rab_max'],
                     'status'            => 'Tidak Layak (Beda Orientasi Bidang)',
                     'alasan_filter'     => "Tema ini untuk bidang {$theme['orientation']}, sedangkan pilihan Anda {$bidang}.",
+                    'kode'              => $theme['theme_code'],
+                    'tema'              => $theme['theme_name'],
+                    'estimasi_rab'      => $est['estimated_rab_max'],
                 ];
                 continue;
             }
@@ -128,6 +131,9 @@ class Spk extends BaseApiController
                         number_format($est['estimated_rab_max'], 0, ',', '.'),
                         number_format($anggaran, 0, ',', '.')
                     ),
+                    'kode'              => $theme['theme_code'],
+                    'tema'              => $theme['theme_name'],
+                    'estimasi_rab'      => $est['estimated_rab_max'],
                 ];
                 continue;
             }
@@ -282,6 +288,7 @@ class Spk extends BaseApiController
                 'theme_id'             => $themeId,
                 'theme_code'           => $theme['theme_code'],
                 'theme_name'           => $theme['theme_name'],
+                'thumbnail_url'        => $theme['thumbnail_url'] ?? null,
                 'orientation'          => $theme['orientation'],
                 'primary_function'     => $theme['primary_function'],
                 'design_character'     => $theme['design_character'],
@@ -311,7 +318,8 @@ class Spk extends BaseApiController
                 'cost_breakdown'       => $est['cost_breakdown'],
                 'price_source'         => $est['price_source'],
                 'price_updated_at'     => $est['price_updated_at'],
-                // Alias kompatibilitas aplikasi Flutter (spk_models.dart)
+                // Alias kompatibilitas aplikasi Flutter (spk_models.dart & consultation_chat_screen.dart)
+                'kode_alternatif'      => $theme['theme_code'],
                 'tema_rekomendasi'     => $theme['theme_name'],
                 'deskripsi'            => $theme['description'],
                 'estimasi_range'       => [

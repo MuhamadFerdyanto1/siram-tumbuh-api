@@ -40,8 +40,8 @@ const ui = {
     login: document.getElementById('login-screen'),
     sidebar: document.getElementById('sidebar'),
     backdrop: document.getElementById('sidebar-backdrop'),
-    navs: ['dashboard', 'proyek', 'database', 'jadwal', 'laporan', 'stok', 'katalog', 'paket', 'artikel', 'promo', 'chat', 'spk', 'spk-themes'],
-    contents: ['dashboard-content', 'main-content', 'database-content', 'jadwal-content', 'laporan-content', 'stok-content', 'katalog-content', 'paket-content', 'artikel-content', 'promo-content', 'chat-content', 'detail-content', 'print-content', 'spk-content', 'spk-themes-content']
+    navs: ['dashboard', 'proyek', 'database', 'jadwal', 'laporan', 'stok', 'katalog', 'paket', 'artikel', 'promo', 'chat', 'spk', 'spk-themes', 'env-profiles', 'landscape-components', 'recommendation-history', 'custom-requests'],
+    contents: ['dashboard-content', 'main-content', 'database-content', 'jadwal-content', 'laporan-content', 'stok-content', 'katalog-content', 'paket-content', 'artikel-content', 'promo-content', 'chat-content', 'detail-content', 'print-content', 'spk-content', 'spk-themes-content', 'env-profiles-content', 'landscape-components-content', 'recommendation-history-content', 'custom-requests-content']
 };
 
 let state = {
@@ -370,7 +370,11 @@ const switchView = (contentId) => {
         'promo': 'MITRA RIZKI / Banner Promo (B2C)',
         'chat': 'MITRA RIZKI / Chat Konsultasi Pelanggan',
         'spk': 'MITRA RIZKI / SPK Dataset Latih (SAW & C4.5)',
-        'spk-themes': 'MITRA RIZKI / Katalog Tema SPK (6 Tema)',
+        'spk-themes': 'MITRA RIZKI / Katalog Tema SPK (7 Tema)',
+        'env-profiles': 'MITRA RIZKI / Profil Lingkungan Wilayah',
+        'landscape-components': 'MITRA RIZKI / Komponen & Aturan Adaptif',
+        'recommendation-history': 'MITRA RIZKI / Riwayat & Audit Rekomendasi',
+        'custom-requests': 'MITRA RIZKI / Permintaan Khusus & Gap Analytics',
         'detail': 'MITRA RIZKI / Detail Proyek & RAB',
         'print': 'MITRA RIZKI / Preview Dokumen Penawaran'
     };

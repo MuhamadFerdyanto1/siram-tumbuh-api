@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1120, initial-scale=1.0" />
+  <title>Flyer Siram Tumbuh — Opsi 1: Forest Botanical Showcase (Cetak A5 148×210 mm)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:ital,wght@0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
+  <style>
+    @page {
+      size: 148mm 210mm;
+      margin: 0;
+    }
+
+    @media print {
+      html {
+        zoom: 0.499438;
+      }
+    }
+
+    :root {
+      --forest: #244B3A;
+      --forest-dark: #183428;
+      --sage: #8FAE91;
+      --sage-dark: #3E6250;
+      --sage-soft: #ECF2EE;
+      --sage-border: #D3E0D7;
+      --sand: #D9C5A1;
+      --sand-soft: #F3EEE4;
+      --sand-border: #E4D7BE;
+      --terracotta: #B45309;
+      --terracotta-dark: #92400E;
+      --canvas: #F7F8F4;
+      --surface: #FFFFFF;
+      --ink: #24312A;
+      --ink-muted: #58665E;
+      --line: #E2E6DC;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    html, body {
+      width: 1120px;
+      height: 1589px;
+      overflow: hidden;
+      background: var(--canvas);
+      font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+      color: var(--ink);
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Lora', Georgia, Cambria, serif;
+    }
+
+    .flyer {
+      width: 1120px;
+      height: 1589px;
+      display: flex;
+      flex-direction: column;
+      background: var(--canvas);
+      overflow: hidden;
+    }
+
+    /* 1. OFFICIAL UBSI LOGO BAR */
+    .top-bar {
+      background: #ffffff;
+      border-bottom: 3px solid var(--sand);
+      padding: 20px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+
+    .prodi-left { display: flex; align-items: center; gap: 14px; }
+    .logo-ubsi { height: 54px; width: auto; object-fit: contain; display: block; }
+    .prodi-text { border-left: 2px solid var(--line); padding-left: 14px; }
+    .prodi-text .univ {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #1f2b7b;
+    }
+    .prodi-text .prodi {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+
+    .logos-right { display: flex; align-items: center; gap: 15px; }
+    .logo-kdk { height: 44px; width: auto; object-fit: contain; display: block; }
+    .logo-akreditasi { height: 54px; width: auto; object-fit: contain; display: block; }
+
+    /* 2. FULL-BLEED FOREST HERO */
+    .hero {
+      position: relative;
+      height: 454px;
+      padding: 24px 48px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #ffffff;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        165deg,
+        rgba(20, 46, 35, 0.94) 0%,
+        rgba(36, 75, 58, 0.85) 52%,
+        rgba(20, 46, 35, 0.96) 100%
+      );
+      z-index: 1;
+    }
+
+    .hero-inner { position: relative; z-index: 2; }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 15px;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      background: transparent;
+      border: none;
+      padding: 0;
+    }
+
+    .brand-logo-img {
+      height: 92px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+      filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.34));
+    }
+
+    .event-badge {
+      background: var(--terracotta);
+      color: #ffffff;
+      padding: 9px 20px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      box-shadow: 0 6px 16px rgba(180, 83, 9, 0.38);
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--sand);
+      margin-bottom: 8px;
+    }
+
+    .hero-title {
+      font-size: 37px;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+      margin-bottom: 12px;
+      text-shadow: 0 3px 14px rgba(0, 0, 0, 0.28);
+    }
+
+    .hero-title em { font-style: italic; color: var(--sand); }
+
+    .hero-desc {
+      font-size: 15.8px;
+      line-height: 1.48;
+      color: #E3EBE6;
+      max-width: 980px;
+    }
+
+    .hero-stats {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      background: rgba(18, 36, 28, 0.72);
+      border: 1.5px solid rgba(217, 197, 161, 0.36);
+      border-radius: 15px;
+      padding: 14px 20px;
+    }
+
+    .h-stat {
+      border-right: 1px solid rgba(255, 255, 255, 0.16);
+      padding-right: 10px;
+    }
+    .h-stat:last-child { border-right: none; padding-right: 0; }
+    .h-stat .num {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 23px;
+      font-weight: 700;
+      color: var(--sand);
+      line-height: 1.1;
+    }
+    .h-stat .lbl {
+      font-size: 12px;
+      font-weight: 600;
+      color: #DFE9E3;
+      margin-top: 3px;
+    }
+
+    /* 3. MIDDLE CONTENT */
+    .mid {
+      flex: 1;
+      padding: 24px 48px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .shots-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .browser-card {
+      background: #ffffff;
+      border: 1.5px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(36, 75, 58, 0.08);
+    }
+
+    .browser-bar {
+      background: #EEF1EA;
+      border-bottom: 1px solid var(--line);
+      padding: 8px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .dots { display: flex; gap: 5px; }
+    .dots span { width: 8px; height: 8px; border-radius: 50%; }
+    .url-pill {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 2px 11px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--sage-dark);
+    }
+
+    .shot-wrap {
+      width: 100%;
+      height: 222px;
+      overflow: hidden;
+      background: var(--canvas);
+    }
+
+    .shot-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    .shot-cap {
+      padding: 9px 15px;
+      background: #ffffff;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--forest);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .shot-cap span { font-size: 11.5px; font-weight: 600; color: var(--ink-muted); }
+
+    /* FEATURES 2x2 */
+    .feat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .feat-card {
+      background: #ffffff;
+      border: 1.5px solid var(--line);
+      border-radius: 15px;
+      padding: 15px 17px;
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+    }
+
+    .feat-ico {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: #ffffff;
+    }
+
+    .feat-card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .feat-card p {
+      font-size: 13px;
+      line-height: 1.42;
+      color: var(--ink-muted);
+    }
+
+    /* SPK SAW PANEL */
+    .spk-strip {
+      background: linear-gradient(135deg, var(--forest-dark) 0%, var(--forest) 100%);
+      border-radius: 16px;
+      padding: 16px 22px;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .spk-left h3 {
+      font-size: 19px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .spk-left p {
+      font-size: 12.5px;
+      color: #D2E0D8;
+      line-height: 1.38;
+    }
+
+    .spk-weights {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      flex-shrink: 0;
+      width: 430px;
+    }
+
+    .w-pill {
+      background: var(--sand-soft);
+      border-radius: 10px;
+      padding: 9px 6px;
+      text-align: center;
+    }
+
+    .w-pill strong {
+      display: block;
+      font-family: 'Lora', Georgia, serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--forest);
+      line-height: 1.05;
+    }
+
+    .w-pill.t strong { color: var(--terracotta); }
+
+    .w-pill span {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    /* 7 TEMA TROPIS CHIPS (A5 EXTRA BREATHING ROOM) */
+    .themes-box {
+      background: #ffffff;
+      border: 1.5px solid var(--line);
+      border-radius: 15px;
+      padding: 14px 18px;
+    }
+
+    .themes-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .themes-head h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .themes-head span {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--terracotta-dark);
+      background: var(--sand-soft);
+      border: 1px solid var(--sand-border);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .t-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .t-chip {
+      background: var(--canvas);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .t-chip b {
+      color: var(--forest);
+      background: var(--sage-soft);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 10.5px;
+    }
+
+    .t-chip.hi {
+      background: var(--sage-soft);
+      border-color: var(--sage-border);
+    }
+
+    /* 4. FOOTER DOCK + AUTHOR + QR */
+    .footer-dock {
+      background: var(--forest-dark);
+      color: #ffffff;
+      padding: 20px 48px 26px;
+      display: grid;
+      grid-template-columns: 1fr 158px;
+      gap: 26px;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .cta-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .cta-pill {
+      background: var(--terracotta);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 6px 15px;
+      border-radius: 999px;
+    }
+
+    .tech-pill {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(217, 197, 161, 0.35);
+      color: var(--sand);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 13px;
+      border-radius: 999px;
+    }
+
+    .footer-dock h2 {
+      font-size: 25px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.16;
+      margin-bottom: 6px;
+    }
+
+    .footer-dock .sub-cta {
+      font-size: 13px;
+      color: #C5D6CC;
+      line-height: 1.38;
+      margin-bottom: 10px;
+    }
+
+    .contact-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .c-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(217, 197, 161, 0.44);
+      color: #F4F7F4;
+      text-decoration: none;
+      font-size: 12.2px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 9px;
+    }
+
+    .c-pill svg {
+      flex-shrink: 0;
+      color: var(--sand);
+    }
+
+    .author-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 14px;
+      font-size: 12.5px;
+      color: #D2DFD7;
+      padding-top: 9px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .author-bar strong { color: var(--sand); font-weight: 700; }
+
+    .qr-box {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .qr-inner {
+      width: 136px;
+      height: 136px;
+      margin: 0 auto 6px;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      padding: 3px;
+    }
+
+    .qr-inner img { width: 100%; height: 100%; display: block; object-fit: contain; }
+    .qr-txt {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--forest);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+  </style>
+</head>
+<body>
+  <div class="flyer">
+    <!-- 1. HEADER RESMI 3 LOGO UBSI -->
+    <div class="top-bar">
+      <div class="prodi-left">
+        <img class="logo-ubsi" src="../../../banners/x-banner-customer-web/logos/logo-ubsi.png" alt="Logo UBSI" />
+        <div class="prodi-text">
+          <div class="univ">Universitas Bina Sarana Informatika</div>
+          <div class="prodi">Program Studi Sistem Informasi</div>
+        </div>
+      </div>
+      <div class="logos-right">
+        <img class="logo-kdk" src="../../../banners/x-banner-customer-web/logos/logo-kdk.png" alt="Kampus Digital Kreatif" />
+        <img class="logo-akreditasi" src="../../../banners/x-banner-customer-web/logos/logo-akreditasi.png" alt="Akreditasi Unggul" />
+      </div>
+    </div>
+
+    <!-- 2. HERO BOTANICAL -->
+    <header class="hero">
+      <img class="hero-bg" src="../../../banners/x-banner-customer-web/hero-garden.jpg" alt="Taman Tropis Siram Tumbuh" />
+      <div class="hero-overlay"></div>
+
+      <div class="hero-inner">
+        <div class="brand-row">
+          <div class="brand-pill">
+            <img class="brand-logo-img" src="../logo-siram-tumbuh-darkbg.png" alt="Logo Siram Tumbuh by Mitra Rizky" />
+          </div>
+          <div class="event-badge">Pameran Karya &middot; Web Customer</div>
+        </div>
+
+        <span class="hero-kicker">Proyek Sistem Informasi &middot; Web Pelanggan</span>
+        <h1 class="hero-title">
+          Website Pemesanan Jasa Lanskap &amp; <em>Rekomendasi Taman Tropis</em> Berbasis SPK SAW
+        </h1>
+        <p class="hero-desc">
+          Platform web pelanggan yang mendigitalisasi layanan lanskap Mitra Rizki Pontianak — membantu calon klien memilih konsep taman tropis adaptif tanah gambut melalui simulasi SPK SAW 2-Tahap transparan, estimasi RAB PDF otomatis, booking survei, hingga pantau progres proyek real-time.
+        </p>
+      </div>
+
+      <div class="hero-stats">
+        <div class="h-stat">
+          <div class="num">7 Tema</div>
+          <div class="lbl">Taman Tropis T01–T07</div>
+        </div>
+        <div class="h-stat">
+          <div class="num">42 Spesies</div>
+          <div class="lbl">Tanaman Adaptif Gambut</div>
+        </div>
+        <div class="h-stat">
+          <div class="num">SPK SAW</div>
+          <div class="lbl">Matriks &amp; RAB PDF A4</div>
+        </div>
+        <div class="h-stat">
+          <div class="num">Real-Time</div>
+          <div class="lbl">Desain 2D &amp; Progres</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 3. KONTEN UTAMA -->
+    <main class="mid">
+      <div class="shots-grid">
+        <div class="browser-card">
+          <div class="browser-bar">
+            <div class="dots">
+              <span style="background:#ef4444"></span>
+              <span style="background:#f59e0b"></span>
+              <span style="background:#10b981"></span>
+            </div>
+            <div class="url-pill">siramtumbuh.web / beranda</div>
+          </div>
+          <div class="shot-wrap">
+            <img src="../../../banners/x-banner-customer-web/screenshots/shot-home.png" alt="Beranda Siram Tumbuh" />
+          </div>
+          <div class="shot-cap">
+            Beranda &amp; Katalog Taman
+            <span>Hero &amp; 7 Tema Tropis</span>
+          </div>
+        </div>
+
+        <div class="browser-card">
+          <div class="browser-bar">
+            <div class="dots">
+              <span style="background:#ef4444"></span>
+              <span style="background:#f59e0b"></span>
+              <span style="background:#10b981"></span>
+            </div>
+            <div class="url-pill">siramtumbuh.web / spk</div>
+          </div>
+          <div class="shot-wrap">
+            <img src="../../../banners/x-banner-customer-web/screenshots/shot-spk.png" alt="Simulasi SPK SAW" />
+          </div>
+          <div class="shot-cap">
+            Wizard Simulasi SPK SAW
+            <span>4 Langkah &amp; Auto RAB</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="feat-grid">
+        <div class="feat-card">
+          <div class="feat-ico" style="background: var(--forest);">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21V9m0 0C12 5 8 3 4 4c0 4 2 8 8 5zm0 0c0-4 4-6 8-5 0 4-2 8-8 5z"/></svg>
+          </div>
+          <div>
+            <h3>Katalog 7 Tema &amp; 42 Tanaman</h3>
+            <p>Detail karakter desain, syarat cahaya, kesesuaian lahan gambut Pontianak, 8 paket layanan, wishlist &amp; bandingkan 3 tema.</p>
+          </div>
+        </div>
+
+        <div class="feat-card">
+          <div class="feat-ico" style="background: var(--terracotta);">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          </div>
+          <div>
+            <h3>Auto RAB PDF &amp; Transparansi SAW</h3>
+            <p>Menampilkan matriks X<sub>ij</sub>, normalisasi R<sub>ij</sub>, skor preferensi V<sub>i</sub>, Top-3 tema &amp; unduh estimasi RAB PDF A4.</p>
+          </div>
+        </div>
+
+        <div class="feat-card">
+          <div class="feat-ico" style="background: var(--sage-dark);">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </div>
+          <div>
+            <h3>Booking Survei &amp; Desain 2D Berversi</h3>
+            <p>Booking otomatis terisi dari hasil SPK, unggah foto lokasi, tinjau versi desain 2D &amp; setujui atau revisi digital.</p>
+          </div>
+        </div>
+
+        <div class="feat-card">
+          <div class="feat-ico" style="background: var(--forest-dark);">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+          </div>
+          <div>
+            <h3>Progres Real-Time, Midtrans &amp; Chat</h3>
+            <p>Galeri foto progres harian, pembayaran Midtrans Snap / transfer manual, unduh Invoice PDF &amp; live chat admin.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="spk-strip">
+        <div class="spk-left">
+          <h3>Bobot SPK SAW 2-Tahap Tervalidasi</h3>
+          <p>Tahap 1: Filter Orientasi Bidang &amp; Anggaran &middot; Ref. Perwali Pontianak No. 27/2025</p>
+        </div>
+        <div class="spk-weights">
+          <div class="w-pill"><strong>25%</strong><span>C1 Cahaya</span></div>
+          <div class="w-pill t"><strong>30%</strong><span>C2 Rawat</span></div>
+          <div class="w-pill"><strong>20%</strong><span>C4 Luas</span></div>
+          <div class="w-pill t"><strong>25%</strong><span>C5 Fungsi</span></div>
+        </div>
+      </div>
+
+      <div class="themes-box">
+        <div class="themes-head">
+          <h3>7 Konsep Tema Taman Tropis Pontianak (T01–T07)</h3>
+          <span>Adaptif Iklim &amp; Lahan Gambut</span>
+        </div>
+        <div class="t-chips">
+          <span class="t-chip"><b>T01</b> Tropical Color</span>
+          <span class="t-chip"><b>T02</b> Tropical Shade Retreat</span>
+          <span class="t-chip"><b>T03</b> Edible Tropical</span>
+          <span class="t-chip"><b>T04</b> Tropical Water</span>
+          <span class="t-chip"><b>T05</b> Tropical Vertical</span>
+          <span class="t-chip hi"><b>T06</b> Peatland Adaptive (Gambut)</span>
+          <span class="t-chip"><b>T07</b> Tropical Pollinator</span>
+        </div>
+      </div>
+    </main>
+
+    <!-- 4. FOOTER DOCK + PENYUSUN + QR -->
+    <footer class="footer-dock">
+      <div>
+        <div class="cta-row">
+          <span class="cta-pill">Scan QR &middot; Coba Demo Web di Booth!</span>
+          <span class="tech-pill">Laravel 12 &middot; Blade &middot; Tailwind v4</span>
+        </div>
+        <h2>Simulasikan Taman Tropis Anda Bersama Siram Tumbuh</h2>
+        <p class="sub-cta">Pindai QR Code untuk mengakses demo Website Pelanggan Siram Tumbuh, mencoba simulasi SPK SAW, dan mengunduh estimasi RAB PDF otomatis.</p>
+        <div class="contact-pills">
+          <a class="c-pill" href="https://wa.me/62895618164691">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            WA: +62 895-6181-64691
+          </a>
+          <a class="c-pill" href="https://www.instagram.com/mitra_rizki?evlk=MW44dm5zaTdyY2pxaw==">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            IG: @mitra_rizki
+          </a>
+          <a class="c-pill" href="https://www.tiktok.com/@tukang_taman_pontianak?_r=1&_t=ZS-9CJevi2vOho">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+            TikTok: @tukang_taman_pontianak
+          </a>
+        </div>
+        <div class="author-bar">
+          <span>Penyusun: <strong>Muhamad Ferdyanto</strong> (NIM 19221608)</span>
+          <span>&middot;</span>
+          <span>Mitra: <strong>Mitra Rizki</strong> — Jl. Parit Demang, Pontianak Selatan</span>
+        </div>
+      </div>
+
+      <div class="qr-box">
+        <div class="qr-inner">
+          <img src="../qr-siram-tumbuh-web.png" alt="QR Code Buka Web Siram Tumbuh" />
+        </div>
+        <div class="qr-txt">Scan Buka Web</div>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

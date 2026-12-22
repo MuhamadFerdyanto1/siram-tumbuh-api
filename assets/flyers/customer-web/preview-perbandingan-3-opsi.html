@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Perbandingan 3 Opsi Desain Flyer — Siram Tumbuh Web Customer</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: #F4F6F1;
+      color: #1F2E27;
+      padding: 32px 28px 60px;
+    }
+    .wrap { max-width: 1440px; margin: 0 auto; }
+    header {
+      background: linear-gradient(135deg, #183428, #244B3A);
+      color: #fff;
+      border-radius: 20px;
+      padding: 28px 34px;
+      margin-bottom: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    header h1 { font-family: Georgia, serif; font-size: 28px; margin-bottom: 6px; }
+    header p { color: #D7E5DD; font-size: 14.5px; }
+    .tabs { display: flex; gap: 10px; }
+    .tab-btn {
+      border: 1.5px solid rgba(217, 197, 161, 0.55);
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: #B45309; border-color: #B45309; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    @media (max-width: 1024px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: #fff;
+      border: 1.5px solid #DFE4D9;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 10px 24px rgba(24, 52, 40, 0.07);
+      display: flex;
+      flex-direction: column;
+    }
+    .card-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid #E5E9DF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .card-head h2 { font-family: Georgia, serif; font-size: 18px; color: #183428; }
+    .tag {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #ECF2EE;
+      color: #244B3A;
+    }
+    .img-box {
+      background: #EAEDE6;
+      padding: 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .img-box img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.14);
+      display: block;
+    }
+    .card-foot {
+      padding: 16px 20px 20px;
+      font-size: 13.5px;
+      color: #55645C;
+      line-height: 1.5;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .links a {
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 8px;
+      background: #244B3A;
+      color: #fff;
+    }
+    .links a.alt { background: #F3EEE4; color: #92400E; border: 1px solid #E4D7BE; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Perbandingan 3 Opsi Desain Flyer — Siram Tumbuh Web Customer</h1>
+        <p>Tersedia dalam format Media Sosial (1080×1350 px, rasio 4:5) dan Cetak A5 Siap Print (148×210 mm, PDF + PNG 300 DPI).</p>
+      </div>
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchMode('sosmed', this)">Versi Media Sosial (1080×1350)</button>
+        <button class="tab-btn" onclick="switchMode('a5', this)">Versi Cetak A5 (148×210 mm)</button>
+      </div>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <div class="card-head">
+          <h2>Opsi 1 · Forest Botanical</h2>
+          <span class="tag">Senada X-Banner</span>
+        </div>
+        <div class="img-box">
+          <img class="view-sosmed" src="./sosmed-1080x1350/opsi1-forest-botanical-1080x1350.png" alt="Opsi 1 Sosmed" />
+          <img class="view-a5 hidden" src="./cetak-a5/opsi1-forest-botanical-a5-300dpi.png" alt="Opsi 1 A5" />
+        </div>
+        <div class="card-foot">
+          <p><strong>Karakter:</strong> Paling serasi 100% dengan X-Banner final di booth. Hero foto taman full-bleed dengan overlay hijau Forest, tipografi Lora + aksen Sand &amp; Terracotta.</p>
+          <div class="links">
+            <a href="./sosmed-1080x1350/opsi1-forest-botanical-1080x1350.png" target="_blank">PNG Sosmed</a>
+            <a href="./cetak-a5/opsi1-forest-botanical-a5.pdf" target="_blank" class="alt">PDF Cetak A5</a>
+            <a href="./cetak-a5/opsi1-forest-botanical-a5-300dpi.png" target="_blank" class="alt">PNG A5 300DPI</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Opsi 2 · Editorial Light</h2>
+          <span class="tag">Hemat Tinta &amp; Lega</span>
+        </div>
+        <div class="img-box">
+          <img class="view-sosmed" src="./sosmed-1080x1350/opsi2-editorial-light-1080x1350.png" alt="Opsi 2 Sosmed" />
+          <img class="view-a5 hidden" src="./cetak-a5/opsi2-editorial-light-a5-300dpi.png" alt="Opsi 2 A5" />
+        </div>
+        <div class="card-foot">
+          <p><strong>Karakter:</strong> Cerah, bersih, bergaya majalah arsitektur lanskap. Split hero modern + 3 langkah alur kerja. Sangat hemat tinta untuk cetak A5 massal &amp; nyaman dibaca di HP.</p>
+          <div class="links">
+            <a href="./sosmed-1080x1350/opsi2-editorial-light-1080x1350.png" target="_blank">PNG Sosmed</a>
+            <a href="./cetak-a5/opsi2-editorial-light-a5.pdf" target="_blank" class="alt">PDF Cetak A5</a>
+            <a href="./cetak-a5/opsi2-editorial-light-a5-300dpi.png" target="_blank" class="alt">PNG A5 300DPI</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Opsi 3 · Dark Emerald Tech</h2>
+          <span class="tag">Bold &amp; Eye-Catching</span>
+        </div>
+        <div class="img-box">
+          <img class="view-sosmed" src="./sosmed-1080x1350/opsi3-modern-emerald-1080x1350.png" alt="Opsi 3 Sosmed" />
+          <img class="view-a5 hidden" src="./cetak-a5/opsi3-modern-emerald-a5-300dpi.png" alt="Opsi 3 A5" />
+        </div>
+        <div class="card-foot">
+          <p><strong>Karakter:</strong> Kontras tinggi bernuansa produk teknologi digital. Menonjolkan visual UI aplikasi &amp; grafik bar bobot SPK SAW — paling mencolok di feed Instagram/WhatsApp.</p>
+          <div class="links">
+            <a href="./sosmed-1080x1350/opsi3-modern-emerald-1080x1350.png" target="_blank">PNG Sosmed</a>
+            <a href="./cetak-a5/opsi3-modern-emerald-a5.pdf" target="_blank" class="alt">PDF Cetak A5</a>
+            <a href="./cetak-a5/opsi3-modern-emerald-a5-300dpi.png" target="_blank" class="alt">PNG A5 300DPI</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function switchMode(mode, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.view-sosmed').forEach(el => el.classList.toggle('hidden', mode !== 'sosmed'));
+      document.querySelectorAll('.view-a5').forEach(el => el.classList.toggle('hidden', mode !== 'a5'));
+    }
+  </script>
+</body>
+</html>

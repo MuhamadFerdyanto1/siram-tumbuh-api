@@ -41,6 +41,12 @@
     <!-- SPK THEMES CATALOG -->
     <?= $this->include('sections/spk_themes_content') ?>
 
+    <!-- ADAPTIVE RECOMMENDATION ADMIN MODULES -->
+    <?= $this->include('sections/env_profiles_content') ?>
+    <?= $this->include('sections/landscape_components_content') ?>
+    <?= $this->include('sections/recommendation_history_content') ?>
+    <?= $this->include('sections/custom_requests_content') ?>
+
     <!-- DETAIL -->
     <?= $this->include('sections/detail_content') ?>
 

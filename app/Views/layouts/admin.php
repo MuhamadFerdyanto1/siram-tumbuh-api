@@ -74,5 +74,6 @@
 
     <!-- Mitra Rizki Application Script -->
     <script type="module" src="/assets/js/app.js"></script>
+    <script type="module" src="/assets/js/adaptive_admin.js"></script>
 </body>
 </html>

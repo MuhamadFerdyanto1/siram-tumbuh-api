@@ -28,6 +28,7 @@ class SpkThemeModel extends Model
         'key_limitation',
         'min_area',
         'max_area',
+        'thumbnail_url',
         'created_at',
         'updated_at',
     ];

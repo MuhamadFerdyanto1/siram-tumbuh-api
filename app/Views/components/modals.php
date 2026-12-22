@@ -343,7 +343,7 @@
 <div id="modal-testimoni" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm flex justify-center items-center hidden p-4 overflow-y-auto">
     <div class="card mb-0 w-100 shadow-lg my-auto" style="max-width: 520px;">
         <div class="card-header d-flex justify-content-between align-items-center border-bottom">
-            <h5 class="card-title mb-0 d-flex align-items-center gap-2"><i class="bi bi-instagram text-danger"></i> Form Testimoni IG</h5>
+            <h5 class="card-title mb-0 d-flex align-items-center gap-2"><i class="bi bi-camera-reels text-primary"></i> Form Portofolio IG / TikTok</h5>
             <button type="button" onclick="document.getElementById('btn-batal-testimoni').click()" class="btn-close" aria-label="Close"></button>
         </div>
         <div class="card-body pt-4 space-y-3">
@@ -353,8 +353,9 @@
                 <input type="text" id="in-testimoni-judul" class="form-control" placeholder="Contoh: Pemasangan Taman Bpk. Andi">
             </div>
             <div>
-                <label for="in-testimoni-url" class="form-label small fw-bold">URL Postingan Instagram</label>
-                <input type="url" id="in-testimoni-url" class="form-control" placeholder="https://www.instagram.com/p/...">
+                <label for="in-testimoni-url" class="form-label small fw-bold">URL Postingan Instagram / Video TikTok</label>
+                <input type="url" id="in-testimoni-url" class="form-control" placeholder="https://www.instagram.com/reel/... atau https://www.tiktok.com/@mitrarizki/video/...">
+                <small class="text-muted">Untuk tautan TikTok, thumbnail &amp; judul bisa terisi otomatis bila dikosongkan.</small>
             </div>
             <div>
                 <label for="in-testimoni-thumbnail" class="form-label small fw-bold">Thumbnail / Gambar (Opsional)</label>
@@ -368,7 +369,7 @@
             </div>
             <div class="d-flex justify-content-end gap-2 pt-3 border-top">
                 <button type="button" id="btn-batal-testimoni" class="btn btn-light-secondary">Batal</button>
-                <button type="button" id="btn-simpan-testimoni" class="btn btn-primary">Simpan Testimoni</button>
+                <button type="button" id="btn-simpan-testimoni" class="btn btn-primary">Simpan Portofolio</button>
             </div>
         </div>
     </div>

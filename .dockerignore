@@ -7,3 +7,8 @@ writable/session/*
 writable/debugbar/*
 *.sql
 tests
+/Draft Tugas
+/assets
+/docs
+*.md
+*.txt
